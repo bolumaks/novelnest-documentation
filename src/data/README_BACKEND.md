@@ -189,6 +189,9 @@ Signup for a [Cloudinary account](https://cloudinary.com/users/register_free), f
 ![enter image description here](https://raw.githubusercontent.com/bolumaks/scribe-snap-guide/refs/heads/main/public/cloudinary.png)
 Create an account on [Resend](https://resend.com/signup), follow their instructions and get your token like below:
 ![enter image description here](https://raw.githubusercontent.com/bolumaks/scribe-snap-guide/refs/heads/main/public/Screenshot%202025-09-08%20141811.png)
+Add a domain to Resend, this is required for sending emails to users:
+![Add a domain to resend](https://res.cloudinary.com/dyswyf2ab/image/upload/v1758273167/screencapture-resend-domains-2025-09-17-11_15_41_rqxyfo.png)
+![Add a domain to resend](https://res.cloudinary.com/dyswyf2ab/image/upload/v1758273167/screencapture-resend-domains-add-2025-09-17-11_15_51_djtp8i.png)
 
 3.  **Run in Dev**
 

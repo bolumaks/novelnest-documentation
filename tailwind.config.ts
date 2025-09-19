@@ -33,7 +33,7 @@ export default {
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
+          DEFAULT: "#FACC3E",
           foreground: "hsl(var(--secondary-foreground))",
         },
         destructive: {

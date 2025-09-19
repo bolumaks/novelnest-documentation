@@ -14,6 +14,7 @@ import {
   Contact2,
   MessageCircleQuestion,
   StarHalf,
+  Home,
 } from "lucide-react";
 import {
   Sidebar,
@@ -30,6 +31,10 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 const navigationItems = [
+  {
+    title: "",
+    items: [{ title: "Introduction", url: "/docs/introduction", icon: Home }],
+  },
   {
     title: "Applications",
     items: [

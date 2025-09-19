@@ -31,29 +31,29 @@ const features = [
     color: "text-primary",
   },
   {
-    title: "Web Application",
+    title: "Backend Application",
     description:
       "Deploy a responsive web application that works seamlessly across browsers and devices.",
     icon: Globe,
-    link: "/docs/web-app",
+    link: "/docs/backend",
     color: "text-primary",
   },
-  {
-    title: "Features",
-    description:
-      "Explore the powerful and flexible features that make NovelNest a complete solution for your needs.",
-    icon: Sparkles,
-    link: "/docs/features",
-    color: "text-primary",
-  },
-  {
-    title: "ChangeLog",
-    description:
-      "Track all updates, improvements, and changes across the NovelNest platform.",
-    icon: FileText,
-    link: "/docs/changelog",
-    color: "text-primary",
-  },
+  // {
+  //   title: "Features",
+  //   description:
+  //     "Explore the powerful and flexible features that make NovelNest a complete solution for your needs.",
+  //   icon: Sparkles,
+  //   link: "/docs/features",
+  //   color: "text-primary",
+  // },
+  // {
+  //   title: "ChangeLog",
+  //   description:
+  //     "Track all updates, improvements, and changes across the NovelNest platform.",
+  //   icon: FileText,
+  //   link: "/docs/changelog",
+  //   color: "text-primary",
+  // },
 ];
 
 export default function Home() {
@@ -68,20 +68,10 @@ export default function Home() {
             </div>
             <div className="flex items-center gap-4">
               <Link to="/docs/introduction">
-                <Button
-                  variant="ghost"
-                  className="text-sidebar-foreground hover:bg-sidebar-accent"
-                >
+                <Button variant="ghost" className="">
                   Documentation
                 </Button>
               </Link>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-sidebar-foreground hover:bg-sidebar-accent"
-              >
-                <Github className="h-4 w-4" />
-              </Button>
             </div>
           </div>
         </div>
@@ -110,14 +100,14 @@ export default function Home() {
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
-              <Button
+              {/* <Button
                 variant="outline"
                 size="lg"
                 className="min-w-[160px] border-white/30 text-white hover:bg-white/10"
               >
                 <Search className="mr-2 h-4 w-4" />
                 Search Docs
-              </Button>
+              </Button> */}
             </div>
           </div>
         </div>
@@ -149,7 +139,7 @@ export default function Home() {
                           ? "Configure Admin Panel"
                           : feature.title === "Mobile Application"
                           ? "Setup Mobile App"
-                          : "Configure Web App"}
+                          : "Configure Backend"}
                       </Button>
                     </Link>
                   </div>
@@ -170,12 +160,16 @@ export default function Home() {
               issues.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="min-w-[140px]">
-                Support
-              </Button>
-              <Button variant="outline" size="lg" className="min-w-[140px]">
-                FAQs
-              </Button>
+              <Link to="/docs/support">
+                <Button size="lg" className="min-w-[140px]">
+                  Support
+                </Button>
+              </Link>
+              <Link to="/docs/faqs">
+                <Button variant="outline" size="lg" className="min-w-[140px]">
+                  FAQs
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -184,7 +178,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-sidebar border-t border-sidebar-border py-8">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-sidebar-foreground/70">
+          <p className="text-black/70">
             Copyright © 2025 NovelNest. All rights reserved.
           </p>
         </div>
