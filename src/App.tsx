@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Home from "./pages/Home";
 import Introduction from "./pages/docs/Introduction";
 import Prerequisites from "./pages/docs/Prerequisites";
+import Installation from "./pages/docs/Installation";
 import NotFound from "./pages/NotFound";
 import MobileApp from "./pages/docs/MobileApp";
 import Backend from "./pages/docs/Backend";
@@ -16,6 +17,8 @@ import FAQs from "./pages/docs/FAQs";
 import Rating from "./pages/docs/Rating";
 import Contact from "./pages/docs/Contact";
 import License from "./pages/docs/License";
+import Features from "./pages/docs/Features";
+import Changelog from "./pages/docs/Changelog";
 
 const queryClient = new QueryClient();
 
@@ -33,9 +36,13 @@ const App = () => (
           <Route path="/docs/contact" element={<Contact />} />
           <Route path="/docs/license" element={<License />} />
           <Route path="/docs/introduction" element={<Introduction />} />
+          <Route path="/docs/prerequisites" element={<Prerequisites />} />
+          <Route path="/docs/installation" element={<Installation />} />
           <Route path="/docs/mobile-app" element={<MobileApp />} />
           <Route path="/docs/backend" element={<Backend />} />
           <Route path="/docs/admin-panel" element={<AdminPanel />} />
+          <Route path="/docs/features" element={<Features />} />
+          <Route path="/docs/changelog" element={<Changelog />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

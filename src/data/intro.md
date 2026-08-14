@@ -1,74 +1,72 @@
 # Introduction
 
-Welcome to the NovelNest documentation! This guide will help you set up and use NovelNest, a comprehensive documentation platform designed for modern applications.
+Welcome to the **NovelNest** documentation! This guide covers setup, configuration, and customization for the complete NovelNest platform: the mobile app, the web application (admin and author panels), and the backend API.
 
 ## What is NovelNest?
 
-# **Introduction**
+NovelNest is a **feature-rich reading and social platform** for novel readers, authors, and administrators.
 
-NovelNest is a **powerful**, **feature-rich** mobile platform designed for both **novel reading** and **social interaction**. The app provides readers with an extensive library of novels that can be easily explored by genre, curated collections, or trending recommendations. Each book can be enjoyed chapter-by-chapter within a fully customizable reader that allows users to adjust themes, fonts, and reading modes for a comfortable and personalized experience.
+Readers get an extensive library of novels that can be explored by **genre**, **category**, or **curated collections**, and enjoyed chapter-by-chapter inside a customizable reader (font size, font family, and background). Beyond reading, NovelNest includes a vibrant social layer: posts, comments, likes, bookmarks, follows, notifications, and messages.
 
-Beyond reading, NovelNest integrates a vibrant social layer. Users can share their thoughts through posts, comments, and reviews, as well as connect with other readers and authors by liking, following, and messaging. Real-time notifications keep users updated on new releases, replies, and community activities, making the experience both interactive and engaging.
+Authors manage their novels and chapters through a dedicated author panel, track views and earnings, and request payouts. Administrators manage the whole platform through an admin dashboard with user/author management, novel and collection management, payments, and configurable earning settings.
 
-The platform also supports personal libraries where readers can save, organize, and manage their favorite titles for quick access. For those seeking an enhanced experience, NovelNest offers premium subscriptions powered by **Flutterwave**, unlocking exclusive features and ad-free reading. Meanwhile, built-in **AdMob monetization** ensures sustainable growth for the platform while providing opportunities for authors and publishers to benefit.
+The platform is monetized through **AdMob** (banner, interstitial, and rewarded ads), a **coin/reward center**, and **in-app premium subscriptions** (`expo-iap` on Google Play and the App Store) that unlock premium chapters and an ad-free experience.
 
-Overall, NovelNest combines the joy of immersive reading with the dynamism of social networking, creating a one-stop hub where literature lovers can not only discover and enjoy novels but also build meaningful connections within a growing community.
+## What's Included
 
-## **What’s Included**
-
-NovelNest provides a robust technical stack that powers high-performance classified advertising scripts and directory listing apps:
-
-| **Package Includes** | **Technology**                                                          |
-| -------------------- | ----------------------------------------------------------------------- |
-| Admin & Author Panel | **React Vite** – feature-packed and fast                                |
-| Mobile App           | **React Native** readers mobile app (Android + iOS)                     |
-| Admin Dashboard      | **NodeJS Express** – Fast and secure                                    |
-| Database             | **MongoDB** \+ API ready backend                                        |
-| Source Code          | **100% customizable** React Native, React Vite & NodeJS app source code |
-| Documentation        | **Step-by-step** installation and configuration                         |
-| Support              | **6 Months Free Support**                                               |
-| Updates              | **Lifetime Free Updates**                                               |
+| Package | Technology |
+| --- | --- |
+| Mobile App | **React Native (Expo)** – Android + iOS |
+| Web Application | **React + Vite + TypeScript** – admin & author panels |
+| Backend API | **Node.js + Express + TypeScript** |
+| Database | **MongoDB (Mongoose)** |
+| Media Storage | **Cloudinary** |
+| Email | **Resend / Nodemailer** |
+| Push Notifications | **Expo Push Notifications** |
+| Monetization | **AdMob + expo-iap subscriptions + coins** |
+| Source Code | **100% customizable** – mobile, web, and backend |
+| Documentation | **Step-by-step** installation and configuration |
+| Updates | **Lifetime free updates** |
 
 ## Getting Started
 
-The documentation is organized into several sections:
+The documentation is organized into these sections:
 
-1. **Admin Panel Setup** - Instructions for setting up and configuring the admin panel
-2. **Mobile Application Setup** - Guide for setting up and customizing the mobile app
-3. **Web Application Setup** - Steps to configure and deploy the web application
-4. **Support** - How to get help and contact information
+1. **Admin Panel & Web Application** – setup and configuration of the admin and author panels
+2. **Mobile Application** – setup, builds, and customization of the mobile app
+3. **Backend Application** – installation, environment, and API reference
+4. **Features** – an overview of everything the platform offers
+5. **ChangeLog** – release history and what changed in each update
+6. **Support** – FAQs, contact, and rating information
 
 ## Key Features
 
-### Comprehensive Documentation System
-
-- **Markdown Support** - Write documentation using familiar markdown syntax
-- **Code Highlighting** - Beautiful syntax highlighting for code blocks
-
-### Multi-Platform Support
-
-- **Cross-Platform** - Works on web, mobile, and desktop
-- **Responsive Design** - Optimized for all screen sizes
-
-### Developer Experience
-
-- **Easy Setup** - Simple installation and configuration process
-- **Flexible** - Customizable to fit your specific needs
-- **Modern Stack** - Built with the latest technologies
+- **Multi-platform**: one backend serving a mobile app and a web application
+- **Reader-first experience**: customizable reader, reading progress, streaks, and libraries
+- **Social layer**: posts, comments, likes, bookmarks, follows, notifications, and messages
+- **Author monetization**: view-based earnings, premium chapters, and payout requests
+- **Admin control**: statistics, user/author/novel/collection management, payments, and settings
+- **Modern stack**: React 19, Vite, Expo SDK 54, Node.js, TypeScript, MongoDB, and Tailwind CSS
 
 ## System Requirements
 
-### For Admin Panel and Author Dashboard
+### Backend & Web Application
 
-- **VPS Hosting**: A Virtual Private Server (VPS) is **highly recommended** to ensure reliable performance and security. Shared hosting environments are also supported for this web application.
+- **Node.js 18+**
+- A hosting environment that supports Node.js (VPS recommended, or a platform like Render/Railway/Fly for the API and Vercel/Netlify for the web app)
+- At least **3–4 GB of free RAM** on the server for the backend processes
+- **MongoDB** instance (local or Atlas)
+- **Cloudinary** account for image uploads
+- **Resend** account (or SMTP) for emails
 
-- **Node.js Support**: The server must support **Node.js**, as it is essential for running the application.
+### Mobile App
 
-- **Memory Requirements**: The server should have at least **3-4 GB of free RAM** to handle the application's processes effectively.
+- **Expo SDK 54** with **React Native 0.83**
+- Expo CLI and EAS CLI
+- Android Studio + SDK (for Android builds)
+- Xcode (for iOS builds)
+- AdMob, Google Play/App Store accounts for ads and subscriptions
 
-### For Mobile App
+## Support
 
-- **React Native Version**: React Native **0.79.4** version
-- **Expo SDK Version**: SDK version **53**
-
-Thank you for choosing NovelNest!
+Need help? Visit the [Support](/docs/support) page, check the [FAQs](/docs/faqs), or [contact us](/docs/contact). Thank you for choosing NovelNest!

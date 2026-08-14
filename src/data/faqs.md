@@ -1,6 +1,6 @@
 # FAQs
 
-If you have any questions or need assistance with eClassify, please don't hesitate to reach out to our support team.
+If you have any questions or need assistance with NovelNest, please don't hesitate to reach out to our support team.
 
 ## License & Usage
 
@@ -47,10 +47,13 @@ Yes, technical support is available via Email and Google Meet for 3 months after
 The product requires:
 
 - Node.js 18+
-- Managed hosting platform like Vercel or Netlify for frontend
-- A VPS server with at least 3-4 GB of free space
-- MongoDB Atlas for the database
-- Google/Apple Developer account for app publishing
+- A managed hosting platform like Vercel or Netlify for the web application
+- A VPS server (or Node.js host) with at least 3-4 GB of RAM for the backend
+- MongoDB Atlas (or any MongoDB instance) for the database
+- Cloudinary for media uploads
+- Resend (or SMTP) for transactional emails
+- Google/Apple Developer accounts for app publishing
+- AdMob and Google Play / App Store accounts for ads and subscriptions
 
 ## Customization & Languages
 

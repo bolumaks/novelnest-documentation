@@ -1,126 +1,157 @@
-# NovelNest Frontend
+# NovelNest Web Application (Admin & Author Panels)
 
-This is the web frontend for the NovelNest platform.
+This is the web frontend for the NovelNest platform. It is built with **React 19 + Vite + TypeScript** and connects to the NovelNest backend API to provide:
 
-It is built with React Vite (TypeScript) and integrates with the NovelNest backend API to provide a responsive web experience for author to write novels, manage content, monitor earnings and admin tasks.
+- An **admin panel** for managing users, authors, novels, collections, payments, and platform settings
+- An **author panel** for writing and managing novels, publishing chapters, and tracking earnings
+- **Authentication** for admins and authors (email/password plus Google sign-in)
 
 ---
 
 ## Features
 
-- Author
-- Author Dashboard
-- Novels Management
-- Earnings
-- Admin
+### Admin Panel
 
-- Admin dashboard
+- Dashboard with platform statistics (users, authors, novels, chapters, views, posts, comments, earnings)
+- User management with search, filtering, and pagination
+- Author management with per-author stats (novels, views, followers, earnings)
+- Novel management with status badges and delete actions
+- Collection management (create, edit, add/remove novels)
+- Payments management: earnings summary, pending/completed payouts, process payout
+- Platform settings: configurable earning rates and premium coin cost
 
-- Author payout management
+### Author Panel
 
-- Analytics and stats
+- Author dashboard with stats and novel cards
+- Create and edit novels (cover upload, genre, tags, descriptions)
+- Chapter list per novel with a **rich text editor (TipTap)** and premium toggle
+- Earnings page with balances, monthly chart, payout history, and payout request dialog
+
+### Authentication
+
+- Admin login (`/auth/admin`)
+- Author/user login with email/username or Google (`/auth/login`)
+- Sign up (`/auth/signup`)
+- Forgot/reset password with emailed OTP
+- Public pages: account deletion and privacy policy
 
 ---
 
 ## Tech Stack
 
-- Framework: React Vite + React Router (TypeScript)
+- **Framework**: React 19 + Vite + TypeScript
+- **Routing**: TanStack Router (file-based routes)
+- **Data Fetching**: TanStack Query + Axios
+- **State**: Zustand
+- **Styling**: Tailwind CSS v4 + shadcn/ui components
+- **Forms**: React Hook Form + Zod validation
+- **Editor**: TipTap (headings, lists, blockquote, code block, images, links, highlight, alignment, sub/superscript)
+- **Auth**: JWT (stored encrypted with CryptoJS) + Firebase Google Authentication
+- **Charts**: Recharts
+- **Animations**: Framer Motion / Motion
+- **Notifications**: Sonner toasts
 
-- UI: Tailwind CSS
+---
 
-- State Management: Zustand
+## Project Structure (Key Parts)
 
-- Data Fetching: React Query + Axios
-
-- Authentication: JWT (via backend API)
-
-- Forms: React Hook Form + Zod validation
-
-- Notifications: Toasts
-
-- API Integration: REST API from NovelNest backend
+```text
+src/
+  routes/
+    index.tsx                 # Landing page
+    dashboard.tsx             # Role chooser
+    auth/                     # login, signup, admin, forgot-password
+    admin/                    # dashboard, users, authors, novels, collections, payments, settings
+    author/                   # dashboard, novels, chapters, earnings
+    account-deletion.tsx      # Public policy page
+    privacy-policy.tsx        # Public policy page
+  components/
+    dashboard/                # header, stat cards, novel cards
+    tiptap-*/                 # rich text editor UI and nodes
+  lib/
+    constants.ts              # API endpoints
+    controller.ts             # Axios helpers
+    firebase.ts               # Firebase auth setup
+    store.ts                  # Zustand stores
+    secure-storage.tsx        # Encrypted token storage
+    interface.ts              # TypeScript interfaces
+  hooks/                      # use-token, use-theme, use-google-auth, use-tiptap-editor
+```
 
 ---
 
 ## Prerequisites
 
-- Node.js 18+
-
-- npm or yarn
-
-- NovelNest backend API running and accessible
-
-- Environment variables configured
+- Node.js **18+** (pnpm recommended)
+- The NovelNest backend running and reachable
+- A Firebase project with Google Authentication enabled (for Google sign-in)
+- Environment variables configured (see below)
 
 ---
 
 ## Getting Started
 
-1. **Unzip & Install**
-   Unzip the downloaded code. After unzipping you will have NovelNest - Web Code zip folder. Unzip that folder, open in your preferred editor and run:
+1. **Install dependencies**
 
-```bash
-npm install
-or
-pnpm install
-```
+   ```bash
+   npm install
+   # or
+   pnpm install
+   ```
 
-2. Setup Environment
+2. **Configure environment**
 
-- Make sure your backend is running`.env.example` → `.env.local`
+   Copy `.env` values into `.env.local`:
 
-- Fill values:
+   ```env
+   VITE_BACKEND_URL=http://localhost:8099/api
+   VITE_SECRET_KEY=your_encryption_secret
+   VITE_FIREBASE_API_KEY=your_firebase_api_key
+   VITE_FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
+   VITE_FIREBASE_PROJECT_ID=your_firebase_project_id
+   VITE_FIREBASE_STORAGE_BUCKET=your_firebase_storage_bucket
+   VITE_FIREBASE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
+   VITE_FIREBASE_APP_ID=your_firebase_app_id
+   ```
 
-```env
+3. **Create the admin account**
 
-VITE_BACKEND_URL=http://localhost:8099/api
+   The backend has no public admin-registration endpoint. Seed the first admin in the backend's MongoDB (or enable `createAdminAccount()` in the backend with `ADMIN_ACCOUNT_EMAIL` / `ADMIN_ACCOUNT_PASSWORD`), then log in at `/auth/admin`. You can verify the backend is reachable with Postman:
 
-VITE_SECRET_KEY=your_nextauth_secret
+   ![Postman request to the backend](/postman.png)
+   _A POST request to the backend API from Postman, used to confirm the API is running before logging into the web app._
 
-```
+4. **Run in development**
 
-3. **Create Admin Account**
-   Make sure your backend is running, then use any preferred API testing tool like Postman. Send a POST request to admin route to create an account like below:
-   ![Postman](https://raw.githubusercontent.com/bolumaks/scribe-snap-guide/refs/heads/main/public/postman.png)
+   ```bash
+   npm run dev
+   ```
 
-4. Run in Dev
+   Starts the Vite dev server at `http://localhost:5272`.
 
-```bash
+5. **Build and preview**
 
-npm run dev
-
-```
-
-Starts app at http://localhost:8080 or your configured port.
-
-4. Build & Run
-
-```bash
-
-npm run build
-
-npm start
-
-```
-
-5. **Modify Admin Settings**
-   Visit admin settings tab to modify and adjust the values like below:
-   ![Admin settings](https://raw.githubusercontent.com/bolumaks/scribe-snap-guide/refs/heads/main/public/Screenshot%202025-09-09%20112830.png)
+   ```bash
+   npm run build
+   npm run preview
+   ```
 
 ---
 
 ## Modifying the Project
 
-- Add new page/route: create a file under `pages/`
-
-- Update API calls: modify `lib/controller.ts` or relevant service files
-
-- Update state: edit zustand stores under `lib/store`
-
-- Update styling: change `tailwind.config.js` or `index.css`
+- **Add a page/route**: create a file under `src/routes` (TanStack Router file-based routing)
+- **Update API calls**: modify `src/lib/controller.ts` or `src/lib/constants.ts`
+- **Update state**: edit Zustand stores in `src/lib/store.ts`
+- **Update styling**: change `src/index.css`, `src/App.scss`, or Tailwind theme configuration
+- **Editor customization**: adjust the TipTap components under `src/components/tiptap-*`
 
 ---
 
 ## Deployment Notes
 
-- - Replace `VITE_BACKEND_URL` in env with production API url
+- Replace `VITE_BACKEND_URL` with the production API URL before building
+- Set `VITE_SECRET_KEY` to a strong, stable value; changing it invalidates stored tokens
+- Configure the Firebase authorized domains for your production origin
+- Deploy the static build to Vercel, Netlify, or any static host (see `vercel.json` for SPA routing)
+- Make sure the backend `CLIENT_URL` CORS allowlist includes the web app's origin

@@ -1,12 +1,12 @@
 # Support
 
-If you have any questions or need assistance with eClassify, please don't hesitate to reach out to our support team.
+If you have any questions or need assistance with NovelNest, please don't hesitate to reach out to our support team.
 
 ## Support Resources
 
-- [Frequently Asked Questions](https://wrteamdev.github.io/eClassify/docs/faqs/)
-- [Rate Our Product](https://wrteamdev.github.io/eClassify/docs/rating/)
-- [Contact Information](https://wrteamdev.github.io/eClassify/docs/contact/)
+- [Frequently Asked Questions](/docs/faqs)
+- [Rate Our Product](/docs/rating)
+- [Contact Information](/docs/contact)
 
 ## Contact Information
 

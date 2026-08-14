@@ -25,7 +25,7 @@ const features = [
   {
     title: "Mobile Application",
     description:
-      "Build and customize your mobile application with Flutter to reach users on all devices.",
+      "Build and customize the React Native (Expo) app to reach readers on Android and iOS.",
     icon: Smartphone,
     link: "/docs/mobile-app",
     color: "text-primary",
@@ -38,22 +38,22 @@ const features = [
     link: "/docs/backend",
     color: "text-primary",
   },
-  // {
-  //   title: "Features",
-  //   description:
-  //     "Explore the powerful and flexible features that make NovelNest a complete solution for your needs.",
-  //   icon: Sparkles,
-  //   link: "/docs/features",
-  //   color: "text-primary",
-  // },
-  // {
-  //   title: "ChangeLog",
-  //   description:
-  //     "Track all updates, improvements, and changes across the NovelNest platform.",
-  //   icon: FileText,
-  //   link: "/docs/changelog",
-  //   color: "text-primary",
-  // },
+  {
+    title: "Features",
+    description:
+      "Explore the powerful and flexible features that make NovelNest a complete solution for your needs.",
+    icon: Sparkles,
+    link: "/docs/features",
+    color: "text-primary",
+  },
+  {
+    title: "ChangeLog",
+    description:
+      "Track all updates, improvements, and changes across the NovelNest platform.",
+    icon: FileText,
+    link: "/docs/changelog",
+    color: "text-primary",
+  },
 ];
 
 export default function Home() {

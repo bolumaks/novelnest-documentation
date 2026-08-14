@@ -1,111 +1,94 @@
-# NovelNest
+# NovelNest Mobile App
 
-NovelNest is a mobile reading & social platform built with **Expo + React Native** and **expo-router**.
+NovelNest is a mobile reading and social platform built with **Expo (React Native)** and **expo-router**.
 
-It lets users explore novels by **genre** and **collection**, read them chapter-by-chapter in a **customizable reader**, and engage socially through **posts, comments, likes, follows, notifications, and messages**.
-
-The app also supports **personal libraries**, **premium subscriptions via Flutterwave**, and **monetization with AdMob**.
+Readers can explore novels by genre, category, and curated collections, read them chapter-by-chapter in a customizable reader, and engage socially through posts, comments, likes, follows, notifications, and messages. The app includes **store subscriptions (expo-iap)** for premium content, **AdMob** monetization (banner, interstitial, and rewarded ads), a **coin/reward center**, and **push notifications**.
 
 ---
 
 ## Features
 
-- **Browse & Discover**
+### Browse & Discover
 
-- Explore novels by **genre** and **collections**
+- Home feed with **Trending**, **Quick Read**, and **Completed** filters
+- Explore by genre, category, and curated collections (ranking, spotlight, new releases, top rated, weekly featured)
+- Search novels by title or description
+- Novel detail pages with cover, meta (views/likes/chapters), similar novels, and reviews
 
-- Horizontal category strips with “See More” links
+### Reading Experience
 
-- **Novel Details**
+- WebView-based reader with customizable settings (font size, font family, background)
+- Chapter navigation (previous/next, chapter list modal, table of contents)
+- Auto-add to reading list on open; reading progress tracked per chapter
+- Chapter comments
+- Premium chapters unlockable with coins or premium membership
 
-- Cover, meta (views/likes/chapters), similar novels
+### Social & Community
 
-- Add/remove from personal library
+- Community feed with **Trending**, **Latest**, and **Following** tabs
+- Create, edit, and delete posts (optional spoiler flag)
+- Like, bookmark, comment, and reply
+- Novel-specific posts (recent and engagement feeds)
+- Follow authors/readers and view public profiles
+- Notifications (grouped follow/like/comment/new-chapter/new-novel/promotional) and a messages tab
 
-- **Reading Experience**
+### Account & Library
 
-- WebView-based reader
+- Email/password and **Google sign-in**
+- Forgot/reset password via emailed OTP
+- Profile editing with avatar upload
+- Change password and account settings
+- Library with **Saved Novels** and **In Progress** tabs, including reading progress
+- Reading streaks and chapter counters
 
-- Customizable reading settings (font size, font family, background)
+### Premium & Monetization
 
-- Chapter navigation (prev/next, chapter list modal)
-
-- Auto-add to reading list on open
-
-- **Social**
-
-- Global feed, following feed, and novel-specific posts
-
-- Like, comment, and create/edit posts
-
-- **User**
-
-- Auth (login/admin login)
-
-- Notifications & messages
-
-- Saved & reading lists
-
-- **Premium & Monetization**
-
-- Flutterwave-powered subscription
-
-- AdMob-ready (banner, interstitial, rewarded ads)
+- **In-app purchases (expo-iap)** for monthly and yearly premium plans (`premium_monthly`, `premium_yearly`)
+- Premium chapter gating with coins
+- **Reward center**: watch rewarded ads to earn coins
+- AdMob banner and interstitial ads shown to non-premium users
 
 ---
 
 ## Tech Stack
 
-- **Framework**: Expo (TypeScript) + expo-router
-
+- **Framework**: Expo SDK 54 + React Native 0.83 + TypeScript
+- **Routing**: expo-router
 - **UI**: Gluestack UI + NativeWind/Tailwind
-
 - **State**: Zustand + AsyncStorage
-
-- **Data**: Axios + React Query
-
+- **Data**: Axios + TanStack Query
 - **Reader**: WebView with dynamic styling
-
-- **Payments**: Flutterwave RN SDK
-
-- **Ads**: react-native-google-mobile-ads
-
-- **Theming**: Tailwind config + custom `ThemeToggle`
+- **Payments**: expo-iap (Google Play / App Store subscriptions)
+- **Ads**: react-native-google-mobile-ads (banner, interstitial, rewarded)
+- **Push**: expo-notifications + expo-server-sdk (backend)
+- **Auth**: Google Sign-In
+- **Theming**: custom `ThemeProvider` + `ThemeToggle`
 
 ---
 
 ## Project Structure (Key Parts)
 
-```
-
+```text
 app/
-
-novel/[id].tsx # Novel details
-
-read-novel/[id].tsx # Reader
-
-genre-novels/[id].tsx # Genre list
-
-create-post/[id].tsx # Post creation
-
-components/ # UI components
-
+  (tabs)/home.tsx            # Home feed
+  (tabs)/explore.tsx         # Explore / collections / search
+  (tabs)/community.tsx       # Community feed (trending, latest, following)
+  (tabs)/library.tsx         # Saved novels + reading progress
+  (tabs)/notification.tsx    # Notifications + messages
+  novel/[id].tsx             # Novel details
+  read-novel/[id].tsx        # Reader
+  toc/[id].tsx               # Table of contents
+  (screens)/sub-premium.tsx  # Premium subscription (IAP)
+  (screens)/reward-ads.tsx   # Rewarded ads / coins
+  (account)/                 # profile, settings, change password
+  (auth)/                    # signin, signup, forgot/update password
+components/                  # UI components and dialogs
 constants/
-
-constants.ts # API routes, Ads IDs, subscription endpoints
-
-controller.ts # Axios request helpers
-
-interface.ts # TS types/interfaces
-
-Colors.ts # Color theme
-
-context/store.ts # Zustand store (user, settings, library)
-
-tailwind.config.js # Tailwind setup
-
-gluestack-ui.config.json # Gluestack UI theme
-
+  constants.ts               # API routes, AdMob IDs, genres
+  controller.ts              # Axios request helpers
+  interface.ts               # TypeScript types
+  Colors.ts                  # Color theme
+context/store.ts             # Zustand store (user, settings, library, coins)
 ```
 
 ---
@@ -113,120 +96,98 @@ gluestack-ui.config.json # Gluestack UI theme
 ## Prerequisites
 
 - Node.js **18+**
-
-- npm or yarn
-
-- Expo CLI & EAS CLI (`npm i -g eas-cli`)
-
+- Expo CLI and EAS CLI (`npm i -g eas-cli`)
 - Android Studio + SDK (for Android builds)
-
 - Xcode (for iOS builds)
-
 - Backend REST API reachable at `BASE_URL`
-
-- Flutterwave account + public key
-
-- AdMob App & Unit IDs
+- AdMob app and ad unit IDs
+- Google Play Console / App Store Connect accounts for subscriptions (expo-iap)
+- Firebase project with Google Sign-In enabled
+- `google-services.json` in the project root (Android)
 
 ---
 
 ## Getting Started
 
-1.  **Unzip & Install**
-    Unzip the downloaded code. After unzipping you will have NovelNest - App Code zip folder. Unzip that folder, open in your preferred editor and run:
+1. **Install dependencies**
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
-2.  **Configure Environment**
+2. **Configure the environment**
+   - Update `constants/constants.ts` → `BASE_URL` (or use `EXPO_PUBLIC_API_URL` if you switch the app to read from env)
+   - Create a `.env` file if you prefer env-driven config:
 
-- Update `constants/constants.ts` → `BASE_URL`
+   ```env
+   EXPO_PUBLIC_API_URL=https://api.yourbackend.com/api
+   EXPO_PUBLIC_ADMOB_ANDROID_APP_ID=ca-app-pub-xxxxxxxx~yyyyyyyy
+   EXPO_PUBLIC_ADMOB_IOS_APP_ID=ca-app-pub-xxxxxxxx~zzzzzzzz
+   ```
 
-- Add `.env`:
+   - AdMob app and unit IDs live in `app.json` (Google Mobile Ads plugin) and `constants/constants.ts`
+   - Place `google-services.json` in the project root for Android
 
-Create an account on [Flutterwave](https://onboarding.flutterwave.com/signup) and get your public key.
+3. **Run in Expo**
 
-```bash
-EXPO_PUBLIC_FLW_PUBLIC_KEY=your_flutterwave_key
-```
+   ```bash
+   npx expo start
+   ```
 
-3.  **Run in Expo**
+   > ⚠️ For AdMob, IAP, and push notifications, use a **development build** (dev client), not Expo Go.
 
-```bash
-npx expo start
-```
+4. **Build a development client**
 
-> ⚠️ For AdMob & Flutterwave SDK, use a **dev client**.
+   ```bash
+   eas login
+   eas build --profile development --platform android
+   npx expo start --dev-client
+   ```
 
-4.  **Build Dev Client**
-
-```bash
-eas login
-
-eas build --profile development --platform android
-
-npx expo start --dev-client
-```
-
-Expo documentation [here](https://docs.expo.dev/get-started/introduction/). Development build documentation [here](https://docs.expo.dev/develop/development-builds/introduction/)
-
----
-
-## Example `.env`
-
-```env
-
-EXPO_PUBLIC_FLW_PUBLIC_KEY=your_flutterwave_public_key
-
-EXPO_PUBLIC_API_URL=https://api.yourbackend.com/api
-
-EXPO_PUBLIC_ADMOB_ANDROID_APP_ID=ca-app-pub-xxxxxxxx~yyyyyyyy
-
-EXPO_PUBLIC_ADMOB_IOS_APP_ID=ca-app-pub-xxxxxxxx~zzzzzzzz
-
-```
+   Expo documentation: [Get started with Expo](https://docs.expo.dev/get-started/introduction/) and [development builds](https://docs.expo.dev/develop/development-builds/introduction/)
 
 ---
 
 ## Modifying the Project
 
 - **Add API endpoints**: edit `constants/constants.ts`
+- **New screen/route**: create a file under `app/...` (expo-router)
+- **Update styling**: change `global.css`, `tailwind.config.js`, or `Colors.ts`
+- **Update naming**: change `app.json` (name, slug, identifiers) and replace all instances of "novelnest" with your app name/package name:
 
-- **New screen/route**: create under `app/…` (expo-router)
+  ![App configuration placeholder](/appjson.png)
+  _`app.json` where the app name, slug, scheme, and bundle identifiers are configured._
 
-- **Update styling**: change `tailwind.config.js` or `Colors.ts`
+- **Update app assets**: replace the logo, icon, adaptive icon, and splash image:
 
-- **Update naming**: change `app.json`
-  ![App.json](https://raw.githubusercontent.com/bolumaks/scribe-snap-guide/refs/heads/main/public/appjson.png)
-  Replace all instances of "novelnest" with your app name and Change the package name.
-- **Update app assets**: import and replace the logo, icon, adaptive icon
-  ![App assets](https://raw.githubusercontent.com/bolumaks/scribe-snap-guide/refs/heads/main/public/assets.png)
-  ![enter image description here](https://raw.githubusercontent.com/bolumaks/scribe-snap-guide/refs/heads/main/public/assets_folder.png)
-- **Reader tweaks**: adjust `context/store.ts` & `ReadingSettingsDialog`
+  ![App assets](/assets.png)
+  _Assets referenced by `app.json` (icon, adaptive icon, splash)._
 
-- **Ads**: replace AdMob IDs in `constants/constants.ts`. Get started with AdMob [here](https://admob.google.com/home/).
+  ![Assets folder](/assets_folder.png)
+  _The `assets/` folder containing images, fonts, and icons._
 
-- **Payments**: confirm `EXPO_PUBLIC_FLW_PUBLIC_KEY` is set
+- **Ads**: replace AdMob IDs in `app.json` and `constants/constants.ts`. Get started with AdMob [here](https://admob.google.com/home/).
+- **Subscriptions**: configure the `premium_monthly` / `premium_yearly` products in Google Play Console and App Store Connect; the store logic lives in `app/(screens)/sub-premium.tsx` and `hooks/useSubscriptionStatus.ts`. For the full setup guide, see [ExpoIAP setup for Expo](https://www.openiap.dev/docs/setup/expo)
+- **Reader tweaks**: adjust `context/store.ts`, `ReadingSettingsDialog`, and `read-novel/[id].tsx`
+- **Push notifications**: notification registration lives in `app/(tabs)/home.tsx`; register the device token with `POST /api/users/push-token`
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
-npm  run  test
+npm run test
 ```
 
-Uses **Jest** + **React Testing Library**.
+Uses **Jest** + **React Testing Library** (`jest-expo` preset).
 
 ---
 
-## 🚢 Deployment Notes
+## Deployment Notes
 
-- Replace `BASE_URL` with production API
-
-- Use real AdMob IDs
-
-- Secure Flutterwave keys (server verification recommended)
-
-- Test on physical devices for WebView & Ads
+- Replace `BASE_URL` with the production API URL
+- Use real AdMob IDs and app IDs
+- Configure EAS profiles in `eas.json` (`development`, `preview`, `production`)
+- Set up subscriptions and IAP products before publishing
+- Test on physical devices for WebView, ads, IAP, and push notifications
+- Store `google-services.json` and signing credentials securely

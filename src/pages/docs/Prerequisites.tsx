@@ -5,123 +5,97 @@ const prerequisitesContent = `# Prerequisites
 
 Before installing NovelNest, make sure your system meets the following requirements for each component.
 
-## For Web Application
+## Shared Requirements
 
-### VPS Hosting Requirements
+- **Node.js 18+** (Node.js 20 LTS recommended)
+- **npm** or **pnpm** for installing dependencies
+- **Git** for version control
+- A code editor (VS Code recommended)
+- An API testing tool such as Postman or Insomnia (optional, for verifying endpoints)
 
-A **Virtual Private Server (VPS)** is mandatory to ensure reliable performance and security. Shared hosting environments are not supported for the web application.
+## Backend API
 
-### Server Requirements
+### Runtime
 
-1. **VPS Hosting**: A Virtual Private Server (VPS) is **mandatory** to ensure reliable performance and security. Shared hosting environments are not supported for this web application.
+- **Node.js 18+** on the server
+- At least **3–4 GB of free RAM** to run the backend comfortably
 
-2. **Node.js Support**: The server must support **Node.js**, as it is essential for running the application.
+### Services
 
-3. **Memory Requirements**: The server should have at least **3-4 GB of free RAM** to handle the application's processes effectively.
+- **MongoDB** – local instance or [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register) (recommended)
+- **Cloudinary** account for image uploads (novel covers, collection covers, avatars)
+- **Resend** account (or any SMTP provider) for transactional email
+- **Redis** – optional, only required if you enable the Bull job queue
 
-4. **SSH Root Access**: The server must provide **SSH root access** to execute Node.js commands and manage the application.
+### Environment
 
-## For Admin Panel
+- A registered domain or the ability to set \`CLIENT_URL\` for CORS
+- HTTPS recommended for production
 
-### PHP Requirements
+## Web Application (Admin & Author Panels)
 
-**PHP Version**: NovelNest Admin panel is built using **Laravel Framework 10.0** so you need PHP version **minimum 8.1.0 or higher version** installed on your server.
+### Runtime
 
-### Database Requirements
+- Node.js **18+**
+- The NovelNest backend API running and reachable
 
-- **MySQL**: Version 5.7+ or MySQL 8.0+
-- **PostgreSQL**: Version 10.0+ (alternative to MySQL)
+### Accounts
 
-### Web Server Requirements
+- A **Firebase project** with Google Authentication enabled (for Google sign-in)
+- The admin account seeded in the backend database
 
-- **Apache**: Version 2.4+ with mod_rewrite enabled
-- **Nginx**: Version 1.18+ (alternative to Apache)
+### Hosting
 
-### PHP Extensions
+- Any static hosting platform (Vercel, Netlify, or a VPS) for the built web app
+- A VPS or Node.js host for the backend (if not using a platform service)
 
-The following PHP extensions must be installed:
-
-- BCMath PHP Extension
-- Ctype PHP Extension  
-- Fileinfo PHP Extension
-- JSON PHP Extension
-- Mbstring PHP Extension
-- OpenSSL PHP Extension
-- PDO PHP Extension
-- Tokenizer PHP Extension
-- XML PHP Extension
-- GD PHP Extension
-- cURL PHP Extension
-
-## For Mobile App
+## Mobile App (Expo / React Native)
 
 ### Development Environment
 
-1. **Flutter Version**: Flutter stable channel **3.24.2** SDK version
-
-2. **Java Version**: JDK version **22**
+- **Expo SDK 54** with **React Native 0.83**
+- **Expo CLI** and **EAS CLI** (install with \`npm i -g eas-cli\`)
 
 ### Platform-Specific Requirements
 
-#### For Android Development
+#### Android
 
-- **Android Studio**: Latest stable version
-- **Android SDK**: API level 21 (Android 5.0) or higher
-- **Android SDK Build-Tools**: Latest version
-- **Android Emulator** or physical Android device for testing
+- **Android Studio** with the Android SDK and platform tools
+- A physical Android device or emulator for testing
+- A \`google-services.json\` file in the project root
 
-#### For iOS Development (macOS only)
+#### iOS (macOS only)
 
-- **Xcode**: Version 12.0 or higher
-- **iOS Simulator** or physical iOS device for testing
-- **CocoaPods**: Latest stable version
+- **Xcode** (latest stable version)
+- CocoaPods (managed automatically by Expo)
+- An iOS simulator or physical device for testing
+
+### Accounts & Keys
+
+- **AdMob** account with app and ad unit IDs
+- **Google Play Console** and/or **App Store Connect** accounts for subscriptions (expo-iap products: \`premium_monthly\`, \`premium_yearly\`). See the [ExpoIAP setup guide](https://www.openiap.dev/docs/setup/expo) for configuring in-app purchases with Expo
+- A **Firebase** project for Google sign-in and push notifications
 
 ## Network Requirements
 
-### Domain & SSL
-
-- **Domain Name**: A registered domain name
-- **SSL Certificate**: Valid SSL certificate for HTTPS (recommended: Let's Encrypt)
-
-### Firewall & Ports
-
-- **Port 80**: For HTTP traffic (redirects to HTTPS)
-- **Port 443**: For HTTPS traffic  
-- **Port 22**: For SSH access
-- **Custom Ports**: As configured for your application
-
-## Development Tools
-
-### Required Software
-
-- **Git**: Version control system
-- **Code Editor**: VS Code, PhpStorm, or similar
-- **Terminal/Command Line**: Access to command line interface
-
-### Recommended Tools
-
-- **Database Management**: phpMyAdmin, Adminer, or database GUI client
-- **API Testing**: Postman, Insomnia, or similar
-- **File Transfer**: SFTP client (FileZilla, WinSCP, etc.)
-
-## Important Notes
-
-> **VPS Requirement**: A VPS server is only required if you plan to use the **web application**. For hosting the web app, a VPS server is mandatory to ensure proper functionality and performance. 
-
-> **Shared Hosting**: If you are only using the **mobile app** and the **admin panel**, you can opt for a **shared hosting service** as it is sufficient for these components.
+- **Port 80/443**: for the web app and API (HTTPS recommended)
+- **Port 22**: SSH access for server management
+- **Custom port**: the backend API port (default \`7980\`, sample \`.env\` uses \`8099\`) must be reachable from the web app and mobile app
 
 ## Verification Checklist
 
 Before proceeding with installation, verify that you have:
 
-- [ ] VPS server with root access (for web application)
-- [ ] PHP 8.1+ installed (for admin panel)
-- [ ] Database server configured
-- [ ] Node.js environment ready (for web application)  
-- [ ] Flutter SDK installed (for mobile app)
-- [ ] Java JDK 22 installed (for mobile app)
-- [ ] Domain name and SSL certificate
-- [ ] Development tools installed
+- [ ] Node.js 18+ installed
+- [ ] MongoDB database created and connection string ready
+- [ ] Cloudinary account and API keys ready
+- [ ] Resend account with a verified domain and API key
+- [ ] Backend environment variables prepared (\`JWT_SECRET_USERS\`, \`JWT_SECRET_ADMIN\`, etc.)
+- [ ] Firebase project configured (for web and mobile)
+- [ ] Expo CLI and EAS CLI installed
+- [ ] Android Studio (Android) or Xcode (iOS) ready
+- [ ] AdMob and store accounts ready (ads and subscriptions)
+- [ ] Domain name and SSL certificate (production)
 
 ## Next Steps
 

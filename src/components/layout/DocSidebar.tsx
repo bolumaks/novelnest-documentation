@@ -12,7 +12,9 @@ import {
   Search,
   Contact,
   Contact2,
+  Download,
   MessageCircleQuestion,
+  ShieldCheck,
   StarHalf,
   Home,
 } from "lucide-react";
@@ -32,8 +34,12 @@ import { cn } from "@/lib/utils";
 
 const navigationItems = [
   {
-    title: "",
-    items: [{ title: "Introduction", url: "/docs/introduction", icon: Home }],
+    title: "Getting Started",
+    items: [
+      { title: "Introduction", url: "/docs/introduction", icon: Home },
+      { title: "Prerequisites", url: "/docs/prerequisites", icon: Rocket },
+      { title: "Installation", url: "/docs/installation", icon: Download },
+    ],
   },
   {
     title: "Applications",
@@ -52,10 +58,10 @@ const navigationItems = [
   },
   {
     title: "Support",
-
     items: [
       { title: "Support", url: "/docs/support", icon: Contact },
       { title: "FAQs", url: "/docs/faqs", icon: MessageCircleQuestion },
+      { title: "License", url: "/docs/license", icon: ShieldCheck },
       { title: "Rating", url: "/docs/rating", icon: StarHalf },
       { title: "Contact", url: "/docs/contact", icon: Contact2 },
     ],
@@ -74,7 +80,7 @@ export function DocSidebar() {
     <Sidebar
       className={cn(
         "border-r border-sidebar-border",
-        collapsed ? "w-14" : "w-64"
+        collapsed ? "w-14" : "w-64",
       )}
     >
       <SidebarContent className="bg-sidebar">
@@ -115,7 +121,7 @@ export function DocSidebar() {
                               "flex items-center text-black gap-3 px-3 py-2 rounded-md transition-all duration-200",
                               "hover:bg-[#e0e0e0]",
 
-                              navIsActive && "bg-[#e0e0e0] font-medium"
+                              navIsActive && "bg-[#e0e0e0] font-medium",
                             )
                           }
                         >
