@@ -7,7 +7,7 @@ Before installing NovelNest, make sure your system meets the following requireme
 
 ## Shared Requirements
 
-- **Node.js 18+** (Node.js 20 LTS recommended)
+- **Node.js 24** for the documented setup
 - **npm** or **pnpm** for installing dependencies
 - **Git** for version control
 - A code editor (VS Code recommended)
@@ -17,32 +17,34 @@ Before installing NovelNest, make sure your system meets the following requireme
 
 ### Runtime
 
-- **Node.js 18+** on the server
+- Node.js 24 was used to verify the backend build
 - At least **3–4 GB of free RAM** to run the backend comfortably
 
 ### Services
 
-- **MongoDB** – local instance or [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register) (recommended)
+- **MongoDB** – a transaction-capable replica set, either local or on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register)
 - **Cloudinary** account for image uploads (novel covers, collection covers, avatars)
-- **Resend** account (or any SMTP provider) for transactional email
+- **Resend** API key and a sender on a verified domain for password-reset emails
 - **Redis** – optional, only required if you enable the Bull job queue
 
 ### Environment
 
 - A registered domain or the ability to set \`CLIENT_URL\` for CORS
-- HTTPS recommended for production
+- Four independent JWT signing secrets and initial admin credentials
+- Google OAuth web client IDs for the backend audience allowlist
+- HTTPS for the production API and AdMob reward callback
 
 ## Web Application (Admin & Author Panels)
 
 ### Runtime
 
-- Node.js **18+**
+- Node.js 24 for the documented setup
 - The NovelNest backend API running and reachable
 
 ### Accounts
 
 - A **Firebase project** with Google Authentication enabled (for Google sign-in)
-- The admin account seeded in the backend database
+- Initial admin email and password configured for the first backend startup
 
 ### Hosting
 
@@ -68,29 +70,31 @@ Before installing NovelNest, make sure your system meets the following requireme
 
 - **Xcode** (latest stable version)
 - CocoaPods (managed automatically by Expo)
+- Matching Firebase iOS configuration supplied through the EAS file variable \`GOOGLE_SERVICES_PLIST\`
 - An iOS simulator or physical device for testing
 
 ### Accounts & Keys
 
-- **AdMob** account with app and ad unit IDs
+- **AdMob** account with rewarded unit IDs and a server-side verification callback URL
 - **Google Play Console** and/or **App Store Connect** accounts for subscriptions (expo-iap products: \`premium_monthly\`, \`premium_yearly\`). See the [ExpoIAP setup guide](https://www.openiap.dev/docs/setup/expo) for configuring in-app purchases with Expo
+- Backend credentials with Google Play Developer API access and the Apple app-specific shared secret for the platforms you sell on
 - A **Firebase** project for Google sign-in and push notifications
 
 ## Network Requirements
 
 - **Port 80/443**: for the web app and API (HTTPS recommended)
 - **Port 22**: SSH access for server management
-- **Custom port**: the backend API port (default \`7980\`, sample \`.env\` uses \`8099\`) must be reachable from the web app and mobile app
+- **Custom port**: the backend API port (default \`7980\`, sample \`env.example\` sets \`3000\`) must be reachable from the web app and mobile app
 
 ## Verification Checklist
 
 Before proceeding with installation, verify that you have:
 
-- [ ] Node.js 18+ installed
-- [ ] MongoDB database created and connection string ready
+- [ ] Node.js and the package manager installed
+- [ ] MongoDB replica-set connection string ready
 - [ ] Cloudinary account and API keys ready
 - [ ] Resend account with a verified domain and API key
-- [ ] Backend environment variables prepared (\`JWT_SECRET_USERS\`, \`JWT_SECRET_ADMIN\`, etc.)
+- [ ] Backend environment prepared with four distinct signing keys and initial admin credentials
 - [ ] Firebase project configured (for web and mobile)
 - [ ] Expo CLI and EAS CLI installed
 - [ ] Android Studio (Android) or Xcode (iOS) ready

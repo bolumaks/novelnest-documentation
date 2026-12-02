@@ -4,7 +4,7 @@ This is the backend service for **NovelNest**, a reading and social platform.
 
 It is built with **Node.js (TypeScript)**, **Express**, and **MongoDB (Mongoose)**, and exposes a REST API for novels, chapters, users, posts, comments, reviews, collections, notifications, earnings, payouts, and admin operations.
 
-The backend integrates with **Cloudinary** for media uploads, **Resend/Nodemailer** for email, **Expo** for push notifications, and uses **JWT-based authentication** with separate user and admin secrets.
+The backend integrates with **Cloudinary** for media uploads, **Resend** for password-reset email, **Expo** for push notifications, and uses **JWT-based authentication** with separate signing keys for user and admin access and refresh tokens.
 
 ---
 
@@ -13,7 +13,7 @@ The backend integrates with **Cloudinary** for media uploads, **Resend/Nodemaile
 ### Authentication & Accounts
 
 - User and admin login
-- Google sign-in (auto-registers new Google users)
+- Google sign-in verifies the ID token and creates an account on first sign-in
 - JWT authentication with role separation (user / admin / user-or-admin)
 - Password reset via emailed OTP and password change flow
 - Profile update with avatar upload to Cloudinary
@@ -36,10 +36,10 @@ The backend integrates with **Cloudinary** for media uploads, **Resend/Nodemaile
 
 ### Premium & Monetization
 
-- Premium chapters flagged by authors
+- Authors can mark chapters as premium. The API releases the text to the author, a verified subscriber, or a reader who unlocked that chapter with coins.
 - Configurable earning rates per novel view, chapter view, and premium chapter view
 - Author earnings, available balance, pending payouts, and monthly earnings
-- Payout requests and admin payout processing
+- Store-verified subscriptions, server-side reward balances, and transactional payouts
 - In-app notifications plus push notifications for new chapters, new novels, and promotional campaigns
 
 ### Admin
@@ -64,7 +64,7 @@ The backend integrates with **Cloudinary** for media uploads, **Resend/Nodemaile
 - **Database**: MongoDB (Mongoose)
 - **Auth**: JWT + bcrypt
 - **File Uploads**: Multer + Cloudinary
-- **Email**: Resend + Nodemailer
+- **Password-reset email**: Resend
 - **Push Notifications**: Expo Server SDK
 - **Logging**: Winston + Daily Rotate
 - **Job Queue**: Bull (Redis required if enabled)
@@ -86,17 +86,17 @@ src/
   index.ts       # Server entry point
 ```
 
-Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`, `Review`, `Collection`, `Notification`, `Payout`, `Campaign`, `ResetPasswordOTP`.
+Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`, `Review`, `Collection`, `Notification`, `Payout`, `Campaign`, `ResetPasswordOTP`. The backend also stores verified subscriptions, rewarded-ad transactions, credited views, and rate-limit counters.
 
 ---
 
 ## Prerequisites
 
-- Node.js **18+**
+- Node.js 24 was used to verify the backend build
 - npm or pnpm
-- MongoDB instance (local or Atlas)
+- MongoDB Atlas or a local replica set with transaction support
 - Cloudinary account (for image uploads)
-- Resend API key or SMTP credentials (for email)
+- Resend API key and a sender on a verified domain for reset emails
 - Redis (optional, only if enabling the Bull queue)
 
 ---
@@ -106,29 +106,44 @@ Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`,
 1. **Install dependencies**
 
    ```bash
-   npm install
-   # or
-   pnpm install
+   npm ci
+   cp env.example .env
    ```
 
 2. **Configure environment**
 
-   Copy `.env.example` to `.env` and fill in the values:
+   Set the following values in the backend's `.env`. Generate four independent, random signing secrets. Keep these values on the backend. The web and mobile builds only need their public configuration.
 
    ```env
-   PORT=8099
-   DB_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/novelnest
-   JWT_SECRET_USERS=your_jwt_secret_for_users
-   JWT_SECRET_ADMIN=your_jwt_secret_for_admin
-   JWT_EXPIRE=60d
-   CLOUDINARY_CLOUD_NAME=xxxx
-   CLOUDINARY_API_KEY=xxxx
-   CLOUDINARY_API_SECRET=xxxx
-   RESEND_KEY=your_resend_key
-   CLIENT_URL=https://www.yourdomain.com
-   ADMIN_ACCOUNT_EMAIL=admin@yourdomain.com
-   ADMIN_ACCOUNT_PASSWORD=your_admin_password
+   PORT=3000
+   DB_URI=mongodb+srv://<user>:<password>@<cluster>/novelnest
+   JWT_SECRET_USERS=<user-access-secret>
+   JWT_REFRESH_SECRET_USERS=<user-refresh-secret>
+   JWT_SECRET_ADMIN=<admin-access-secret>
+   JWT_REFRESH_SECRET_ADMIN=<admin-refresh-secret>
+   ADMIN_ACCOUNT_EMAIL=admin@example.com
+   ADMIN_ACCOUNT_PASSWORD=<unique-initial-admin-password>
+   CLIENT_URL=http://localhost:5272
+   CLOUDINARY_CLOUD_NAME=<cloud-name>
+   CLOUDINARY_API_KEY=<key>
+   CLOUDINARY_API_SECRET=<secret>
+   RESEND_KEY=<resend-api-key>
+   RESET_EMAIL_FROM=NovelNest <accounts@example.com>
+   GOOGLE_CLIENT_IDS=<web-oauth-client-id>
+   GOOGLE_PLAY_PACKAGE=<android-application-id>
+   GOOGLE_APPLICATION_CREDENTIALS=/secure/path/play-service-account.json
+   APPLE_BUNDLE_ID=<ios-bundle-id>
+   APPLE_SHARED_SECRET=<app-specific-shared-secret>
+   APPLE_ALLOW_SANDBOX=false
+   ADMOB_REWARDED_UNIT_IDS=<numeric-rewarded-unit-id>
+   TRUSTED_PROXY_SUBNETS=
    ```
+
+   List every accepted Google OAuth **web client ID** in `GOOGLE_CLIENT_IDS`, separated by commas. For Play verification, give the backend identity access to the app's subscription purchases through the Google Play Developer API. The library uses Google Application Default Credentials. For Apple, use the bundle ID and shared secret for the app that sells the subscription. Enable `APPLE_ALLOW_SANDBOX=true` on the test or review deployment to allow sandbox receipt verification.
+
+   Set the rewarded unit's server-side verification URL to `https://<api-host>/api/coins/reward-callback`. In `ADMOB_REWARDED_UNIT_IDS`, list the numeric ad unit values accepted by this backend, separated by commas. If a reverse proxy supplies client IPs, set `TRUSTED_PROXY_SUBNETS` to its trusted addresses or CIDRs so rate limits apply to the correct client.
+
+   > **Screenshot to add here** — Show the AdMob rewarded unit's server-side verification settings with the callback path visible. Use a sample hostname and obscure account identifiers.
 
    **MongoDB**: Create an account [here](https://www.mongodb.com/cloud/atlas/register), create a project, and build a cluster:
 
@@ -157,12 +172,9 @@ Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`,
    ![Resend API keys screen](/Screenshot%202025-09-08%20141811.png)
    *Resend dashboard showing the API key.*
 
-3. **Seed the admin account**
+3. **Initialize a fresh database**
 
-   The backend does not expose a public "register admin" endpoint. Create the first admin by either:
-
-   - Setting `ADMIN_ACCOUNT_EMAIL` and `ADMIN_ACCOUNT_PASSWORD` in `.env` and uncommenting `createAdminAccount()` in `src/index.ts`, or
-   - Inserting an `Admin` document directly in MongoDB (the password is hashed with bcrypt, salt rounds = 10).
+   Set `ADMIN_ACCOUNT_EMAIL` to a valid address and `ADMIN_ACCOUNT_PASSWORD` to a unique password of at least eight characters before starting the API. Startup checks the four signing keys, connects to MongoDB, creates missing default settings, and creates the first admin if the database has none. The server starts listening after these steps succeed. Subsequent starts reuse the existing admin and settings.
 
 4. **Run in development**
 
@@ -170,7 +182,7 @@ Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`,
    npm run dev
    ```
 
-   Starts the server with nodemon. The port is read from `PORT` (default `7980`; the included `.env` uses `8099`).
+   Starts the server with nodemon. The port comes from `PORT`. The sample sets `3000` and the fallback is `7980`. With the sample configuration, `curl http://localhost:3000/health` should return `{"status":"ok"}`.
 
 5. **Build and run in production**
 
@@ -183,20 +195,23 @@ Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`,
 
 ## API Endpoints
 
-Base URL: `http://localhost:<PORT>/api`
+Use `http://localhost:3000/api` with the sample environment. Send the access token as `Authorization: Bearer <accessToken>` on protected requests. User and admin sign-in return an `accessToken` valid for 15 minutes and a `refreshToken` valid for 30 days. On an expired access token, send `{"refreshToken":"<current-refresh-token>"}` to the appropriate refresh endpoint, store **both** replacements, and retry the original request once. Logout revokes the stored refresh token. Users with sessions from the previous token format must sign in again.
+
+Authentication requests share a limit of 10 per IP per 15 minutes across user and admin login, refresh and logout, user registration, and password changes. Reset-email requests have a separate limit of 3 per IP per 15 minutes, and reset submissions have a limit of 5. Novel and chapter view credits share a limit of 30 per authenticated reader per minute. MongoDB shares the counters between API instances. After HTTP `429`, wait for the indicated retry interval.
 
 ### Users (`/api/users`)
 
 | Method | Endpoint | Description | Auth |
 | --- | --- | --- | --- |
-| POST | `/register` | Register a new user (email or Google) | Public |
-| POST | `/login` | Login with email/username/password or Google | Public |
-| POST | `/token` | Issue a JWT for an existing email | Public |
+| POST | `/register` | Register with `name`, `email`, `password`, or use Google ID-token sign-in | Public |
+| POST | `/login` | Sign in with `email_or_username` and `password`, or a Google ID token | Public |
+| POST | `/refresh-token` | Rotate a user session with `refreshToken` | Refresh token |
+| POST | `/logout` | Revoke the user’s refresh token | User |
 | GET | `/getUser/:id` | Get a public user by ID or `@username` | Public |
 | GET | `/profile/posts/:id` | Get a user's posts, novels, likes, and replies | Public |
-| POST | `/resetPasswordMail` | Send a password-reset OTP email | Public |
-| POST | `/resetPassword` | Reset password with OTP + new password | Public |
-| GET | `/me` | Get the current user | User |
+| POST | `/resetPasswordMail` | Send a six-digit, ten-minute code to `email` | Public |
+| POST | `/resetPassword` | Submit the same `email`, the six-digit `code` as a string, and `newPassword` (at least eight characters) | Public |
+| GET | `/me` | Get the current user, verified premium status, `purchaseAccountToken`, and chapter coin price | User |
 | GET | `/profile` | Get the current user's profile with populated lists | User |
 | GET | `/me/posts` | Get current user's posts, bookmarks, novels, liked, and commented posts | User |
 | GET | `/me/liked` | Get posts liked by the current user | User |
@@ -208,25 +223,41 @@ Base URL: `http://localhost:<PORT>/api`
 | GET | `/library` | Get saved, reading, and completed novels | User |
 | POST | `/addToLibrary` | Save a novel to the library | User |
 | POST | `/addToReading` | Add a novel to the reading list | User |
-| POST | `/readChapter` | Record a chapter read (progress + streak) | User |
+| POST | `/readChapter` | Update the reader’s current chapter | User |
 | POST | `/removeFromLibrary` | Remove a novel from the library | User |
 | GET | `/savedNovels` | Get saved novels | User |
 | POST | `/changePassword` | Change password (old + new) | User |
 | POST | `/toggleFollowing` | Follow/unfollow a user | User |
-| POST | `/subscribePremium` | Mark a user as premium with a plan (`monthly`/`yearly`) | User |
+| POST | `/subscribePremium` | Verify store evidence and return `plan` and `currentPeriodEnd` | User |
 | POST | `/update` | Update profile (multipart, optional avatar) | User |
 | POST | `/push-token` | Register or clear the Expo push token | User |
+
+For Google login or registration, send `{"isGoogle":true,"idToken":"<Google-ID-token>"}`. The backend validates Google's signature and audience, requires a verified email, and uses the Google subject to identify the account. Password accounts retain password sign-in. The former `POST /api/users/token` endpoint has been removed.
+
+A successful password reset consumes the code and clears the account's remaining reset codes and stored refresh token. A code issued to one email cannot reset another account.
+
+### Coins (`/api/coins`)
+
+| Method | Endpoint | Description | Auth |
+| --- | --- | --- | --- |
+| GET | `/balance` | Returns `coins` and `unlockedChapters` | User |
+| POST | `/unlock-chapter` | Send `chapterId` and optionally the displayed `expectedCost`. Debits once and returns the updated balance. | User |
+| GET | `/reward-callback` | Credits the signed reward amount once per AdMob transaction ID. Configure this URL in AdMob. | AdMob signature |
+
+An unlock returns `402` for insufficient coins and `409` when the quoted cost changed. Refresh the chapter to display the new price before retrying. A repeated unlock for a chapter the reader can already access returns the balance without a second debit.
 
 ### Admin (`/api/admin`)
 
 | Method | Endpoint | Description | Auth |
 | --- | --- | --- | --- |
-| POST | `/login` | Admin login | Public |
+| POST | `/login` | Admin email and password sign-in | Public |
+| POST | `/refresh-token` | Rotate an admin session with `refreshToken` | Admin refresh token |
+| POST | `/logout` | Revoke the admin’s refresh token | Admin |
 | GET | `/getCurrentAdmin` | Get the current admin | Admin |
 | GET | `/settings` | Get platform settings (earning rates) | Admin |
 | PUT | `/settings/:id` | Update platform settings | Admin |
 | GET | `/earnings` | Earnings summary + pending/completed payouts | Admin |
-| POST | `/process-payout/:id` | Mark a payout as completed | Admin |
+| POST | `/process-payout/:id` | Complete a pending payout and release its reserved amount in one transaction | Admin |
 | GET | `/getAdminStats` | Platform statistics | Admin |
 | GET | `/getAllUsers` | List users (search, `isAuthor` filter, pagination) | Admin |
 | GET | `/author` | List authors with aggregated stats | Admin |
@@ -242,8 +273,8 @@ Base URL: `http://localhost:<PORT>/api`
 | GET | `/novels/:id` | Novels by author ID (paginated) | Public |
 | GET | `/me` | Current author + stats + completed payouts | User |
 | GET | `/novels` | Current author's novels (paginated) | User |
-| GET | `/novel/:id` | Author view of a novel with chapters | User |
-| POST | `/request-payout` | Request a payout from the available balance | User |
+| GET | `/novel/:id` | Novel and chapter text for the editor or admin panel | Novel owner or admin |
+| POST | `/request-payout` | Reserve a positive amount from the available balance | Author |
 
 ### Novels (`/api/novel`)
 
@@ -258,11 +289,11 @@ Base URL: `http://localhost:<PORT>/api`
 | GET | `/searchNovels/:query` | Search novels | Public |
 | GET | `/getUserNovels/:id` | Novels by user | Public |
 | GET | `/:id` | Novel details with author, chapters, reviews | Public |
-| POST | `/:id/views` | Increment novel views | Public |
+| POST | `/:id/views` | Record an eligible reader view | User |
 | POST | `/` | Create a novel (multipart cover) | User |
-| POST | `/create` | Bulk-create novels for an author | Public |
+| POST | `/create` | Bulk-create novels for the signed-in user. A supplied `author_id` must match that user. | User |
 | PUT | `/:id` | Update a novel (multipart cover) | User (owner) |
-| DELETE | `/:id` | Delete a novel | User/Admin |
+| DELETE | `/:id` | Delete a novel | Novel owner or admin |
 | POST | `/:id/like` | Toggle a novel like | User |
 | POST | `/:id/review` | Add a review/rating | User |
 
@@ -270,13 +301,16 @@ Base URL: `http://localhost:<PORT>/api`
 
 | Method | Endpoint | Description | Auth |
 | --- | --- | --- | --- |
-| GET | `/novel/:novelId/chapters` | All chapters of a novel | Public |
-| GET | `/:id` | Chapter details (tracks views + earnings) | Public |
-| POST | `/` | Create a chapter (supports `isPremium`) | User |
-| PUT | `/:id` | Update a chapter | User |
-| DELETE | `/:id` | Delete a chapter | User |
+| GET | `/novel/:novelId/chapters` | Chapter metadata, with chapter text omitted | Public |
+| GET | `/:id` | Read a free chapter or check access to a premium chapter | Optional user token |
+| POST | `/:id/views` | Record an eligible reader view of an accessible chapter | User |
+| POST | `/` | Create a chapter in an owned novel | Novel owner |
+| PUT | `/:id` | Edit `title`, `content`, or `isPremium`. The server controls views and earnings. | Novel owner |
+| DELETE | `/:id` | Delete a chapter | Novel owner |
 | POST | `/comment/:id` | Add a comment to a chapter | User |
 | GET | `/comment/:id` | Comments on a chapter | Public |
+
+For a locked premium chapter, `GET /api/chapter/:id` returns HTTP `200` with `isPremiumLocked: true`, the current `premiumChapterCoins`, and chapter metadata. The response omits `chapter.content`. The novel's author, a reader with a verified active subscription, or a reader with a coin unlock receives the text. Reading metadata and comments does not credit earnings.
 
 ### Posts (`/api/posts`)
 
@@ -284,7 +318,7 @@ Base URL: `http://localhost:<PORT>/api`
 | --- | --- | --- | --- |
 | GET | `/trending` | Posts sorted by views | Public |
 | GET | `/latest` | Posts sorted by creation date | Public |
-| GET | `/:id` | Post details (increments views) | Public |
+| GET | `/:id` | Post details | Public |
 | GET | `/getPostComments/:id` | Comments on a post | Public |
 | GET | `/getUserPosts/:id` | Posts by user | Public |
 | GET | `/novel/recent-posts/:novelId` | Recent posts for a novel | Public |
@@ -296,7 +330,7 @@ Base URL: `http://localhost:<PORT>/api`
 | DELETE | `/:id` | Delete a post and its related data | User (owner) |
 | POST | `/:id/like` | Toggle a post like | User |
 | POST | `/:id/bookmark` | Toggle a post bookmark | User |
-| POST | `/:id/view` | Increment post views | Public |
+| POST | `/:id/view` | Increment post views | User |
 
 ### Comments (`/api/comments`)
 
@@ -314,14 +348,30 @@ Base URL: `http://localhost:<PORT>/api`
 | Method | Endpoint | Description | Auth |
 | --- | --- | --- | --- |
 | GET | `/` | List collections (optional `type`, `populate=true`) | Public |
-| GET | `/:id` | Collection details (optional `view=true` to count a view) | Public |
+| GET | `/:id` | Collection details | Public |
 | POST | `/` | Create a collection (multipart cover) | Admin |
-| PUT | `/:id` | Update a collection | Public |
-| DELETE | `/:id` | Delete a collection | Public |
+| PUT | `/:id` | Update a collection | Owning admin |
+| DELETE | `/:id` | Delete a collection | Owning admin |
 | GET | `/:id/novels-not-in-collection` | Novels available to add | Public |
-| POST | `/remove-novel` | Remove a novel from a collection | Public |
+| POST | `/remove-novel` | Remove a novel from a collection | Owning admin |
 
-See `/src/routes/*.ts` for the source of truth.
+The API assigns `author_id` from the signed-in admin when creating a collection and checks any supplied `author_id` against that identity. Only the creating admin can change or delete a collection with a recorded owner. An authenticated admin can still maintain legacy collections that have no owner recorded.
+
+### Subscription verification
+
+Before starting a store purchase, fetch `GET /api/users/me` and pass its `purchaseAccountToken` to Google Play as the obfuscated account ID or to StoreKit as the app account token. On purchase or restore, send one of these JSON bodies to `POST /api/users/subscribePremium` with the user's access token.
+
+```json
+{ "platform": "android", "receipt": "<Google Play purchase token>" }
+```
+
+```json
+{ "platform": "ios", "receipt": "<base64 App Store receipt>" }
+```
+
+The backend checks Play's subscription record or Apple's `verifyReceipt` response for the configured app, product, account and expiry. The supported product IDs are `premium_monthly` and `premium_yearly`. The response contains the verified plan and period end. The mobile app finishes the transaction after verification succeeds. Subsequent access checks reuse a recent store check for up to five minutes and enforce the stored expiry.
+
+See `src/routes/*.ts` for the route definitions.
 
 ---
 
@@ -334,7 +384,9 @@ The backend tracks earnings based on configurable rates in `AdminSettings`:
 - `premiumChapterViewsAmount` – amount earned per premium chapter view
 - `premiumChapterCoins` – coin cost charged to readers for premium chapters
 
-When a chapter or novel is opened, the corresponding earnings service (`services/earningsProcessing.ts`) credits the author's total earnings, available balance, and monthly earnings. Authors can request payouts (`/api/author/request-payout`), which creates a pending `Payout`; admins approve them from the payments page or via `/api/admin/process-payout/:id`.
+The mobile client submits a separate authenticated view when a reader opens a novel or an accessible chapter. One reader can credit a given novel or chapter once per UTC day. The author's own views earn nothing. An eligible view credits the configured rate once and updates the author's available balance, total earnings, and monthly earnings in the same transaction.
+
+To request a payout, send a positive numeric `amount` and a UUID `requestId` to `POST /api/author/request-payout`. Reuse the same ID and amount when retrying that request. The API returns its original reference. A new request reserves the amount by moving it from available balance to pending payout. An admin can complete it once with `POST /api/admin/process-payout/:id`. This records completion in NovelNest. The endpoint does not initiate a bank or PayPal transfer.
 
 ---
 
@@ -362,13 +414,20 @@ In-app notifications are stored in the `Notification` model at the same time. Us
 
 ## Testing
 
-No formal test suite is configured. We recommend adding **Jest** or **Vitest** with `supertest` for route-level tests.
+Start a disposable MongoDB replica set on loopback, then run:
+
+```bash
+npm run build
+node --test tests/security.test.cjs
+```
+
+The suite uses port `27017` by default. Set `TEST_MONGO_PORT` for another port. It creates and removes a randomly named test database and exercises startup, sessions, reset codes, permissions, premium access, reward credits, payouts and rate limits. External provider responses use test fixtures. Before release, verify Google sign-in, email delivery, store purchase and restore, and an AdMob reward against the deployed configuration.
 
 ---
 
 ## Deployment Notes
 
-- Set all environment variables on the server, especially `JWT_SECRET_USERS` and `JWT_SECRET_ADMIN` (keep them strong and unique)
+- Set all environment variables on the server, including all four distinct JWT signing keys and the store credentials
 - Use a managed MongoDB (e.g., Atlas) with backups
 - Configure `CLIENT_URL` to match the allowed web origin (CORS)
 - Serve the compiled `dist/` with a process manager (PM2) or a platform like Render/Railway/Fly

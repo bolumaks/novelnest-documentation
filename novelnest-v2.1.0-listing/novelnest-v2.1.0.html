@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NovelNest v2.1.0 – Novel Reading &amp; Social Platform</title>
+  </head>
+  <body>
+    <h1>NovelNest v2.1.0 – Novel Reading &amp; Social Platform</h1>
+    <p><strong><a href="https://novelnest-documentation.vercel.app/">Read the official NovelNest documentation</a></strong> for installation, configuration, API endpoints and release notes.</p>
+    <p>NovelNest connects an Android and iOS reading app with web panels for authors and administrators.
+      Readers can discover novels by genre, save titles to their library, adjust the chapter reader, and discuss stories through posts, comments and reviews.
+      Authors can publish chapters from a rich text editor and follow their earnings from eligible reads.</p>
+
+    <h2>What&rsquo;s Included</h2>
+    <table>
+      <thead><tr><th scope="col">Package</th><th scope="col">What you receive</th></tr></thead>
+      <tbody>
+        <tr><td>Readers app</td><td>React Native and Expo source for Android and iOS, including the chapter reader, personal library and community feed.</td></tr>
+        <tr><td>Author panel</td><td>React, Vite and TypeScript tools for managing novels, editing chapters, viewing earnings and requesting payouts.</td></tr>
+        <tr><td>Admin panel</td><td>Web tools for managing readers, authors, novels, curated collections, earning rates, chapter coin prices and payouts.</td></tr>
+        <tr><td>Backend API</td><td>Node.js, Express, TypeScript and MongoDB source for accounts, content, notifications, store subscriptions, coins and payouts.</td></tr>
+        <tr><td>Setup and updates</td><td>Step-by-step documentation for all three projects and lifetime free product updates.</td></tr>
+      </tbody>
+    </table>
+    <p><strong>External service costs are not included in the purchase price.</strong>
+      You supply the provider accounts and pay any applicable fees for Cloudinary media storage and delivery,
+      transactional email through Resend or an SMTP provider used with Nodemailer, and infrastructure or paid services used with Expo Push Notifications.
+      Charges depend on your providers, plans and usage.</p>
+    <p>The Regular and Extended licenses include the same NovelNest source code, product features, setup documentation and support scope.</p>
+
+    <h2>Demo Instructions</h2>
+    <p>Choose a role below, open its demo sign-in page, and enter the email and password from the same row.</p>
+    <table>
+      <thead><tr><th scope="col">Demo sign-in</th><th scope="col">Email</th><th scope="col">Password</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://novelnest-web.vercel.app/auth/login">Author panel</a></td><td><code>author@novelnest.com</code></td><td><code>password</code></td></tr>
+        <tr><td><a href="https://novelnest-web.vercel.app/auth/admin">Admin panel</a></td><td><code>admin@novelnest.com</code></td><td><code>password</code></td></tr>
+      </tbody>
+    </table>
+    <p>In the author panel, open <strong>My Novels</strong> to explore chapter management or <strong>Earnings</strong> to view balances.
+      In the admin panel, open <strong>Collections</strong> to explore curation or <strong>Payments</strong> to view payout records.
+      These credentials are for the public demo. During installation, choose your own initial admin credentials.</p>
+
+    <h2>Reading and Community</h2>
+    <p>Browse curated collections, search by title, or open a novel to see its chapters and reviews.
+      Readers can adjust the font size and background, follow authors, and save books for later.
+      The community feed brings together discussions, spoiler-marked posts and replies.</p>
+    <p><img src="https://res.cloudinary.com/dyswyf2ab/image/upload/c_scale,h_800,f_jpg/v1758280102/ft1_srjgwj.jpg" alt="Reader home in light and dark themes" width="608" height="800" style="max-width:100%;height:auto"></p>
+    <p><img src="https://res.cloudinary.com/dyswyf2ab/image/upload/c_scale,h_800,f_jpg/v1758280105/ft2_v5vttk.jpg" alt="Genre browsing and search results" width="367" height="800" style="max-width:100%;height:auto"></p>
+    <p><img src="https://res.cloudinary.com/dyswyf2ab/image/upload/c_scale,h_800,f_jpg/v1758280104/ft3_k3m5qi.jpg" alt="Novel details, chapters and reader reviews" width="380" height="800" style="max-width:100%;height:auto"></p>
+    <p><img src="https://res.cloudinary.com/dyswyf2ab/image/upload/c_scale,h_800,f_jpg/v1758280105/ft4_qcxljj.jpg" alt="The chapter reader and its display settings" width="387" height="800" style="max-width:100%;height:auto"></p>
+    <p><img src="https://res.cloudinary.com/dyswyf2ab/image/upload/c_scale,h_800,f_jpg/v1758280105/ft5_jpkyzx.jpg" alt="Community posts and comments" width="380" height="800" style="max-width:100%;height:auto"></p>
+    <p><img src="https://res.cloudinary.com/dyswyf2ab/image/upload/c_scale,h_800,f_jpg/v1758280101/ft7_wvhznk.jpg" alt="The reader’s personal library" width="666" height="800" style="max-width:100%;height:auto"></p>
+
+    <h2>Premium Chapters and Reward Coins</h2>
+    <p>Offer monthly or yearly subscriptions through Google Play and the App Store.
+      NovelNest verifies purchases and restores on the backend before granting premium access.
+      Readers can also unlock individual chapters with account coins. Watching a rewarded ad credits the account after AdMob confirms the reward.
+      Readers can return to an unlocked chapter without spending coins again.</p>
+
+    <h2>Author Earnings and Administration</h2>
+    <p>Authors set chapters as free or premium. The backend credits an eligible view once per signed-in reader, per novel or chapter, per UTC day.
+      An author&rsquo;s own views earn nothing. A payout request reserves funds from the available balance.
+      Administrators can record completion once for each pending payout.</p>
+    <p><img src="https://res.cloudinary.com/dyswyf2ab/image/upload/c_scale,w_1536/c_crop,g_north_west,x_96,y_2669,w_1344,h_995/c_pad,w_1280,h_720,b_white,f_jpg/v1758280107/ft10_hux9yi.jpg" alt="Author earnings dashboard with available balance, pending payouts and monthly earnings" width="1280" height="720" style="max-width:100%;height:auto"></p>
+    <p><img src="https://res.cloudinary.com/dyswyf2ab/image/upload/c_scale,w_1536/c_crop,g_north_west,x_96,y_314,w_1344,h_640/c_pad,w_1280,h_720,b_white,f_jpg/v1758280107/ft11_docrs8.jpg" alt="Admin dashboard with reader, author, novel and chapter statistics" width="1280" height="720" style="max-width:100%;height:auto"></p>
+
+    <h2>Changelog</h2>
+    <h3>Latest v2.1.0</h3>
+    <ul>
+      <li><strong>Accounts.</strong> The mobile and web clients use signed sessions with rotating refresh tokens. The backend verifies Google identity on sign-in and registration. Existing users sign in again after upgrading.</li>
+      <li><strong>Password recovery.</strong> Reset codes are single-use, tied to the account email and valid for ten minutes. Authentication and reset requests are rate-limited.</li>
+      <li><strong>Publishing.</strong> Ownership and role checks protect edits and deletions. Authors can edit a chapter&rsquo;s title, text and premium status. The server controls views and earnings.</li>
+      <li><strong>Premium access.</strong> The API checks a reader&rsquo;s subscription or chapter unlock before returning premium text. Verified store purchases, signed ad rewards and coin balances are associated with the reader&rsquo;s account.</li>
+      <li><strong>Earnings and payouts.</strong> Authenticated view credits are rate-limited. Database transactions protect payout reservations and approvals against duplicate processing.</li>
+      <li><strong>Installation.</strong> On a fresh MongoDB replica set, startup creates default settings and the first admin before accepting traffic.</li>
+    </ul>
+    <h3>v2.0.0 – August 13, 2026</h3>
+    <p>Introduced store subscriptions through expo-iap, Google sign-in, push notifications, community feeds and reading streaks.
+      Updated the admin and author panels, rich text chapter editor, earnings charts and payout workflows.</p>
+    <h3>v1.0.0 – 2025</h3>
+    <p>The initial release included the mobile reader, libraries and social features, the author and admin dashboards, and the Express and MongoDB API.</p>
+  </body>
+</html>

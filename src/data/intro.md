@@ -10,7 +10,7 @@ Readers get an extensive library of novels that can be explored by **genre**, **
 
 Authors manage their novels and chapters through a dedicated author panel, track views and earnings, and request payouts. Administrators manage the whole platform through an admin dashboard with user/author management, novel and collection management, payments, and configurable earning settings.
 
-The platform is monetized through **AdMob** (banner, interstitial, and rewarded ads), a **coin/reward center**, and **in-app premium subscriptions** (`expo-iap` on Google Play and the App Store) that unlock premium chapters and an ad-free experience.
+The platform is monetized through **AdMob** (banner, interstitial, and rewarded ads), a **coin/reward center**, and **in-app premium subscriptions** (`expo-iap` on Google Play and the App Store) that unlock premium chapters and an ad-free experience. The backend verifies store purchases and keeps each reader’s coin balance and chapter unlocks available across devices.
 
 ## What's Included
 
@@ -52,12 +52,12 @@ The documentation is organized into these sections:
 
 ### Backend & Web Application
 
-- **Node.js 18+**
+- Node.js 24 for the documented setup
 - A hosting environment that supports Node.js (VPS recommended, or a platform like Render/Railway/Fly for the API and Vercel/Netlify for the web app)
 - At least **3–4 GB of free RAM** on the server for the backend processes
-- **MongoDB** instance (local or Atlas)
+- **MongoDB** replica set (local or Atlas) for transactional updates
 - **Cloudinary** account for image uploads
-- **Resend** account (or SMTP) for emails
+- **Resend** account and verified sender for password-reset emails
 
 ### Mobile App
 

@@ -12,10 +12,10 @@ Install and configure them in order: **backend first**, then the web app or mobi
 
 ## Step 1: Prerequisites
 
-- Node.js **18+** and npm (or pnpm)
-- MongoDB instance (local or [Atlas](https://www.mongodb.com/cloud/atlas/register))
+- Node.js 24 and npm (or pnpm) for the setup below
+- MongoDB replica set (local or [Atlas](https://www.mongodb.com/cloud/atlas/register)) for transactions
 - [Cloudinary](https://cloudinary.com/users/register_free) account
-- [Resend](https://resend.com/signup) account (or SMTP)
+- [Resend](https://resend.com/signup) account with a verified sender domain
 - [Expo](https://docs.expo.dev/get-started/installation/) and [EAS CLI](https://docs.expo.dev/eas/) for mobile builds
 - Android Studio / Xcode for device builds
 
@@ -28,21 +28,24 @@ See the [Prerequisites](/docs/prerequisites) page for details.
 ```bash
 git clone <your-backend-repo> novelnest-backend
 cd novelnest-backend
-npm install
+npm ci
+cp env.example .env
 ```
 
-Copy `.env.example` to `.env` and fill in `DB_URI`, `JWT_SECRET_USERS`, `JWT_SECRET_ADMIN`, Cloudinary keys, `RESEND_KEY`, and `CLIENT_URL` (see the [Backend documentation](/docs/backend) for the full list and setup screenshots).
+In `.env`, set `DB_URI` to your replica-set connection string. Generate a different secret for each of `JWT_SECRET_USERS`, `JWT_REFRESH_SECRET_USERS`, `JWT_SECRET_ADMIN`, and `JWT_REFRESH_SECRET_ADMIN`. Set `ADMIN_ACCOUNT_EMAIL` and an initial `ADMIN_ACCOUNT_PASSWORD` of at least eight characters. The API creates the first admin and missing settings before it starts serving requests.
+
+Set `CLIENT_URL` to the web app's origin. Configure Cloudinary for uploads and `RESEND_KEY` and `RESET_EMAIL_FROM` for reset messages. For Google sign-in, store verification, and rewarded ads, complete the provider settings in the [Backend guide](/docs/backend).
 
 ```bash
 npm run dev
 ```
 
-The API is now running at `http://localhost:<PORT>/api` (default `7980`, or `8099` if you keep the sample `.env`).
+With the sample `PORT=3000`, the API base URL is `http://localhost:3000/api`. If you change the port, update both clients.
 
 Verify it with:
 
 ```bash
-curl http://localhost:8099/health
+curl http://localhost:3000/health
 ```
 
 ---
@@ -58,7 +61,7 @@ npm install
 Create `.env.local` with:
 
 ```env
-VITE_BACKEND_URL=http://localhost:8099/api
+VITE_BACKEND_URL=http://localhost:3000/api
 VITE_SECRET_KEY=your_encryption_secret
 VITE_FIREBASE_API_KEY=...
 VITE_FIREBASE_AUTH_DOMAIN=...
@@ -74,7 +77,7 @@ Start the dev server:
 npm run dev
 ```
 
-Open `http://localhost:5272`. Log in as an admin at `/auth/admin` (seed the admin account in the backend first — see the [backend docs](/docs/backend)).
+Open `http://localhost:5272`. Log in at `/auth/admin` with the initial admin credentials. For author Google sign-in, enable Google in Firebase Authentication and include its OAuth web client ID in the backend’s `GOOGLE_CLIENT_IDS`.
 
 Build for production:
 
@@ -94,10 +97,10 @@ npm install
 
 Configure:
 
-- `constants/constants.ts` → `BASE_URL` (backend API URL)
+- Set `EXPO_PUBLIC_API_URL` to an API URL reachable from the phone, including `/api`. For local testing, use your computer's LAN address in place of `localhost`.
 - `app.json` → app name, slug, bundle identifiers
 - AdMob app/unit IDs in `app.json` and `constants/constants.ts`
-- `google-services.json` in the project root (Android)
+- Supply `google-services.json` for Android and the iOS Firebase configuration using the `GOOGLE_SERVICES_PLIST` build file variable. `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` can override the web client ID read from the Android file.
 
 Run with Expo:
 
@@ -135,7 +138,7 @@ Content lives in `src/data/*.md`; pages are wired in `src/App.tsx`.
 ## Troubleshooting
 
 - **API unreachable from the web app**: check `VITE_BACKEND_URL` and the backend `CLIENT_URL` CORS allowlist
-- **Login fails**: confirm the admin/user was created in the backend database and that `JWT_SECRET_*` values are stable
+- **Login fails**: after upgrading, sign in again. If startup fails, check the four distinct signing keys and the initial admin credentials. For a Google login failure, check the web client ID allowlist
 - **Images don't upload**: verify Cloudinary credentials
 - **Emails not sent**: verify the Resend API key and domain verification
 - **Ads/subscriptions don't appear**: use a development build (not Expo Go) and real AdMob/IAP product IDs

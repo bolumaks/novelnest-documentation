@@ -34,8 +34,8 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 ### Premium & Monetization
 
 - **In-app subscriptions** (monthly/yearly) via Google Play / App Store (`expo-iap`)
-- **Premium chapters** and **coins**
-- **Reward center**: watch rewarded ads to earn coins
+- **Premium chapters** open for verified subscribers, their authors, and readers who unlock them with coins. Purchases can be restored from the premium screen.
+- **Reward center**: verified AdMob rewards credit the reader’s server balance. Each reward is credited once.
 - AdMob **banner** and **interstitial** ads (hidden for premium users)
 - **Push notifications** for new chapters, new novels, and promotional campaigns
 
@@ -72,8 +72,9 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 
 ### Authentication & Users
 
-- JWT auth with separate user and admin secrets; Google sign-in
-- OTP-based password reset, password change, profile/avatar updates
+- Signed access tokens and rotating refresh tokens for user and admin sessions. Google sign-in verifies the provider’s ID token on the server.
+- Email-bound, single-use reset codes and rate limits on authentication and reset routes
+- Password changes and profile/avatar updates
 - Follow/unfollow, reading streaks, library (saved/reading/completed), push token registration
 
 ### Content
@@ -85,8 +86,8 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 
 ### Monetization & Admin
 
-- Earnings processing based on configurable view rates
-- Premium chapter coins, author balances, payout requests, and admin payout processing
+- Authenticated view credits at configurable rates, limited to one per reader per novel or chapter per UTC day
+- Account coin balances, one-time chapter debits, reserved payout balances, and admin processing that prevents duplicate completion
 - Platform statistics, user/author management, settings, campaigns
 - **Push notifications** via Expo and in-app notifications with grouping
 

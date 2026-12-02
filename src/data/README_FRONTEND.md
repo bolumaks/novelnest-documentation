@@ -4,7 +4,7 @@ This is the web frontend for the NovelNest platform. It is built with **React 19
 
 - An **admin panel** for managing users, authors, novels, collections, payments, and platform settings
 - An **author panel** for writing and managing novels, publishing chapters, and tracking earnings
-- **Authentication** for admins and authors (email/password plus Google sign-in)
+- **Authentication** for admins by email and password, and for authors by password or Google sign-in
 
 ---
 
@@ -16,7 +16,7 @@ This is the web frontend for the NovelNest platform. It is built with **React 19
 - User management with search, filtering, and pagination
 - Author management with per-author stats (novels, views, followers, earnings)
 - Novel management with status badges and delete actions
-- Collection management (create, edit, add/remove novels)
+- Create collections, edit your own collections, and add or remove novels. Admins can also maintain older collections with no recorded owner.
 - Payments management: earnings summary, pending/completed payouts, process payout
 - Platform settings: configurable earning rates and premium coin cost
 
@@ -24,16 +24,24 @@ This is the web frontend for the NovelNest platform. It is built with **React 19
 
 - Author dashboard with stats and novel cards
 - Create and edit novels (cover upload, genre, tags, descriptions)
-- Chapter list per novel with a **rich text editor (TipTap)** and premium toggle
+- Chapter list for the author's own novels with a **rich text editor (TipTap)** and premium toggle. Authors can change the title, text and premium status. The backend calculates views and earnings.
 - Earnings page with balances, monthly chart, payout history, and payout request dialog
+
+When a reader earns a view credit, the author's balance increases by the configured rate. The same reader can credit each novel and each chapter once per UTC day. The author’s own views are excluded.
+
+Enter a positive amount within the available balance in **Request Payout**. The request reserves the funds and appears as pending. Retrying the same request reuses its reference. In the admin payments panel, processing the pending payout records completion once.
+
+> **Screenshot to add here** — Show the author’s available balance and request dialog beside the matching pending row in the admin payments panel. Use a test payout and hide personal details.
 
 ### Authentication
 
 - Admin login (`/auth/admin`)
 - Author/user login with email/username or Google (`/auth/login`)
 - Sign up (`/auth/signup`)
-- Forgot/reset password with emailed OTP
+- Request a code for the account email. The reset form submits that same email, the six-digit code and a new password of at least eight characters. The code expires after ten minutes.
 - Public pages: account deletion and privacy policy
+
+Google sign-in sends the Google provider's ID token from the Firebase popup or redirect to the backend. The API validates it against `GOOGLE_CLIENT_IDS`. The browser stores separate access and refresh tokens for user and admin sessions. After an access token expires, the client rotates the token pair and retries the request. On upgrade from an older release, sign in again.
 
 ---
 
@@ -73,7 +81,8 @@ src/
     controller.ts             # Axios helpers
     firebase.ts               # Firebase auth setup
     store.ts                  # Zustand stores
-    secure-storage.tsx        # Encrypted token storage
+    session.ts                # Role-specific sessions and refresh handling
+    secure-storage.tsx        # Browser token storage
     interface.ts              # TypeScript interfaces
   hooks/                      # use-token, use-theme, use-google-auth, use-tiptap-editor
 ```
@@ -82,7 +91,7 @@ src/
 
 ## Prerequisites
 
-- Node.js **18+** (pnpm recommended)
+- Node.js 24 for the documented setup (pnpm recommended)
 - The NovelNest backend running and reachable
 - A Firebase project with Google Authentication enabled (for Google sign-in)
 - Environment variables configured (see below)
@@ -104,7 +113,7 @@ src/
    Copy `.env` values into `.env.local`:
 
    ```env
-   VITE_BACKEND_URL=http://localhost:8099/api
+   VITE_BACKEND_URL=http://localhost:3000/api
    VITE_SECRET_KEY=your_encryption_secret
    VITE_FIREBASE_API_KEY=your_firebase_api_key
    VITE_FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
@@ -114,12 +123,9 @@ src/
    VITE_FIREBASE_APP_ID=your_firebase_app_id
    ```
 
-3. **Create the admin account**
+3. **Sign in as the first admin**
 
-   The backend has no public admin-registration endpoint. Seed the first admin in the backend's MongoDB (or enable `createAdminAccount()` in the backend with `ADMIN_ACCOUNT_EMAIL` / `ADMIN_ACCOUNT_PASSWORD`), then log in at `/auth/admin`. You can verify the backend is reachable with Postman:
-
-   ![Postman request to the backend](/postman.png)
-   _A POST request to the backend API from Postman, used to confirm the API is running before logging into the web app._
+   Set `ADMIN_ACCOUNT_EMAIL` and `ADMIN_ACCOUNT_PASSWORD` in the backend environment and start the API. On a fresh database it creates the admin and default settings. Check `GET /health`, then use those credentials at `/auth/admin`. Authors use `/auth/login`.
 
 4. **Run in development**
 
@@ -151,7 +157,7 @@ src/
 ## Deployment Notes
 
 - Replace `VITE_BACKEND_URL` with the production API URL before building
-- Set `VITE_SECRET_KEY` to a strong, stable value; changing it invalidates stored tokens
-- Configure the Firebase authorized domains for your production origin
+- Keep `VITE_SECRET_KEY` stable for browser storage. Vite exposes `VITE_*` values in the client bundle. Generate independent backend-only JWT keys.
+- Configure the Firebase authorized domains for the production origin and add the OAuth web client ID to the backend’s `GOOGLE_CLIENT_IDS`
 - Deploy the static build to Vercel, Netlify, or any static host (see `vercel.json` for SPA routing)
 - Make sure the backend `CLIENT_URL` CORS allowlist includes the web app's origin

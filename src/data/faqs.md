@@ -46,14 +46,36 @@ Yes, technical support is available via Email and Google Meet for 3 months after
 
 The product requires:
 
-- Node.js 18+
+- Node.js 24 for the documented setup
 - A managed hosting platform like Vercel or Netlify for the web application
 - A VPS server (or Node.js host) with at least 3-4 GB of RAM for the backend
-- MongoDB Atlas (or any MongoDB instance) for the database
+- MongoDB Atlas or a local replica set with transaction support
 - Cloudinary for media uploads
-- Resend (or SMTP) for transactional emails
+- Resend with a verified sender for password-reset emails
 - Google/Apple Developer accounts for app publishing
 - AdMob and Google Play / App Store accounts for ads and subscriptions
+
+## Accounts, Premium Access & Earnings
+
+**Why did I have to sign in again after the update?**
+
+The new backend accepts the current signed session format. Sign in once with your existing account so the web or mobile client can obtain and refresh the new token pair.
+
+**Why was my reset code rejected?**
+
+Use the email that received the code, enter all six digits, and choose a new password of at least eight characters. Codes expire after ten minutes and are single-use. If you see a rate-limit message, wait for the indicated interval before trying again.
+
+**I bought premium. How do I get access on another device?**
+
+Use the same store and NovelNest accounts, then select **Restore purchases** on the premium screen. If a historical purchase cannot be matched to your NovelNest account, contact support for ownership verification.
+
+**I finished an ad. When will my coins appear?**
+
+The backend credits your account when it receives and verifies the ad provider's callback. If the app shows a pending message, check the balance again later. A repeat callback for the same reward credits it only once. Balances saved by older versions on a phone cannot establish a server balance.
+
+**Why didn’t a view increase my earnings?**
+
+A signed-in reader can credit a particular novel or chapter once per UTC day. Opening your own work earns no credit. Premium chapters also require the reader to have access. Payout requests move earnings from available to pending until an admin processes the request.
 
 ## Customization & Languages
 
