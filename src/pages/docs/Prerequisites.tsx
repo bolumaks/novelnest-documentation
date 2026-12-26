@@ -5,11 +5,26 @@ const prerequisitesContent = `# Prerequisites
 
 Before installing NovelNest, make sure your system meets the following requirements for each component.
 
+## Accounts You Need (Not Included)
+
+NovelNest is source code. The services it uses are separate, and you pay their fees directly to each provider. Check the current prices on their websites.
+
+| Service | Used for | Required |
+| --- | --- | --- |
+| Hosting for the API and web panels | Running NovelNest online | Yes |
+| MongoDB Atlas, or your own replica set | Database | Yes |
+| Resend, and a domain | Verification and password-reset emails | Yes |
+| Cloudinary | Covers and avatars | Yes |
+| Firebase | Google sign-in and Android push notifications | For those features |
+| Google Play Console | Publishing on Android, subscriptions | To publish on Android |
+| Apple Developer Program | Publishing on iOS, subscriptions | To publish on iOS |
+| AdMob | Ads and rewarded coins | To show live ads |
+| Expo (EAS) | Cloud builds, updates and push | Optional |
+
 ## Shared Requirements
 
-- **Node.js 24** for the documented setup
-- **npm** or **pnpm** for installing dependencies
-- **Git** for version control
+- **Node.js 20.19 or later** (tested with Node.js 24)
+- **npm** for the backend and app, **pnpm** for the web panels
 - A code editor (VS Code recommended)
 - An API testing tool such as Postman or Insomnia (optional, for verifying endpoints)
 
@@ -17,15 +32,13 @@ Before installing NovelNest, make sure your system meets the following requireme
 
 ### Runtime
 
-- Node.js 24 was used to verify the backend build
 - At least **3–4 GB of free RAM** to run the backend comfortably
 
 ### Services
 
 - **MongoDB** – a transaction-capable replica set, either local or on [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register)
 - **Cloudinary** account for image uploads (novel covers, collection covers, avatars)
-- **Resend** API key and a sender on a verified domain for password-reset emails
-- **Redis** – optional, only required if you enable the Bull job queue
+- **Resend** API key and a sender on a verified domain for account emails
 
 ### Environment
 
@@ -38,7 +51,6 @@ Before installing NovelNest, make sure your system meets the following requireme
 
 ### Runtime
 
-- Node.js 24 for the documented setup
 - The NovelNest backend API running and reachable
 
 ### Accounts
@@ -55,7 +67,7 @@ Before installing NovelNest, make sure your system meets the following requireme
 
 ### Development Environment
 
-- **Expo SDK 54** with **React Native 0.83**
+- **Expo SDK 54** with **React Native 0.81**
 - **Expo CLI** and **EAS CLI** (install with \`npm i -g eas-cli\`)
 
 ### Platform-Specific Requirements
@@ -64,7 +76,7 @@ Before installing NovelNest, make sure your system meets the following requireme
 
 - **Android Studio** with the Android SDK and platform tools
 - A physical Android device or emulator for testing
-- A \`google-services.json\` file in the project root
+- Your own \`google-services.json\` to replace the placeholder file
 
 #### iOS (macOS only)
 
@@ -84,7 +96,7 @@ Before installing NovelNest, make sure your system meets the following requireme
 
 - **Port 80/443**: for the web app and API (HTTPS recommended)
 - **Port 22**: SSH access for server management
-- **Custom port**: the backend API port (default \`7980\`, sample \`env.example\` sets \`3000\`) must be reachable from the web app and mobile app
+- **Custom port**: the backend API port (\`3000\` in \`env.example\`) must be reachable from the web app and mobile app
 
 ## Verification Checklist
 

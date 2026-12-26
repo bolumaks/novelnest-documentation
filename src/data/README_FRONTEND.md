@@ -17,7 +17,7 @@ This is the web frontend for the NovelNest platform. It is built with **React 19
 - Author management with per-author stats (novels, views, followers, earnings)
 - Novel management with status badges and delete actions
 - Create collections, edit your own collections, and add or remove novels. Admins can also maintain older collections with no recorded owner.
-- Payments management: earnings summary, pending/completed payouts, process payout
+- Payments management: earnings summary, pending payouts, payout history, and approve or reject with a reason
 - Platform settings: configurable earning rates and premium coin cost
 
 ### Author Panel
@@ -27,11 +27,9 @@ This is the web frontend for the NovelNest platform. It is built with **React 19
 - Chapter list for the author's own novels with a **rich text editor (TipTap)** and premium toggle. Authors can change the title, text and premium status. The backend calculates views and earnings.
 - Earnings page with balances, monthly chart, payout history, and payout request dialog
 
-When a reader earns a view credit, the author's balance increases by the configured rate. The same reader can credit each novel and each chapter once per UTC day. The author’s own views are excluded.
+When a reader earns a view credit, the author's balance increases by the configured rate. Only readers with a verified email earn you credit, once per novel or chapter per UTC day. The author’s own views are excluded.
 
-Enter a positive amount within the available balance in **Request Payout**. The request reserves the funds and appears as pending. Retrying the same request reuses its reference. In the admin payments panel, processing the pending payout records completion once.
-
-> **Screenshot to add here** — Show the author’s available balance and request dialog beside the matching pending row in the admin payments panel. Use a test payout and hide personal details.
+Enter a positive amount within the available balance in **Request Payout**. The request reserves the funds and appears as pending. Retrying the same request reuses its reference. In the admin payments panel, **Process Payout** records completion once. **Reject** asks for a reason, returns the amount to the author's balance and shows the reason in the author's payment history.
 
 ### Authentication
 
@@ -39,7 +37,7 @@ Enter a positive amount within the available balance in **Request Payout**. The 
 - Author/user login with email/username or Google (`/auth/login`)
 - Sign up (`/auth/signup`)
 - Request a code for the account email. The reset form submits that same email, the six-digit code and a new password of at least eight characters. The code expires after ten minutes.
-- Public pages: account deletion and privacy policy
+- Public pages: account deletion, privacy policy and Android download
 
 Google sign-in sends the Google provider's ID token from the Firebase popup or redirect to the backend. The API validates it against `GOOGLE_CLIENT_IDS`. The browser stores separate access and refresh tokens for user and admin sessions. After an access token expires, the client rotates the token pair and retries the request. On upgrade from an older release, sign in again.
 
@@ -91,7 +89,8 @@ src/
 
 ## Prerequisites
 
-- Node.js 24 for the documented setup (pnpm recommended)
+- Node.js 20.19 or later (tested with Node.js 24)
+- pnpm 9 or later
 - The NovelNest backend running and reachable
 - A Firebase project with Google Authentication enabled (for Google sign-in)
 - Environment variables configured (see below)
@@ -103,25 +102,18 @@ src/
 1. **Install dependencies**
 
    ```bash
-   npm install
-   # or
    pnpm install
    ```
 
 2. **Configure environment**
 
-   Copy `.env` values into `.env.local`:
-
-   ```env
-   VITE_BACKEND_URL=http://localhost:3000/api
-   VITE_SECRET_KEY=your_encryption_secret
-   VITE_FIREBASE_API_KEY=your_firebase_api_key
-   VITE_FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
-   VITE_FIREBASE_PROJECT_ID=your_firebase_project_id
-   VITE_FIREBASE_STORAGE_BUCKET=your_firebase_storage_bucket
-   VITE_FIREBASE_MESSAGING_SENDER_ID=your_firebase_messaging_sender_id
-   VITE_FIREBASE_APP_ID=your_firebase_app_id
+   ```bash
+   cp .env.example .env
    ```
+
+   Set `VITE_BACKEND_URL` and `VITE_SECRET_KEY`. Add the six `VITE_FIREBASE_*` values if you want Google sign-in. The [Installation guide](/docs/installation) lists every variable.
+
+   > **`VITE_SECRET_KEY` is not a secret.** It is part of the public JavaScript bundle and only obfuscates tokens in browser storage. Use a random string, and never reuse a backend secret or password.
 
 3. **Sign in as the first admin**
 
@@ -130,7 +122,7 @@ src/
 4. **Run in development**
 
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
    Starts the Vite dev server at `http://localhost:5272`.
@@ -138,9 +130,25 @@ src/
 5. **Build and preview**
 
    ```bash
-   npm run build
-   npm run preview
+   pnpm build
+   pnpm preview
    ```
+
+---
+
+## Offer the Android App for Download
+
+The public page `/download` links to your APK.
+
+1. Build an APK with `eas build --profile preview --platform android`.
+2. Upload it to your own server or storage, or copy it to `web/public/novelnest.apk`.
+3. Set `VITE_ANDROID_APK_URL` to its URL, or to `/novelnest.apk`, and build the site again.
+
+---
+
+## Fonts
+
+The panels bundle **Figtree** and **Fraunces** under the SIL Open Font License 1.1, which allows commercial use and redistribution. The licence texts are in `src/assets/fonts/`. To use other fonts, replace the files, update `fonts.css`, and change the family names in `src/index.css`.
 
 ---
 
@@ -157,7 +165,7 @@ src/
 ## Deployment Notes
 
 - Replace `VITE_BACKEND_URL` with the production API URL before building
-- Keep `VITE_SECRET_KEY` stable for browser storage. Vite exposes `VITE_*` values in the client bundle. Generate independent backend-only JWT keys.
+- Changing `VITE_SECRET_KEY` signs everyone out
 - Configure the Firebase authorized domains for the production origin and add the OAuth web client ID to the backend’s `GOOGLE_CLIENT_IDS`
 - Deploy the static build to Vercel, Netlify, or any static host (see `vercel.json` for SPA routing)
 - Make sure the backend `CLIENT_URL` CORS allowlist includes the web app's origin

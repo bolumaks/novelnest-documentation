@@ -1,0 +1,2192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovelNest 2.1.0 documentation</title>
+<style>:root{--ink:#1c1b2e;--muted:#5d5b75;--brand:#5145d8;--rule:#e2e0ee;--tint:#f6f5fc;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:#fff}
+a{color:var(--brand);text-underline-offset:.18em}a:focus-visible,summary:focus-visible{outline:3px solid #facc3e;outline-offset:3px}
+header{background:var(--brand);color:#fff}header div{max-width:78rem;margin:auto;padding:1rem 1.5rem;display:flex;gap:1rem;align-items:baseline;flex-wrap:wrap}header strong{font-size:1.35rem}header span{opacity:.88}
+.layout{max-width:78rem;margin:auto;padding:0 1.5rem;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:3rem;align-items:start}
+nav{position:sticky;top:0;max-height:100vh;overflow:auto;padding:1.5rem 1rem 1.5rem 0;border-right:1px solid var(--rule)}nav h3{font-size:.85rem;color:var(--muted);margin:1.2rem 0 .35rem}nav h3:first-child{margin-top:0}nav ul{list-style:none;margin:0;padding:0}nav a{display:block;padding:.2rem .4rem;border-radius:.3rem;text-decoration:none;font-size:.94rem}nav a:hover{background:var(--tint)}
+main{max-width:52rem;min-width:0}section{padding:2.25rem 0;border-bottom:1px solid var(--rule)}h2{font-size:2rem;line-height:1.2;margin:0 0 1rem}section h3{font-size:1.4rem;line-height:1.3;margin:2.2rem 0 .6rem}h4{font-size:1.1rem;margin:1.6rem 0 .4rem}h5{font-size:1rem;margin:1.2rem 0 .3rem}ul,ol{padding-left:1.4rem}li+li{margin-top:.25rem}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--tint);padding:.12em .3em;border-radius:.25rem;overflow-wrap:anywhere}pre{background:#1c1b2e;color:#f3f2fb;padding:1rem;border-radius:.5rem;overflow:auto;line-height:1.55}pre code{background:none;padding:0;overflow-wrap:normal}
+.table{overflow:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--rule)}th{background:var(--tint)}img{max-width:100%;height:auto}
+blockquote{margin:1rem 0;padding:.4rem 1rem;background:var(--tint);border-radius:.4rem}details{background:var(--tint);border-radius:.4rem;padding:.6rem 1rem;margin:0 0 1rem}summary{cursor:pointer;font-weight:600}details ul{columns:2;font-size:.92rem}
+@media(max-width:800px){.layout{display:block}nav{position:static;max-height:none;border:0;border-bottom:1px solid var(--rule)}details ul{columns:1}}
+@media print{nav,details{display:none}.layout{display:block}section{break-before:page}pre{white-space:pre-wrap;background:#f6f5fc;color:#1c1b2e}}
+</style>
+</head>
+<body>
+<header><div><strong>NovelNest</strong><span>Documentation, version 2.1.0</span></div></header>
+<div class="layout"><nav aria-label="Contents"><h3>Getting started</h3><ul><li><a href="#introduction">Introduction</a></li><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#installation">Installation Guide</a></li></ul><h3>Applications</h3><ul><li><a href="#backend">NovelNest Backend</a></li><li><a href="#admin-panel">NovelNest Web Application (Admin &amp; Author Panels)</a></li><li><a href="#mobile-app">NovelNest Mobile App</a></li></ul><h3>Reference</h3><ul><li><a href="#features">Features</a></li><li><a href="#changelog">ChangeLog</a></li><li><a href="#faqs">FAQs</a></li><li><a href="#license">Licenses</a></li></ul><h3>Help</h3><ul><li><a href="#support">Support</a></li><li><a href="#contact">Contact Us</a></li><li><a href="#rating">Rating</a></li></ul></nav><main>
+<section id="introduction"><h2>Introduction</h2><details><summary>On this page</summary><ul><li><a href="#introduction-what-is-novelnest">What is NovelNest?</a></li><li><a href="#introduction-what-s-included">What's Included</a></li><li><a href="#introduction-getting-started">Getting Started</a></li><li><a href="#introduction-key-features">Key Features</a></li><li><a href="#introduction-system-requirements">System Requirements</a></li><li><a href="#introduction-support">Support</a></li></ul></details>
+<p>Welcome to the <strong>NovelNest</strong> documentation! This guide covers setup, configuration, and customization for the complete NovelNest platform: the mobile app, the web application (admin and author panels), and the backend API.</p>
+<h3 id="introduction-what-is-novelnest">What is NovelNest?</h3>
+<p>NovelNest is a <strong>feature-rich reading and social platform</strong> for novel readers, authors, and administrators.</p>
+<p>Readers get an extensive library of novels that can be explored by <strong>genre</strong>, <strong>category</strong>, or <strong>curated collections</strong>, and enjoyed chapter-by-chapter inside a customizable reader (font size and page color). Beyond reading, NovelNest includes a vibrant social layer: posts, comments, likes, bookmarks, follows, notifications, and messages.</p>
+<p>Authors manage their novels and chapters through a dedicated author panel, track views and earnings, and request payouts. Administrators manage the whole platform through an admin dashboard with user/author management, novel and collection management, payments, and configurable earning settings.</p>
+<p>The platform is monetized through <strong>AdMob</strong> (banner, interstitial, and rewarded ads), a <strong>coin/reward center</strong>, and <strong>in-app premium subscriptions</strong> (<code>expo-iap</code> on Google Play and the App Store) that unlock premium chapters and an ad-free experience. The backend verifies store purchases and keeps each reader’s coin balance and chapter unlocks available across devices.</p>
+<h3 id="introduction-what-s-included">What&#x27;s Included</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Package</th><th>Technology</th></tr></thead><tbody><tr><td>Mobile App</td><td><strong>React Native (Expo)</strong> – Android + iOS</td></tr><tr><td>Web Application</td><td><strong>React + Vite + TypeScript</strong> – admin &amp; author panels</td></tr><tr><td>Backend API</td><td><strong>Node.js + Express + TypeScript</strong></td></tr><tr><td>Database</td><td><strong>MongoDB (Mongoose)</strong></td></tr><tr><td>Media Storage</td><td><strong>Cloudinary</strong></td></tr><tr><td>Email</td><td><strong>Resend</strong></td></tr><tr><td>Push Notifications</td><td><strong>Expo Push Notifications</strong></td></tr><tr><td>Monetization</td><td><strong>AdMob + expo-iap subscriptions + coins</strong></td></tr><tr><td>Source Code</td><td><strong>100% customizable</strong> – mobile, web, and backend</td></tr><tr><td>Documentation</td><td><strong>Step-by-step</strong> installation and configuration</td></tr><tr><td>Updates</td><td><strong>Free updates</strong> through your CodeCanyon downloads</td></tr></tbody></table></div>
+<h3 id="introduction-getting-started">Getting Started</h3>
+<p>The documentation is organized into these sections:</p>
+<ol>
+<li><strong>Admin Panel &amp; Web Application</strong> – setup and configuration of the admin and author panels</li>
+<li><strong>Mobile Application</strong> – setup, builds, and customization of the mobile app</li>
+<li><strong>Backend Application</strong> – installation, environment, and API reference</li>
+<li><strong>Features</strong> – an overview of everything the platform offers</li>
+<li><strong>ChangeLog</strong> – release history and what changed in each update</li>
+<li><strong>Support</strong> – FAQs, contact, and rating information</li>
+</ol>
+<h3 id="introduction-key-features">Key Features</h3>
+<ul>
+<li><strong>Multi-platform</strong>: one backend serving a mobile app and a web application</li>
+<li><strong>Reader-first experience</strong>: customizable reader, reading progress, and libraries</li>
+<li><strong>Social layer</strong>: posts, comments, likes, bookmarks, follows, notifications, and messages</li>
+<li><strong>Author monetization</strong>: view-based earnings, premium chapters, and payout requests</li>
+<li><strong>Admin control</strong>: statistics, user/author/novel/collection management, payments, and settings</li>
+<li><strong>Modern stack</strong>: React 19, Vite, Expo SDK 54, Node.js, TypeScript, MongoDB, and Tailwind CSS</li>
+</ul>
+<h3 id="introduction-system-requirements">System Requirements</h3>
+<h4 id="introduction-backend-web-application">Backend &amp; Web Application</h4>
+<ul>
+<li>Node.js 20.19 or later (tested with Node.js 24)</li>
+<li>A hosting environment that supports Node.js (VPS recommended, or a platform like Render/Railway/Fly for the API and Vercel/Netlify for the web app)</li>
+<li>At least <strong>3–4 GB of free RAM</strong> on the server for the backend processes</li>
+<li><strong>MongoDB</strong> replica set (local or Atlas) for transactional updates</li>
+<li><strong>Cloudinary</strong> account for image uploads</li>
+<li><strong>Resend</strong> account and verified sender for account emails</li>
+</ul>
+<h4 id="introduction-mobile-app">Mobile App</h4>
+<ul>
+<li><strong>Expo SDK 54</strong> with <strong>React Native 0.81</strong></li>
+<li>Expo CLI and EAS CLI</li>
+<li>Android Studio + SDK (for Android builds)</li>
+<li>Xcode (for iOS builds)</li>
+<li>AdMob, Google Play/App Store accounts for ads and subscriptions</li>
+</ul>
+<h4 id="introduction-accounts-and-running-costs">Accounts and Running Costs</h4>
+<p>Hosting, MongoDB, Resend, Cloudinary, Firebase, Google Play, the Apple Developer Program and AdMob are separate services. <strong>They are not included with NovelNest.</strong> You create the accounts and pay any fees to each provider. See <a href="#prerequisites">Prerequisites</a>.</p>
+<h3 id="introduction-support">Support</h3>
+<p>Need help? Visit the <a href="#support">Support</a> page, check the <a href="#faqs">FAQs</a>, or <a href="#contact">contact us</a>. Thank you for choosing NovelNest!</p></section>
+<section id="prerequisites"><h2>Prerequisites</h2><details><summary>On this page</summary><ul><li><a href="#prerequisites-accounts-you-need-not-included">Accounts You Need (Not Included)</a></li><li><a href="#prerequisites-shared-requirements">Shared Requirements</a></li><li><a href="#prerequisites-backend-api">Backend API</a></li><li><a href="#prerequisites-web-application-admin-author-panels">Web Application (Admin &amp; Author Panels)</a></li><li><a href="#prerequisites-mobile-app-expo-react-native">Mobile App (Expo / React Native)</a></li><li><a href="#prerequisites-network-requirements">Network Requirements</a></li><li><a href="#prerequisites-verification-checklist">Verification Checklist</a></li><li><a href="#prerequisites-next-steps">Next Steps</a></li></ul></details>
+<p>Before installing NovelNest, make sure your system meets the following requirements for each component.</p>
+<h3 id="prerequisites-accounts-you-need-not-included">Accounts You Need (Not Included)</h3>
+<p>NovelNest is source code. The services it uses are separate, and you pay their fees directly to each provider. Check the current prices on their websites.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Service</th><th>Used for</th><th>Required</th></tr></thead><tbody><tr><td>Hosting for the API and web panels</td><td>Running NovelNest online</td><td>Yes</td></tr><tr><td>MongoDB Atlas, or your own replica set</td><td>Database</td><td>Yes</td></tr><tr><td>Resend, and a domain</td><td>Verification and password-reset emails</td><td>Yes</td></tr><tr><td>Cloudinary</td><td>Covers and avatars</td><td>Yes</td></tr><tr><td>Firebase</td><td>Google sign-in and Android push notifications</td><td>For those features</td></tr><tr><td>Google Play Console</td><td>Publishing on Android, subscriptions</td><td>To publish on Android</td></tr><tr><td>Apple Developer Program</td><td>Publishing on iOS, subscriptions</td><td>To publish on iOS</td></tr><tr><td>AdMob</td><td>Ads and rewarded coins</td><td>To show live ads</td></tr><tr><td>Expo (EAS)</td><td>Cloud builds, updates and push</td><td>Optional</td></tr></tbody></table></div>
+<h3 id="prerequisites-shared-requirements">Shared Requirements</h3>
+<ul>
+<li><strong>Node.js 20.19 or later</strong> (tested with Node.js 24)</li>
+<li><strong>npm</strong> for the backend and app, <strong>pnpm</strong> for the web panels</li>
+<li>A code editor (VS Code recommended)</li>
+<li>An API testing tool such as Postman or Insomnia (optional, for verifying endpoints)</li>
+</ul>
+<h3 id="prerequisites-backend-api">Backend API</h3>
+<h4 id="prerequisites-runtime">Runtime</h4>
+<ul>
+<li>At least <strong>3–4 GB of free RAM</strong> to run the backend comfortably</li>
+</ul>
+<h4 id="prerequisites-services">Services</h4>
+<ul>
+<li><strong>MongoDB</strong> – a transaction-capable replica set, either local or on <a href="https://www.mongodb.com/cloud/atlas/register">MongoDB Atlas</a></li>
+<li><strong>Cloudinary</strong> account for image uploads (novel covers, collection covers, avatars)</li>
+<li><strong>Resend</strong> API key and a sender on a verified domain for account emails</li>
+</ul>
+<h4 id="prerequisites-environment">Environment</h4>
+<ul>
+<li>A registered domain or the ability to set <code>CLIENT_URL</code> for CORS</li>
+<li>Four independent JWT signing secrets and initial admin credentials</li>
+<li>Google OAuth web client IDs for the backend audience allowlist</li>
+<li>HTTPS for the production API and AdMob reward callback</li>
+</ul>
+<h3 id="prerequisites-web-application-admin-author-panels">Web Application (Admin &amp; Author Panels)</h3>
+<h4 id="prerequisites-runtime-x">Runtime</h4>
+<ul>
+<li>The NovelNest backend API running and reachable</li>
+</ul>
+<h4 id="prerequisites-accounts">Accounts</h4>
+<ul>
+<li>A <strong>Firebase project</strong> with Google Authentication enabled (for Google sign-in)</li>
+<li>Initial admin email and password configured for the first backend startup</li>
+</ul>
+<h4 id="prerequisites-hosting">Hosting</h4>
+<ul>
+<li>Any static hosting platform (Vercel, Netlify, or a VPS) for the built web app</li>
+<li>A VPS or Node.js host for the backend (if not using a platform service)</li>
+</ul>
+<h3 id="prerequisites-mobile-app-expo-react-native">Mobile App (Expo / React Native)</h3>
+<h4 id="prerequisites-development-environment">Development Environment</h4>
+<ul>
+<li><strong>Expo SDK 54</strong> with <strong>React Native 0.81</strong></li>
+<li><strong>Expo CLI</strong> and <strong>EAS CLI</strong> (install with <code>npm i -g eas-cli</code>)</li>
+</ul>
+<h4 id="prerequisites-platform-specific-requirements">Platform-Specific Requirements</h4>
+<h5 id="prerequisites-android">Android</h5>
+<ul>
+<li><strong>Android Studio</strong> with the Android SDK and platform tools</li>
+<li>A physical Android device or emulator for testing</li>
+<li>Your own <code>google-services.json</code> to replace the placeholder file</li>
+</ul>
+<h5 id="prerequisites-ios-macos-only">iOS (macOS only)</h5>
+<ul>
+<li><strong>Xcode</strong> (latest stable version)</li>
+<li>CocoaPods (managed automatically by Expo)</li>
+<li>Matching Firebase iOS configuration supplied through the EAS file variable <code>GOOGLE_SERVICES_PLIST</code></li>
+<li>An iOS simulator or physical device for testing</li>
+</ul>
+<h4 id="prerequisites-accounts-keys">Accounts &amp; Keys</h4>
+<ul>
+<li><strong>AdMob</strong> account with rewarded unit IDs and a server-side verification callback URL</li>
+<li><strong>Google Play Console</strong> and/or <strong>App Store Connect</strong> accounts for subscriptions (expo-iap products: <code>premium_monthly</code>, <code>premium_yearly</code>). See the <a href="https://www.openiap.dev/docs/setup/expo">ExpoIAP setup guide</a> for configuring in-app purchases with Expo</li>
+<li>Backend credentials with Google Play Developer API access and the Apple app-specific shared secret for the platforms you sell on</li>
+<li>A <strong>Firebase</strong> project for Google sign-in and push notifications</li>
+</ul>
+<h3 id="prerequisites-network-requirements">Network Requirements</h3>
+<ul>
+<li><strong>Port 80/443</strong>: for the web app and API (HTTPS recommended)</li>
+<li><strong>Port 22</strong>: SSH access for server management</li>
+<li><strong>Custom port</strong>: the backend API port (<code>3000</code> in <code>env.example</code>) must be reachable from the web app and mobile app</li>
+</ul>
+<h3 id="prerequisites-verification-checklist">Verification Checklist</h3>
+<p>Before proceeding with installation, verify that you have:</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled=""/> Node.js and the package manager installed</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> MongoDB replica-set connection string ready</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> Cloudinary account and API keys ready</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> Resend account with a verified domain and API key</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> Backend environment prepared with four distinct signing keys and initial admin credentials</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> Firebase project configured (for web and mobile)</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> Expo CLI and EAS CLI installed</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> Android Studio (Android) or Xcode (iOS) ready</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> AdMob and store accounts ready (ads and subscriptions)</li>
+<li class="task-list-item"><input type="checkbox" disabled=""/> Domain name and SSL certificate (production)</li>
+</ul>
+<h3 id="prerequisites-next-steps">Next Steps</h3>
+<p>Once you&#x27;ve verified all prerequisites are met, proceed to the <a href="#installation">Installation Guide</a> to begin setting up NovelNest.</p>
+<p>If you encounter any issues with the prerequisites, check our <a href="#support">Support</a> section for troubleshooting help.</p></section>
+<section id="installation"><h2>Installation Guide</h2><details><summary>On this page</summary><ul><li><a href="#installation-step-1-prerequisites">Step 1: Prerequisites</a></li><li><a href="#installation-step-2-backend-api">Step 2: Backend API</a></li><li><a href="#installation-step-3-web-panels">Step 3: Web Panels</a></li><li><a href="#installation-step-4-mobile-app">Step 4: Mobile App</a></li><li><a href="#installation-step-5-documentation-site-optional">Step 5: Documentation Site (Optional)</a></li><li><a href="#installation-troubleshooting">Troubleshooting</a></li></ul></details>
+<p>Your download contains four folders:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Folder</th><th>What it is</th></tr></thead><tbody><tr><td><code>backend</code></td><td>REST API (Node.js, Express, MongoDB)</td></tr><tr><td><code>web</code></td><td>Admin and author panels (React, Vite)</td></tr><tr><td><code>app</code></td><td>Android and iOS reader app (Expo, React Native)</td></tr><tr><td><code>documentation</code></td><td>This guide. Open <code>documentation/offline/index.html</code> in a browser.</td></tr></tbody></table></div>
+<p>Install them in this order: <strong>backend, web, app</strong>. Each folder also has a short <code>README.md</code>.</p>
+<hr/>
+<h3 id="installation-step-1-prerequisites">Step 1: Prerequisites</h3>
+<ul>
+<li>Node.js 20.19 or later (tested with Node.js 24), with npm</li>
+<li>pnpm for the web panels: <code>npm install -g pnpm</code></li>
+<li>A MongoDB replica set. The free tier of <a href="https://www.mongodb.com/cloud/atlas/register">MongoDB Atlas</a> works.</li>
+<li>A <a href="https://cloudinary.com/users/register_free">Cloudinary</a> account</li>
+<li>A <a href="https://resend.com/signup">Resend</a> account with a verified sender domain</li>
+<li>Android Studio or Xcode to build the app</li>
+</ul>
+<p>See <a href="#prerequisites">Prerequisites</a> for the full list, including which accounts cost money.</p>
+<hr/>
+<h3 id="installation-step-2-backend-api">Step 2: Backend API</h3>
+<pre><code class="language-bash">cd backend
+npm install
+cp env.example .env
+</code></pre>
+<p>Edit <code>.env</code>:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Variable</th><th>Required</th><th>What to set</th></tr></thead><tbody><tr><td><code>PORT</code></td><td>No</td><td>Port of the API. The example uses <code>3000</code>.</td></tr><tr><td><code>DB_URI</code></td><td>Yes</td><td>Connection string of your MongoDB replica set</td></tr><tr><td><code>JWT_SECRET_USERS</code>, <code>JWT_REFRESH_SECRET_USERS</code>, <code>JWT_SECRET_ADMIN</code>, <code>JWT_REFRESH_SECRET_ADMIN</code></td><td>Yes</td><td>Four different long random strings</td></tr><tr><td><code>ADMIN_ACCOUNT_EMAIL</code>, <code>ADMIN_ACCOUNT_PASSWORD</code></td><td>Yes</td><td>Your first admin account. The password needs at least 8 characters.</td></tr><tr><td><code>CLIENT_URL</code></td><td>Yes</td><td>Address of your web panels. Separate several with commas.</td></tr><tr><td><code>CLOUDINARY_CLOUD_NAME</code>, <code>CLOUDINARY_API_KEY</code>, <code>CLOUDINARY_API_SECRET</code></td><td>Yes</td><td>From the Cloudinary dashboard</td></tr><tr><td><code>RESEND_KEY</code>, <code>RESET_EMAIL_FROM</code></td><td>Yes</td><td>Resend API key, and a sender on your verified domain</td></tr><tr><td><code>EMAIL_LOGO_URL</code></td><td>No</td><td>Logo shown at the top of emails</td></tr><tr><td><code>GOOGLE_CLIENT_IDS</code></td><td>For Google sign-in</td><td>OAuth <strong>web</strong> client IDs, separated by commas</td></tr><tr><td><code>GOOGLE_PLAY_PACKAGE</code>, <code>GOOGLE_APPLICATION_CREDENTIALS</code></td><td>For Android subscriptions</td><td>Package name, and the path to a service-account key file</td></tr><tr><td><code>APPLE_BUNDLE_ID</code>, <code>APPLE_SHARED_SECRET</code>, <code>APPLE_ALLOW_SANDBOX</code></td><td>For iOS subscriptions</td><td>Bundle ID and shared secret. Allow sandbox only while testing.</td></tr><tr><td><code>ADMOB_REWARDED_UNIT_IDS</code></td><td>For rewarded ads</td><td>The number after <code>/</code> in each rewarded ad unit ID</td></tr><tr><td><code>TRUSTED_PROXY_SUBNETS</code></td><td>Behind a proxy</td><td>Proxy addresses allowed to report the client IP</td></tr></tbody></table></div>
+<p>Generate each secret with:</p>
+<pre><code class="language-bash">node -e &quot;console.log(require(&#x27;crypto&#x27;).randomBytes(48).toString(&#x27;hex&#x27;))&quot;
+</code></pre>
+<p>Start the API:</p>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>The API creates the first admin and the default settings. Open <code>http://localhost:3000/health</code> to check it. It should return <code>{&quot;status&quot;:&quot;ok&quot;}</code>.</p>
+<hr/>
+<h3 id="installation-step-3-web-panels">Step 3: Web Panels</h3>
+<pre><code class="language-bash">cd web
+pnpm install
+cp .env.example .env
+</code></pre>
+<p>Edit <code>.env</code>:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Variable</th><th>Required</th><th>What to set</th></tr></thead><tbody><tr><td><code>VITE_BACKEND_URL</code></td><td>Yes</td><td>Backend address including <code>/api</code>, such as <code>http://localhost:3000/api</code></td></tr><tr><td><code>VITE_SECRET_KEY</code></td><td>Yes</td><td>Any random string. See the note below.</td></tr><tr><td><code>VITE_FIREBASE_API_KEY</code>, <code>VITE_FIREBASE_AUTH_DOMAIN</code>, <code>VITE_FIREBASE_PROJECT_ID</code>, <code>VITE_FIREBASE_STORAGE_BUCKET</code>, <code>VITE_FIREBASE_MESSAGING_SENDER_ID</code>, <code>VITE_FIREBASE_APP_ID</code></td><td>For Google sign-in</td><td>Firebase console → Project settings → Your apps → Web app</td></tr><tr><td><code>VITE_ANDROID_APK_URL</code></td><td>No</td><td>APK offered on the <code>/download</code> page</td></tr></tbody></table></div>
+<blockquote>
+<p><strong><code>VITE_SECRET_KEY</code> is not a secret.</strong> Vite puts every <code>VITE_</code> value into the public JavaScript bundle, where anyone can read it. The key only obfuscates the tokens kept in browser storage. Never reuse a JWT secret or password here.</p>
+</blockquote>
+<p>Start the panels:</p>
+<pre><code class="language-bash">pnpm dev
+</code></pre>
+<p>Open <code>http://localhost:5272</code>. Sign in at <code>/auth/admin</code> with the admin account from Step 2. Authors use <code>/auth/login</code>.</p>
+<hr/>
+<h3 id="installation-step-4-mobile-app">Step 4: Mobile App</h3>
+<pre><code class="language-bash">cd app
+npm install
+cp .env.example .env
+</code></pre>
+<p>Set <code>EXPO_PUBLIC_API_URL</code> to your backend address including <code>/api</code>. On a physical phone, use your computer&#x27;s network address, such as <code>http://192.168.1.20:3000/api</code>, because <code>localhost</code> is the phone itself. <strong>The app does not start without this value.</strong></p>
+<p>Build and run a development build. Expo Go does not include the native ads, purchase and sign-in modules.</p>
+<pre><code class="language-bash">npx expo run:android
+</code></pre>
+<pre><code class="language-bash">npx expo run:ios
+</code></pre>
+<p>The app runs with Google&#x27;s test ads and placeholder identifiers. Before you publish, replace them by following <a href="#mobile-app">Replace the placeholders</a> in the Mobile App guide.</p>
+<hr/>
+<h3 id="installation-step-5-documentation-site-optional">Step 5: Documentation Site (Optional)</h3>
+<p><code>documentation/offline/index.html</code> opens without a server. To edit or host the online version:</p>
+<pre><code class="language-bash">cd documentation/source
+npm install
+npm run dev
+</code></pre>
+<p>The pages are in <code>src/data/*.md</code>. <code>npm run build</code> writes the site to <code>dist/</code>.</p>
+<hr/>
+<h3 id="installation-troubleshooting">Troubleshooting</h3>
+<ul>
+<li><strong>The web panel cannot reach the API</strong>: check <code>VITE_BACKEND_URL</code>, and add the panel&#x27;s exact address to the backend <code>CLIENT_URL</code>.</li>
+<li><strong>The backend stops at startup</strong>: check <code>DB_URI</code>, the four JWT secrets and the admin account. Transactions need a replica set.</li>
+<li><strong>The app shows &quot;EXPO_PUBLIC_API_URL is not set&quot;</strong>: create <code>.env</code> from <code>.env.example</code>, then restart Expo.</li>
+<li><strong>Google sign-in fails</strong>: add the OAuth web client ID to the backend <code>GOOGLE_CLIENT_IDS</code>.</li>
+<li><strong>Images do not upload</strong>: check the Cloudinary values. Only JPG, PNG and WebP files up to 10 MB are accepted.</li>
+<li><strong>Emails do not arrive</strong>: check the Resend key and that the sender&#x27;s domain is verified.</li>
+<li><strong>Ads or subscriptions do not appear</strong>: use a development or store build, and check the AdMob and product IDs.</li>
+</ul>
+<p>If you still need help, check the <a href="#faqs">FAQ</a> or <a href="#support">contact support</a>.</p></section>
+<section id="backend"><h2>NovelNest Backend</h2><details><summary>On this page</summary><ul><li><a href="#backend-features">Features</a></li><li><a href="#backend-tech-stack">Tech Stack</a></li><li><a href="#backend-project-structure">Project Structure</a></li><li><a href="#backend-prerequisites">Prerequisites</a></li><li><a href="#backend-getting-started">Getting Started</a></li><li><a href="#backend-api-endpoints">API Endpoints</a></li><li><a href="#backend-earnings-payouts">Earnings &amp; Payouts</a></li><li><a href="#backend-push-notifications">Push Notifications</a></li><li><a href="#backend-modifying-the-project">Modifying the Project</a></li><li><a href="#backend-testing">Testing</a></li><li><a href="#backend-deployment-notes">Deployment Notes</a></li></ul></details>
+<p>This is the backend service for <strong>NovelNest</strong>, a reading and social platform.</p>
+<p>It is built with <strong>Node.js (TypeScript)</strong>, <strong>Express</strong>, and <strong>MongoDB (Mongoose)</strong>, and exposes a REST API for novels, chapters, users, posts, comments, reviews, collections, notifications, earnings, payouts, and admin operations.</p>
+<p>The backend integrates with <strong>Cloudinary</strong> for media uploads, <strong>Resend</strong> for email verification and password resets, <strong>Expo</strong> for push notifications, and uses <strong>JWT-based authentication</strong> with separate signing keys for user and admin access and refresh tokens.</p>
+<hr/>
+<h3 id="backend-features">Features</h3>
+<h4 id="backend-authentication-accounts">Authentication &amp; Accounts</h4>
+<ul>
+<li>User and admin login</li>
+<li>Google sign-in verifies the ID token and creates an account on first sign-in</li>
+<li>JWT authentication with role separation (user / admin / user-or-admin)</li>
+<li>Email verification, password reset via emailed code, and password change</li>
+<li>Profile update with avatar upload to Cloudinary</li>
+</ul>
+<h4 id="backend-readers">Readers</h4>
+<ul>
+<li>Browse novels by genre, category, status, and collection</li>
+<li>Search novels and view similar novels</li>
+<li>Novel details with likes and view counters. Ratings and reviews are available through the API only</li>
+<li>Personal library: saved novels, reading list (with current chapter progress), and completed novels</li>
+<li>Reading streaks and chapter counters (API only)</li>
+<li>Chapter comments</li>
+</ul>
+<h4 id="backend-social">Social</h4>
+<ul>
+<li>Posts with likes, bookmarks, views, and comments</li>
+<li>Feeds: trending, latest, followed users, novel-specific (recent/engagement)</li>
+<li>Follow/unfollow authors and readers</li>
+<li>Notifications with grouping (follow, like, comment, new chapter, new novel, promotional) and read/unread state</li>
+</ul>
+<h4 id="backend-premium-monetization">Premium &amp; Monetization</h4>
+<ul>
+<li>Authors can mark chapters as premium. The API releases the text to the author, a verified subscriber, or a reader who unlocked that chapter with coins.</li>
+<li>Configurable earning rates per novel view, chapter view, and premium chapter view</li>
+<li>Author earnings, available balance, pending payouts, and monthly earnings</li>
+<li>Store-verified subscriptions, server-side reward balances, and transactional payouts</li>
+<li>In-app notifications plus push notifications for new chapters, new novels, and promotional campaigns</li>
+</ul>
+<h4 id="backend-admin">Admin</h4>
+<ul>
+<li>Payout approval and rejection</li>
+<li>Platform statistics (users, authors, novels, chapters, views, posts, comments, earnings)</li>
+<li>User and author management with search, filtering, and pagination</li>
+<li>Earnings details and payout processing</li>
+<li>Configurable platform settings</li>
+<li>Promotional push notifications and campaign history (API only)</li>
+</ul>
+<h4 id="backend-collections">Collections</h4>
+<ul>
+<li>Curated collections with types: <code>ranking</code>, <code>spotlight</code>, <code>new-releases</code>, <code>top-rated</code>, <code>weekly-featured</code>, <code>others</code></li>
+<li>Collection cover upload, add/remove novels, and &quot;novels not in collection&quot; lookup</li>
+</ul>
+<hr/>
+<h3 id="backend-tech-stack">Tech Stack</h3>
+<ul>
+<li><strong>Language</strong>: TypeScript</li>
+<li><strong>Framework</strong>: Express</li>
+<li><strong>Database</strong>: MongoDB (Mongoose)</li>
+<li><strong>Auth</strong>: JWT + bcrypt</li>
+<li><strong>File Uploads</strong>: Multer + Cloudinary</li>
+<li><strong>Email</strong>: Resend</li>
+<li><strong>Push Notifications</strong>: Expo Server SDK</li>
+<li><strong>Rate limits</strong>: express-rate-limit with counters in MongoDB</li>
+<li><strong>Security</strong>: Helmet, CORS, cookie-parser</li>
+</ul>
+<hr/>
+<h3 id="backend-project-structure">Project Structure</h3>
+<pre><code class="language-text">src/
+  config/        # DB and Cloudinary configuration
+  controllers/   # Route handlers (user, admin, author, novel, chapter, post, comment, collection)
+  middleware/    # Auth, error handling, file upload
+  models/        # Mongoose schemas
+  routes/        # Express routers
+  services/      # Business logic (earnings processing, push notifications, admin helpers)
+  utils/         # Error handling, helpers, email templates
+  index.ts       # Server entry point
+</code></pre>
+<p>Models: <code>User</code>, <code>Admin</code>, <code>AdminSettings</code>, <code>Novel</code>, <code>Chapter</code>, <code>Post</code>, <code>Comment</code>, <code>Review</code>, <code>Collection</code>, <code>Notification</code>, <code>Payout</code>, <code>Campaign</code>, <code>ResetPasswordOTP</code>, <code>EmailVerificationOTP</code>. The backend also stores verified subscriptions, rewarded-ad transactions, credited views, and rate-limit counters.</p>
+<hr/>
+<h3 id="backend-prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js 20.19 or later (tested with Node.js 24)</li>
+<li>npm or pnpm</li>
+<li>MongoDB Atlas or a local replica set with transaction support</li>
+<li>Cloudinary account (for image uploads)</li>
+<li>Resend API key and a sender on a verified domain for account emails</li>
+</ul>
+<hr/>
+<h3 id="backend-getting-started">Getting Started</h3>
+<ol>
+<li>
+<p><strong>Install dependencies</strong></p>
+<pre><code class="language-bash">npm install
+cp env.example .env
+</code></pre>
+</li>
+<li>
+<p><strong>Configure environment</strong></p>
+<p>Set the following values in the backend&#x27;s <code>.env</code>. Generate four independent, random signing secrets. Keep these values on the backend. The web and mobile builds only need their public configuration.</p>
+<p>The <a href="#installation">Installation guide</a> lists every variable, and <code>env.example</code> explains each one.</p>
+<p>List every accepted Google OAuth <strong>web client ID</strong> in <code>GOOGLE_CLIENT_IDS</code>, separated by commas. For Play verification, give the backend identity access to the app&#x27;s subscription purchases through the Google Play Developer API. The library uses Google Application Default Credentials. For Apple, use the bundle ID and shared secret for the app that sells the subscription. Enable <code>APPLE_ALLOW_SANDBOX=true</code> on the test or review deployment to allow sandbox receipt verification.</p>
+<p>Set the rewarded unit&#x27;s server-side verification URL to <code>https://&lt;api-host&gt;/api/coins/reward-callback</code>. In <code>ADMOB_REWARDED_UNIT_IDS</code>, list the numeric ad unit values accepted by this backend, separated by commas. If a reverse proxy supplies client IPs, set <code>TRUSTED_PROXY_SUBNETS</code> to its trusted addresses or CIDRs so rate limits apply to the correct client.</p>
+<p><strong>MongoDB Atlas</strong></p>
+<ol>
+<li>Create a project, then build a cluster. The free tier is a replica set, so it supports transactions.</li>
+<li>Under <strong>Database Access</strong>, add a user with a password.</li>
+<li>Under <strong>Network Access</strong>, allow your server&#x27;s IP address.</li>
+<li>Choose <strong>Connect → Drivers</strong>, copy the connection string, fill in the user and password, and set it as <code>DB_URI</code>.</li>
+</ol>
+<p><strong>Cloudinary</strong></p>
+<ol>
+<li>Create an account and open <strong>Settings → API Keys</strong>.</li>
+<li>Copy the cloud name, API key and API secret into the three <code>CLOUDINARY_*</code> values.</li>
+</ol>
+<p><strong>Resend</strong></p>
+<ol>
+<li>Under <strong>Domains</strong>, add your domain and create the DNS records it shows.</li>
+<li>Under <strong>API Keys</strong>, create a key with sending access and set it as <code>RESEND_KEY</code>.</li>
+<li>Set <code>RESET_EMAIL_FROM</code> to a sender on that domain, such as <code>NovelNest &lt;accounts@example.com&gt;</code>.</li>
+</ol>
+</li>
+<li>
+<p><strong>Initialize a fresh database</strong></p>
+<p>Set <code>ADMIN_ACCOUNT_EMAIL</code> to a valid address and <code>ADMIN_ACCOUNT_PASSWORD</code> to a unique password of at least eight characters before starting the API. Startup checks the four signing keys, connects to MongoDB, creates missing default settings, and creates the first admin if the database has none. The server starts listening after these steps succeed. Subsequent starts reuse the existing admin and settings.</p>
+</li>
+<li>
+<p><strong>Run in development</strong></p>
+<pre><code class="language-bash">npm run dev
+</code></pre>
+<p>Starts the server with nodemon. The port comes from <code>PORT</code>. The sample sets <code>3000</code> and the fallback is <code>7980</code>. With the sample configuration, <code>curl http://localhost:3000/health</code> should return <code>{&quot;status&quot;:&quot;ok&quot;}</code>.</p>
+</li>
+<li>
+<p><strong>Build and run in production</strong></p>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+</li>
+</ol>
+<hr/>
+<h3 id="backend-api-endpoints">API Endpoints</h3>
+<p>Use <code>http://localhost:3000/api</code> with the sample environment. Send the access token as <code>Authorization: Bearer &lt;accessToken&gt;</code> on protected requests. User and admin sign-in return an <code>accessToken</code> valid for 15 minutes and a <code>refreshToken</code> valid for 30 days. On an expired access token, send <code>{&quot;refreshToken&quot;:&quot;&lt;current-refresh-token&gt;&quot;}</code> to the appropriate refresh endpoint, store <strong>both</strong> replacements, and retry the original request once. Logout revokes the stored refresh token. Users with sessions from the previous token format must sign in again.</p>
+<p>Authentication requests share a limit of 10 per IP per 15 minutes across user and admin login, refresh and logout, user registration, and password changes. Reset emails are limited to 3 per 15 minutes for each IP and for each email address. Reset submissions are limited to 5 in the same way. Verification emails and codes are limited to 3 and 5 per account. Novel and chapter view credits share a limit of 30 per authenticated reader per minute. MongoDB shares the counters between API instances. After HTTP <code>429</code>, wait for the indicated retry interval.</p>
+<h4 id="backend-users-api-users">Users (<code>/api/users</code>)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr></thead><tbody><tr><td>POST</td><td><code>/register</code></td><td>Register with <code>name</code>, <code>email</code>, <code>password</code>, or use Google ID-token sign-in</td><td>Public</td></tr><tr><td>POST</td><td><code>/login</code></td><td>Sign in with <code>email_or_username</code> and <code>password</code>, or a Google ID token</td><td>Public</td></tr><tr><td>POST</td><td><code>/refresh-token</code></td><td>Rotate a user session with <code>refreshToken</code></td><td>Refresh token</td></tr><tr><td>POST</td><td><code>/logout</code></td><td>Revoke the user’s refresh token</td><td>User</td></tr><tr><td>GET</td><td><code>/getUser/:id</code></td><td>Public profile by ID or <code>@username</code>: name, username, avatar, about, author flag, novels, follower counts and join date</td><td>Public</td></tr><tr><td>GET</td><td><code>/profile/posts/:id</code></td><td>Get a user&#x27;s posts, novels, likes, and replies</td><td>Public</td></tr><tr><td>POST</td><td><code>/resetPasswordMail</code></td><td>Send a six-digit, ten-minute code to <code>email</code>. The reply never reveals whether the account exists.</td><td>Public</td></tr><tr><td>POST</td><td><code>/resetPassword</code></td><td>Submit the same <code>email</code>, the six-digit <code>code</code> as a string, and <code>newPassword</code> (at least eight characters)</td><td>Public</td></tr><tr><td>GET</td><td><code>/me</code></td><td>Get the current user, verified premium status, <code>purchaseAccountToken</code>, and chapter coin price</td><td>User</td></tr><tr><td>GET</td><td><code>/profile</code></td><td>Get the current user&#x27;s profile with populated lists</td><td>User</td></tr><tr><td>GET</td><td><code>/me/posts</code></td><td>Get current user&#x27;s posts, bookmarks, novels, liked, and commented posts</td><td>User</td></tr><tr><td>GET</td><td><code>/me/liked</code></td><td>Get posts liked by the current user</td><td>User</td></tr><tr><td>GET</td><td><code>/me/bookmarks</code></td><td>Get posts bookmarked by the current user</td><td>User</td></tr><tr><td>GET</td><td><code>/me/replies</code></td><td>Get posts the current user commented on</td><td>User</td></tr><tr><td>GET</td><td><code>/notifications</code></td><td>Get notifications + unread count</td><td>User</td></tr><tr><td>PUT</td><td><code>/notifications/read</code></td><td>Mark all notifications as read</td><td>User</td></tr><tr><td>PUT</td><td><code>/notifications/:notificationId/read</code></td><td>Mark one notification as read</td><td>User</td></tr><tr><td>GET</td><td><code>/library</code></td><td>Get saved, reading, and completed novels</td><td>User</td></tr><tr><td>POST</td><td><code>/addToLibrary</code></td><td>Save a novel to the library</td><td>User</td></tr><tr><td>POST</td><td><code>/addToReading</code></td><td>Add a novel to the reading list</td><td>User</td></tr><tr><td>POST</td><td><code>/readChapter</code></td><td>Update the reader’s current chapter</td><td>User</td></tr><tr><td>POST</td><td><code>/removeFromLibrary</code></td><td>Remove a novel from the library</td><td>User</td></tr><tr><td>GET</td><td><code>/savedNovels</code></td><td>Get saved novels</td><td>User</td></tr><tr><td>POST</td><td><code>/sendVerificationEmail</code></td><td>Email a six-digit code to the signed-in user</td><td>User</td></tr><tr><td>POST</td><td><code>/verifyEmail</code></td><td>Confirm the email with <code>code</code></td><td>User</td></tr><tr><td>POST</td><td><code>/changePassword</code></td><td>Change password (old + new)</td><td>User</td></tr><tr><td>POST</td><td><code>/toggleFollowing</code></td><td>Follow/unfollow a user</td><td>User</td></tr><tr><td>POST</td><td><code>/subscribePremium</code></td><td>Verify store evidence and return <code>plan</code> and <code>currentPeriodEnd</code></td><td>User</td></tr><tr><td>POST</td><td><code>/update</code></td><td>Update profile (multipart, optional JPG, PNG or WebP avatar)</td><td>User</td></tr><tr><td>POST</td><td><code>/push-token</code></td><td>Register or clear the Expo push token</td><td>User</td></tr></tbody></table></div>
+<p>For Google login or registration, send <code>{&quot;isGoogle&quot;:true,&quot;idToken&quot;:&quot;&lt;Google-ID-token&gt;&quot;}</code>. The backend validates Google&#x27;s signature and audience, requires a verified email, and uses the Google subject to identify the account. Password accounts retain password sign-in. The former <code>POST /api/users/token</code> endpoint has been removed.</p>
+<p>A successful password reset consumes the code and clears the account&#x27;s remaining reset codes and stored refresh token. A code issued to one email cannot reset another account.</p>
+<h4 id="backend-coins-api-coins">Coins (<code>/api/coins</code>)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr></thead><tbody><tr><td>GET</td><td><code>/balance</code></td><td>Returns <code>coins</code> and <code>unlockedChapters</code></td><td>User</td></tr><tr><td>POST</td><td><code>/unlock-chapter</code></td><td>Send <code>chapterId</code> and optionally the displayed <code>expectedCost</code>. Debits once and returns the updated balance.</td><td>User</td></tr><tr><td>GET</td><td><code>/reward-callback</code></td><td>Credits the signed reward amount once per AdMob transaction ID. Configure this URL in AdMob.</td><td>AdMob signature</td></tr></tbody></table></div>
+<p>An unlock returns <code>402</code> for insufficient coins and <code>409</code> when the quoted cost changed. Refresh the chapter to display the new price before retrying. A repeated unlock for a chapter the reader can already access returns the balance without a second debit.</p>
+<h4 id="backend-admin-api-admin">Admin (<code>/api/admin</code>)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr></thead><tbody><tr><td>POST</td><td><code>/login</code></td><td>Admin email and password sign-in</td><td>Public</td></tr><tr><td>POST</td><td><code>/refresh-token</code></td><td>Rotate an admin session with <code>refreshToken</code></td><td>Admin refresh token</td></tr><tr><td>POST</td><td><code>/logout</code></td><td>Revoke the admin’s refresh token</td><td>Admin</td></tr><tr><td>GET</td><td><code>/getCurrentAdmin</code></td><td>Get the current admin</td><td>Admin</td></tr><tr><td>GET</td><td><code>/settings</code></td><td>Get platform settings (earning rates)</td><td>Admin</td></tr><tr><td>PUT</td><td><code>/settings/:id</code></td><td>Update platform settings</td><td>Admin</td></tr><tr><td>GET</td><td><code>/earnings</code></td><td>Earnings summary with pending, completed and rejected payouts</td><td>Admin</td></tr><tr><td>POST</td><td><code>/process-payout/:id</code></td><td>Complete a pending payout and release its reserved amount in one transaction</td><td>Admin</td></tr><tr><td>POST</td><td><code>/reject-payout/:id</code></td><td>Reject a pending payout with a <code>reason</code> of up to 300 characters and return the amount to the author</td><td>Admin</td></tr><tr><td>GET</td><td><code>/getAdminStats</code></td><td>Platform statistics</td><td>Admin</td></tr><tr><td>GET</td><td><code>/getAllUsers</code></td><td>List users (search, <code>isAuthor</code> filter, pagination)</td><td>Admin</td></tr><tr><td>GET</td><td><code>/author</code></td><td>List authors with aggregated stats</td><td>Admin</td></tr><tr><td>GET</td><td><code>/author/:id</code></td><td>Get a single author with stats</td><td>Admin</td></tr><tr><td>POST</td><td><code>/send-notification</code></td><td>Send a promotional push notification</td><td>Admin</td></tr><tr><td>GET</td><td><code>/campaigns</code></td><td>List previous campaigns</td><td>Admin</td></tr></tbody></table></div>
+<h4 id="backend-author-api-author">Author (<code>/api/author</code>)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr></thead><tbody><tr><td>GET</td><td><code>/popular</code></td><td>Popular authors ranked by views, likes, followers</td><td>Public</td></tr><tr><td>GET</td><td><code>/novels/:id</code></td><td>Novels by author ID (paginated)</td><td>Public</td></tr><tr><td>GET</td><td><code>/me</code></td><td>Current author, stats and all payouts</td><td>User</td></tr><tr><td>GET</td><td><code>/novels</code></td><td>Current author&#x27;s novels (paginated)</td><td>User</td></tr><tr><td>GET</td><td><code>/novel/:id</code></td><td>Novel and chapter text for the editor or admin panel</td><td>Novel owner or admin</td></tr><tr><td>POST</td><td><code>/request-payout</code></td><td>Reserve a positive amount from the available balance</td><td>Author</td></tr></tbody></table></div>
+<h4 id="backend-novels-api-novel">Novels (<code>/api/novel</code>)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr></thead><tbody><tr><td>GET</td><td><code>/</code></td><td>List novels (<code>status</code>, <code>genre</code>, <code>search</code>, <code>sort</code>, <code>all</code>, pagination)</td><td>Public</td></tr><tr><td>GET</td><td><code>/auto</code></td><td>Auto-generated novel list</td><td>Public</td></tr><tr><td>GET</td><td><code>/getByCategories</code></td><td>Novel categories</td><td>Public</td></tr><tr><td>GET</td><td><code>/getByCategory/:cat</code></td><td>Novels in a category</td><td>Public</td></tr><tr><td>GET</td><td><code>/getNovelsByGenre/:genre</code></td><td>Novels by genre</td><td>Public</td></tr><tr><td>GET</td><td><code>/getSimilarNovels/:id</code></td><td>Similar novels</td><td>Public</td></tr><tr><td>GET</td><td><code>/searchNovels/:query</code></td><td>Search novels</td><td>Public</td></tr><tr><td>GET</td><td><code>/getUserNovels/:id</code></td><td>Novels by user</td><td>Public</td></tr><tr><td>GET</td><td><code>/:id</code></td><td>Novel details with author, chapters, reviews</td><td>Public</td></tr><tr><td>POST</td><td><code>/:id/views</code></td><td>Record an eligible reader view</td><td>User</td></tr><tr><td>POST</td><td><code>/</code></td><td>Create a novel (multipart cover)</td><td>User</td></tr><tr><td>POST</td><td><code>/create</code></td><td>Bulk-create novels for the signed-in user. A supplied <code>author_id</code> must match that user.</td><td>User</td></tr><tr><td>PUT</td><td><code>/:id</code></td><td>Update a novel (multipart cover)</td><td>User (owner)</td></tr><tr><td>DELETE</td><td><code>/:id</code></td><td>Delete a novel</td><td>Novel owner or admin</td></tr><tr><td>POST</td><td><code>/:id/like</code></td><td>Toggle a novel like</td><td>User</td></tr><tr><td>POST</td><td><code>/:id/review</code></td><td>Add your review, or update it if you already reviewed the novel</td><td>User</td></tr></tbody></table></div>
+<h4 id="backend-chapters-api-chapter">Chapters (<code>/api/chapter</code>)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr></thead><tbody><tr><td>GET</td><td><code>/novel/:novelId/chapters</code></td><td>Chapter metadata, with chapter text omitted</td><td>Public</td></tr><tr><td>GET</td><td><code>/:id</code></td><td>Read a free chapter or check access to a premium chapter</td><td>Optional user token</td></tr><tr><td>POST</td><td><code>/:id/views</code></td><td>Record an eligible reader view of an accessible chapter</td><td>User</td></tr><tr><td>POST</td><td><code>/</code></td><td>Create a chapter in an owned novel</td><td>Novel owner</td></tr><tr><td>PUT</td><td><code>/:id</code></td><td>Edit <code>title</code>, <code>content</code>, or <code>isPremium</code>. The server controls views and earnings.</td><td>Novel owner</td></tr><tr><td>DELETE</td><td><code>/:id</code></td><td>Delete a chapter</td><td>Novel owner</td></tr><tr><td>POST</td><td><code>/comment/:id</code></td><td>Add a comment to a chapter</td><td>User</td></tr><tr><td>GET</td><td><code>/comment/:id</code></td><td>Comments on a chapter</td><td>Public</td></tr></tbody></table></div>
+<p>For a locked premium chapter, <code>GET /api/chapter/:id</code> returns HTTP <code>200</code> with <code>isPremiumLocked: true</code>, the current <code>premiumChapterCoins</code>, and chapter metadata. The response omits <code>chapter.content</code>. The novel&#x27;s author, a reader with a verified active subscription, or a reader with a coin unlock receives the text. Reading metadata and comments does not credit earnings.</p>
+<h4 id="backend-posts-api-posts">Posts (<code>/api/posts</code>)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr></thead><tbody><tr><td>GET</td><td><code>/trending</code></td><td>Posts sorted by views</td><td>Public</td></tr><tr><td>GET</td><td><code>/latest</code></td><td>Posts sorted by creation date</td><td>Public</td></tr><tr><td>GET</td><td><code>/:id</code></td><td>Post details</td><td>Public</td></tr><tr><td>GET</td><td><code>/getPostComments/:id</code></td><td>Comments on a post</td><td>Public</td></tr><tr><td>GET</td><td><code>/getUserPosts/:id</code></td><td>Posts by user</td><td>Public</td></tr><tr><td>GET</td><td><code>/novel/recent-posts/:novelId</code></td><td>Recent posts for a novel</td><td>Public</td></tr><tr><td>GET</td><td><code>/novel/engagement-posts/:novelId</code></td><td>Engagement posts for a novel</td><td>Public</td></tr><tr><td>GET</td><td><code>/feed/followed</code></td><td>Posts from followed users</td><td>User</td></tr><tr><td>POST</td><td><code>/</code></td><td>Create a post (title, content, novel, spoiler)</td><td>User</td></tr><tr><td>POST</td><td><code>/addPostComment/:id</code></td><td>Comment on a post</td><td>User</td></tr><tr><td>PUT</td><td><code>/:id</code></td><td>Update a post</td><td>User (owner)</td></tr><tr><td>DELETE</td><td><code>/:id</code></td><td>Delete a post and its related data</td><td>User (owner)</td></tr><tr><td>POST</td><td><code>/:id/like</code></td><td>Toggle a post like</td><td>User</td></tr><tr><td>POST</td><td><code>/:id/bookmark</code></td><td>Toggle a post bookmark</td><td>User</td></tr><tr><td>POST</td><td><code>/:id/view</code></td><td>Increment post views</td><td>User</td></tr></tbody></table></div>
+<h4 id="backend-comments-api-comments">Comments (<code>/api/comments</code>)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr></thead><tbody><tr><td>GET</td><td><code>/</code></td><td>All comments</td><td>Public</td></tr><tr><td>GET</td><td><code>/:id</code></td><td>Comment by ID</td><td>Public</td></tr><tr><td>POST</td><td><code>/</code></td><td>Create a comment</td><td>User</td></tr><tr><td>PUT</td><td><code>/:id</code></td><td>Update a comment</td><td>User (owner)</td></tr><tr><td>DELETE</td><td><code>/:id</code></td><td>Delete a comment</td><td>User (owner)</td></tr><tr><td>POST</td><td><code>/:id/like</code></td><td>Toggle a comment like</td><td>User</td></tr></tbody></table></div>
+<h4 id="backend-collections-api-collections">Collections (<code>/api/collections</code>)</h4>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Auth</th></tr></thead><tbody><tr><td>GET</td><td><code>/</code></td><td>List collections (optional <code>type</code>, <code>populate=true</code>)</td><td>Public</td></tr><tr><td>GET</td><td><code>/:id</code></td><td>Collection details</td><td>Public</td></tr><tr><td>POST</td><td><code>/</code></td><td>Create a collection (multipart cover)</td><td>Admin</td></tr><tr><td>PUT</td><td><code>/:id</code></td><td>Update a collection</td><td>Owning admin</td></tr><tr><td>DELETE</td><td><code>/:id</code></td><td>Delete a collection</td><td>Owning admin</td></tr><tr><td>GET</td><td><code>/:id/novels-not-in-collection</code></td><td>Novels available to add</td><td>Public</td></tr><tr><td>POST</td><td><code>/remove-novel</code></td><td>Remove a novel from a collection</td><td>Owning admin</td></tr></tbody></table></div>
+<p>The API assigns <code>author_id</code> from the signed-in admin when creating a collection and checks any supplied <code>author_id</code> against that identity. Only the creating admin can change or delete a collection with a recorded owner. An authenticated admin can still maintain legacy collections that have no owner recorded.</p>
+<h4 id="backend-subscription-verification">Subscription verification</h4>
+<p>Before starting a store purchase, fetch <code>GET /api/users/me</code> and pass its <code>purchaseAccountToken</code> to Google Play as the obfuscated account ID or to StoreKit as the app account token. On purchase or restore, send one of these JSON bodies to <code>POST /api/users/subscribePremium</code> with the user&#x27;s access token.</p>
+<pre><code class="language-json">{ &quot;platform&quot;: &quot;android&quot;, &quot;receipt&quot;: &quot;&lt;Google Play purchase token&gt;&quot; }
+</code></pre>
+<pre><code class="language-json">{ &quot;platform&quot;: &quot;ios&quot;, &quot;receipt&quot;: &quot;&lt;base64 App Store receipt&gt;&quot; }
+</code></pre>
+<p>The backend checks Play&#x27;s subscription record or Apple&#x27;s <code>verifyReceipt</code> response for the configured app, product, account and expiry. The supported product IDs are <code>premium_monthly</code> and <code>premium_yearly</code>. The response contains the verified plan and period end. The mobile app finishes the transaction after verification succeeds. Subsequent access checks reuse a recent store check for up to five minutes and enforce the stored expiry.</p>
+<p>See <code>src/routes/*.ts</code> for the route definitions.</p>
+<hr/>
+<h3 id="backend-earnings-payouts">Earnings &amp; Payouts</h3>
+<p>The backend tracks earnings based on configurable rates in <code>AdminSettings</code>:</p>
+<ul>
+<li><code>novelViewsAmount</code> – amount earned per novel view</li>
+<li><code>chapterViewsAmount</code> – amount earned per free chapter view</li>
+<li><code>premiumChapterViewsAmount</code> – amount earned per premium chapter view</li>
+<li><code>premiumChapterCoins</code> – coin cost charged to readers for premium chapters</li>
+</ul>
+<p>The mobile client submits a separate authenticated view when a reader opens a novel or an accessible chapter. One reader can credit a given novel or chapter once per UTC day. The author&#x27;s own views earn nothing. Views by readers who have not verified their email are counted but earn nothing, so nobody can farm earnings with throwaway accounts. An eligible view credits the configured rate once and updates the author&#x27;s available balance, total earnings, and monthly earnings in the same transaction.</p>
+<p>To request a payout, send a positive numeric <code>amount</code> and a UUID <code>requestId</code> to <code>POST /api/author/request-payout</code>. Reuse the same ID and amount when retrying that request. The API returns its original reference. A new request reserves the amount by moving it from available balance to pending payout. An admin can complete it once with <code>POST /api/admin/process-payout/:id</code>. This records completion in NovelNest. The endpoint does not initiate a bank or PayPal transfer.</p>
+<p>To refuse a request, send <code>POST /api/admin/reject-payout/:id</code> with a <code>reason</code>. The amount returns to the author&#x27;s available balance and the author sees the reason.</p>
+<p>Earnings are private. Public novel, chapter and user responses never include them.</p>
+<hr/>
+<h3 id="backend-push-notifications">Push Notifications</h3>
+<p><code>services/pushNotificationService.ts</code> uses the Expo push API to notify:</p>
+<ul>
+<li>Readers of a novel when a new chapter is published (<code>notifyNewChapter</code>)</li>
+<li>Followers of an author when a new novel is published (<code>notifyNewNovel</code>)</li>
+<li>All users when an admin sends a promotional campaign (<code>sendPromotionalNotification</code>)</li>
+</ul>
+<p>In-app notifications are stored in the <code>Notification</code> model at the same time. Users register their device token with <code>POST /api/users/push-token</code> (use <code>expo-notifications</code> in the mobile app).</p>
+<hr/>
+<h3 id="backend-modifying-the-project">Modifying the Project</h3>
+<ul>
+<li><strong>Add a route</strong>: create/update a file in <code>src/routes</code>, implement the handler in <code>src/controllers</code>, and mount it in <code>src/index.ts</code></li>
+<li><strong>Add a model</strong>: define a Mongoose schema in <code>src/models</code></li>
+<li><strong>Middleware</strong>: extend <code>src/middleware</code> (auth, errors, file upload)</li>
+<li><strong>Services</strong>: add business logic in <code>src/services</code> (e.g., earnings, notifications)</li>
+<li><strong>Utils</strong>: common helpers and email templates in <code>src/utils</code></li>
+</ul>
+<hr/>
+<h3 id="backend-testing">Testing</h3>
+<pre><code class="language-bash">npm test
+</code></pre>
+<p>This builds the project and runs <code>tests/security.test.cjs</code> and <code>tests/review.test.cjs</code> against a temporary in-memory MongoDB replica set. It never uses your <code>DB_URI</code>. The first run downloads a MongoDB binary of about 85 MB.</p>
+<p>The tests check startup, sessions, email codes, permissions, premium access, reward credits, reviews, uploads, payouts and rate limits. They also request the public endpoints and fail if a private field appears. Google, Apple, AdMob and email responses are simulated, so try those services with your own accounts before release.</p>
+<p>To use your own local replica set instead, set <code>TEST_MONGO_PORT</code> to its port. The tests create a random database and remove it afterwards.</p>
+<hr/>
+<h3 id="backend-deployment-notes">Deployment Notes</h3>
+<ul>
+<li>Set all environment variables on the server, including all four distinct JWT signing keys and the store credentials</li>
+<li>Use a managed MongoDB (e.g., Atlas) with backups</li>
+<li>Configure <code>CLIENT_URL</code> to match the allowed web origin (CORS)</li>
+<li>Serve the compiled <code>dist/</code> with a process manager (PM2) or a platform like Render/Railway/Fly</li>
+<li>Set up Cloudinary credentials and a verified Resend domain</li>
+<li>Enable HTTPS and collect the server&#x27;s console output with your host or process manager</li>
+</ul></section>
+<section id="admin-panel"><h2>NovelNest Web Application (Admin &amp; Author Panels)</h2><details><summary>On this page</summary><ul><li><a href="#admin-panel-features">Features</a></li><li><a href="#admin-panel-tech-stack">Tech Stack</a></li><li><a href="#admin-panel-project-structure-key-parts">Project Structure (Key Parts)</a></li><li><a href="#admin-panel-prerequisites">Prerequisites</a></li><li><a href="#admin-panel-getting-started">Getting Started</a></li><li><a href="#admin-panel-offer-the-android-app-for-download">Offer the Android App for Download</a></li><li><a href="#admin-panel-fonts">Fonts</a></li><li><a href="#admin-panel-modifying-the-project">Modifying the Project</a></li><li><a href="#admin-panel-deployment-notes">Deployment Notes</a></li></ul></details>
+<p>This is the web frontend for the NovelNest platform. It is built with <strong>React 19 + Vite + TypeScript</strong> and connects to the NovelNest backend API to provide:</p>
+<ul>
+<li>An <strong>admin panel</strong> for managing users, authors, novels, collections, payments, and platform settings</li>
+<li>An <strong>author panel</strong> for writing and managing novels, publishing chapters, and tracking earnings</li>
+<li><strong>Authentication</strong> for admins by email and password, and for authors by password or Google sign-in</li>
+</ul>
+<hr/>
+<h3 id="admin-panel-features">Features</h3>
+<h4 id="admin-panel-admin-panel">Admin Panel</h4>
+<ul>
+<li>Dashboard with platform statistics (users, authors, novels, chapters, views, posts, comments, earnings)</li>
+<li>User management with search, filtering, and pagination</li>
+<li>Author management with per-author stats (novels, views, followers, earnings)</li>
+<li>Novel management with status badges and delete actions</li>
+<li>Create collections, edit your own collections, and add or remove novels. Admins can also maintain older collections with no recorded owner.</li>
+<li>Payments management: earnings summary, pending payouts, payout history, and approve or reject with a reason</li>
+<li>Platform settings: configurable earning rates and premium coin cost</li>
+</ul>
+<h4 id="admin-panel-author-panel">Author Panel</h4>
+<ul>
+<li>Author dashboard with stats and novel cards</li>
+<li>Create and edit novels (cover upload, genre, tags, descriptions)</li>
+<li>Chapter list for the author&#x27;s own novels with a <strong>rich text editor (TipTap)</strong> and premium toggle. Authors can change the title, text and premium status. The backend calculates views and earnings.</li>
+<li>Earnings page with balances, monthly chart, payout history, and payout request dialog</li>
+</ul>
+<p>When a reader earns a view credit, the author&#x27;s balance increases by the configured rate. Only readers with a verified email earn you credit, once per novel or chapter per UTC day. The author’s own views are excluded.</p>
+<p>Enter a positive amount within the available balance in <strong>Request Payout</strong>. The request reserves the funds and appears as pending. Retrying the same request reuses its reference. In the admin payments panel, <strong>Process Payout</strong> records completion once. <strong>Reject</strong> asks for a reason, returns the amount to the author&#x27;s balance and shows the reason in the author&#x27;s payment history.</p>
+<h4 id="admin-panel-authentication">Authentication</h4>
+<ul>
+<li>Admin login (<code>/auth/admin</code>)</li>
+<li>Author/user login with email/username or Google (<code>/auth/login</code>)</li>
+<li>Sign up (<code>/auth/signup</code>)</li>
+<li>Request a code for the account email. The reset form submits that same email, the six-digit code and a new password of at least eight characters. The code expires after ten minutes.</li>
+<li>Public pages: account deletion, privacy policy and Android download</li>
+</ul>
+<p>Google sign-in sends the Google provider&#x27;s ID token from the Firebase popup or redirect to the backend. The API validates it against <code>GOOGLE_CLIENT_IDS</code>. The browser stores separate access and refresh tokens for user and admin sessions. After an access token expires, the client rotates the token pair and retries the request. On upgrade from an older release, sign in again.</p>
+<hr/>
+<h3 id="admin-panel-tech-stack">Tech Stack</h3>
+<ul>
+<li><strong>Framework</strong>: React 19 + Vite + TypeScript</li>
+<li><strong>Routing</strong>: TanStack Router (file-based routes)</li>
+<li><strong>Data Fetching</strong>: TanStack Query + Axios</li>
+<li><strong>State</strong>: Zustand</li>
+<li><strong>Styling</strong>: Tailwind CSS v4 + shadcn/ui components</li>
+<li><strong>Forms</strong>: React Hook Form + Zod validation</li>
+<li><strong>Editor</strong>: TipTap (headings, lists, blockquote, code block, images, links, highlight, alignment, sub/superscript)</li>
+<li><strong>Auth</strong>: JWT (stored encrypted with CryptoJS) + Firebase Google Authentication</li>
+<li><strong>Charts</strong>: Recharts</li>
+<li><strong>Animations</strong>: Framer Motion / Motion</li>
+<li><strong>Notifications</strong>: Sonner toasts</li>
+</ul>
+<hr/>
+<h3 id="admin-panel-project-structure-key-parts">Project Structure (Key Parts)</h3>
+<pre><code class="language-text">src/
+  routes/
+    index.tsx                 # Landing page
+    dashboard.tsx             # Role chooser
+    auth/                     # login, signup, admin, forgot-password
+    admin/                    # dashboard, users, authors, novels, collections, payments, settings
+    author/                   # dashboard, novels, chapters, earnings
+    account-deletion.tsx      # Public policy page
+    privacy-policy.tsx        # Public policy page
+  components/
+    dashboard/                # header, stat cards, novel cards
+    tiptap-*/                 # rich text editor UI and nodes
+  lib/
+    constants.ts              # API endpoints
+    controller.ts             # Axios helpers
+    firebase.ts               # Firebase auth setup
+    store.ts                  # Zustand stores
+    session.ts                # Role-specific sessions and refresh handling
+    secure-storage.tsx        # Browser token storage
+    interface.ts              # TypeScript interfaces
+  hooks/                      # use-token, use-theme, use-google-auth, use-tiptap-editor
+</code></pre>
+<hr/>
+<h3 id="admin-panel-prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js 20.19 or later (tested with Node.js 24)</li>
+<li>pnpm 9 or later</li>
+<li>The NovelNest backend running and reachable</li>
+<li>A Firebase project with Google Authentication enabled (for Google sign-in)</li>
+<li>Environment variables configured (see below)</li>
+</ul>
+<hr/>
+<h3 id="admin-panel-getting-started">Getting Started</h3>
+<ol>
+<li>
+<p><strong>Install dependencies</strong></p>
+<pre><code class="language-bash">pnpm install
+</code></pre>
+</li>
+<li>
+<p><strong>Configure environment</strong></p>
+<pre><code class="language-bash">cp .env.example .env
+</code></pre>
+<p>Set <code>VITE_BACKEND_URL</code> and <code>VITE_SECRET_KEY</code>. Add the six <code>VITE_FIREBASE_*</code> values if you want Google sign-in. The <a href="#installation">Installation guide</a> lists every variable.</p>
+<blockquote>
+<p><strong><code>VITE_SECRET_KEY</code> is not a secret.</strong> It is part of the public JavaScript bundle and only obfuscates tokens in browser storage. Use a random string, and never reuse a backend secret or password.</p>
+</blockquote>
+</li>
+<li>
+<p><strong>Sign in as the first admin</strong></p>
+<p>Set <code>ADMIN_ACCOUNT_EMAIL</code> and <code>ADMIN_ACCOUNT_PASSWORD</code> in the backend environment and start the API. On a fresh database it creates the admin and default settings. Check <code>GET /health</code>, then use those credentials at <code>/auth/admin</code>. Authors use <code>/auth/login</code>.</p>
+</li>
+<li>
+<p><strong>Run in development</strong></p>
+<pre><code class="language-bash">pnpm dev
+</code></pre>
+<p>Starts the Vite dev server at <code>http://localhost:5272</code>.</p>
+</li>
+<li>
+<p><strong>Build and preview</strong></p>
+<pre><code class="language-bash">pnpm build
+pnpm preview
+</code></pre>
+</li>
+</ol>
+<hr/>
+<h3 id="admin-panel-offer-the-android-app-for-download">Offer the Android App for Download</h3>
+<p>The public page <code>/download</code> links to your APK.</p>
+<ol>
+<li>Build an APK with <code>eas build --profile preview --platform android</code>.</li>
+<li>Upload it to your own server or storage, or copy it to <code>web/public/novelnest.apk</code>.</li>
+<li>Set <code>VITE_ANDROID_APK_URL</code> to its URL, or to <code>/novelnest.apk</code>, and build the site again.</li>
+</ol>
+<hr/>
+<h3 id="admin-panel-fonts">Fonts</h3>
+<p>The panels bundle <strong>Figtree</strong> and <strong>Fraunces</strong> under the SIL Open Font License 1.1, which allows commercial use and redistribution. The licence texts are in <code>src/assets/fonts/</code>. To use other fonts, replace the files, update <code>fonts.css</code>, and change the family names in <code>src/index.css</code>.</p>
+<hr/>
+<h3 id="admin-panel-modifying-the-project">Modifying the Project</h3>
+<ul>
+<li><strong>Add a page/route</strong>: create a file under <code>src/routes</code> (TanStack Router file-based routing)</li>
+<li><strong>Update API calls</strong>: modify <code>src/lib/controller.ts</code> or <code>src/lib/constants.ts</code></li>
+<li><strong>Update state</strong>: edit Zustand stores in <code>src/lib/store.ts</code></li>
+<li><strong>Update styling</strong>: change <code>src/index.css</code>, <code>src/App.scss</code>, or Tailwind theme configuration</li>
+<li><strong>Editor customization</strong>: adjust the TipTap components under <code>src/components/tiptap-*</code></li>
+</ul>
+<hr/>
+<h3 id="admin-panel-deployment-notes">Deployment Notes</h3>
+<ul>
+<li>Replace <code>VITE_BACKEND_URL</code> with the production API URL before building</li>
+<li>Changing <code>VITE_SECRET_KEY</code> signs everyone out</li>
+<li>Configure the Firebase authorized domains for the production origin and add the OAuth web client ID to the backend’s <code>GOOGLE_CLIENT_IDS</code></li>
+<li>Deploy the static build to Vercel, Netlify, or any static host (see <code>vercel.json</code> for SPA routing)</li>
+<li>Make sure the backend <code>CLIENT_URL</code> CORS allowlist includes the web app&#x27;s origin</li>
+</ul></section>
+<section id="mobile-app"><h2>NovelNest Mobile App</h2><details><summary>On this page</summary><ul><li><a href="#mobile-app-features">Features</a></li><li><a href="#mobile-app-tech-stack">Tech Stack</a></li><li><a href="#mobile-app-project-structure-key-parts">Project Structure (Key Parts)</a></li><li><a href="#mobile-app-prerequisites">Prerequisites</a></li><li><a href="#mobile-app-getting-started">Getting Started</a></li><li><a href="#mobile-app-replace-the-placeholders">Replace the Placeholders</a></li><li><a href="#mobile-app-modifying-the-project">Modifying the Project</a></li><li><a href="#mobile-app-testing">Testing</a></li><li><a href="#mobile-app-deployment-notes">Deployment Notes</a></li></ul></details>
+<p>NovelNest is a mobile reading and social platform built with <strong>Expo (React Native)</strong> and <strong>expo-router</strong>.</p>
+<p>Readers can explore novels by genre, category, and curated collections, read them chapter-by-chapter in a customizable reader, and engage socially through posts, comments, likes, follows, notifications, and messages. The app includes <strong>store subscriptions (expo-iap)</strong> for premium content, <strong>AdMob</strong> monetization (banner, interstitial, and rewarded ads), a <strong>coin/reward center</strong>, and <strong>push notifications</strong>.</p>
+<hr/>
+<h3 id="mobile-app-features">Features</h3>
+<h4 id="mobile-app-browse-discover">Browse &amp; Discover</h4>
+<ul>
+<li>Home feed with <strong>Trending</strong>, <strong>Quick Read</strong>, and <strong>Completed</strong> filters</li>
+<li>Explore by genre, category, and curated collections (ranking, spotlight, new releases, top rated, weekly featured)</li>
+<li>Search novels by title or description</li>
+<li>Novel detail pages with cover, meta (views/likes/chapters), similar novels, and posts</li>
+</ul>
+<h4 id="mobile-app-reading-experience">Reading Experience</h4>
+<ul>
+<li>WebView-based reader with customizable settings (font size and page color)</li>
+<li>Chapter navigation (previous/next, chapter list modal, table of contents)</li>
+<li>Auto-add to reading list on open; reading progress tracked per chapter</li>
+<li>Chapter comments</li>
+<li>Premium chapters unlockable with coins or premium membership</li>
+</ul>
+<h4 id="mobile-app-social-community">Social &amp; Community</h4>
+<ul>
+<li>Community feed with <strong>Trending</strong>, <strong>Latest</strong>, and <strong>Following</strong> tabs</li>
+<li>Create, edit, and delete posts</li>
+<li>Like, bookmark, comment, and reply</li>
+<li>Novel-specific posts (recent and engagement feeds)</li>
+<li>Follow authors/readers and view public profiles</li>
+<li>Notifications (grouped follow/like/comment/new-chapter/new-novel/promotional) and a messages tab</li>
+</ul>
+<h4 id="mobile-app-account-library">Account &amp; Library</h4>
+<ul>
+<li>Email/password and <strong>Google sign-in</strong></li>
+<li>Reset a password with the six-digit code sent to the account email. Submit the same email, code, and a new password of at least eight characters within ten minutes.</li>
+<li>Profile editing with avatar upload</li>
+<li>Verify your email from <strong>Settings → Verify Email</strong>. Reads by verified readers earn money for authors.</li>
+<li>Change password and account settings</li>
+<li>Library with <strong>Saved Novels</strong> and <strong>In Progress</strong> tabs, including reading progress</li>
+</ul>
+<h4 id="mobile-app-premium-monetization">Premium &amp; Monetization</h4>
+<ul>
+<li><strong>In-app purchases (expo-iap)</strong> for monthly and yearly premium plans (<code>premium_monthly</code>, <code>premium_yearly</code>)</li>
+<li><strong>Chapter access</strong> comes from the API. A locked chapter shows its coin price. Sign in and choose <strong>Unlock for … coins</strong>, or select <strong>Earn coins</strong>. Once the server confirms the unlock, the reader reloads the chapter. Returning to an unlocked chapter costs nothing.</li>
+<li><strong>Reward center</strong> shows a pending message while the backend verifies AdMob&#x27;s signed callback. The displayed balance updates after the server credits the reward.</li>
+<li>AdMob banner and interstitial ads shown to non-premium users</li>
+</ul>
+<p>To recover a store subscription, sign in to the NovelNest account used for the purchase, open the premium subscription screen and select <strong>Restore purchases</strong>. The app submits the store purchase to the backend and activates premium access after verification. Older purchases without a NovelNest account identifier require support to confirm ownership. A phone&#x27;s previously saved coins cannot be imported as a verified account balance.</p>
+<hr/>
+<h3 id="mobile-app-tech-stack">Tech Stack</h3>
+<ul>
+<li><strong>Framework</strong>: Expo SDK 54 + React Native 0.81 + TypeScript</li>
+<li><strong>Routing</strong>: expo-router</li>
+<li><strong>UI</strong>: Gluestack UI + NativeWind/Tailwind</li>
+<li><strong>State</strong>: Zustand, with session tokens in <code>expo-secure-store</code> and reading settings in AsyncStorage</li>
+<li><strong>Data</strong>: Axios + TanStack Query</li>
+<li><strong>Reader</strong>: WebView with dynamic styling</li>
+<li><strong>Payments</strong>: expo-iap (Google Play / App Store subscriptions)</li>
+<li><strong>Ads</strong>: react-native-google-mobile-ads (banner, interstitial, rewarded)</li>
+<li><strong>Push</strong>: expo-notifications + expo-server-sdk (backend)</li>
+<li><strong>Auth</strong>: Google Sign-In</li>
+<li><strong>Theming</strong>: custom <code>ThemeProvider</code> + <code>ThemeToggle</code></li>
+</ul>
+<hr/>
+<h3 id="mobile-app-project-structure-key-parts">Project Structure (Key Parts)</h3>
+<pre><code class="language-text">app/
+  (tabs)/home.tsx            # Home feed
+  (tabs)/explore.tsx         # Explore / collections / search
+  (tabs)/community.tsx       # Community feed (trending, latest, following)
+  (tabs)/library.tsx         # Saved novels + reading progress
+  (tabs)/notification.tsx    # Notifications + messages
+  novel/[id].tsx             # Novel details
+  read-novel/[id].tsx        # Reader
+  toc/[id].tsx               # Table of contents
+  (screens)/sub-premium.tsx  # Premium subscription (IAP)
+  (screens)/reward-ads.tsx   # Rewarded ads / coins
+  (account)/                 # profile, settings, change password
+  (auth)/                    # signin, signup, forgot/update password
+components/                  # UI components and dialogs
+constants/
+  constants.ts               # API routes, ad unit configuration, genres
+  controller.ts              # Axios request helpers
+  interface.ts               # TypeScript types
+  Colors.ts                  # Color theme
+context/store.ts             # Zustand store (session, reading settings, library)
+lib/session-storage.ts       # Keeps tokens in expo-secure-store
+app.config.js                # Applies the .env values to app.json
+</code></pre>
+<hr/>
+<h3 id="mobile-app-prerequisites">Prerequisites</h3>
+<ul>
+<li>Node.js 20.19 or later (tested with Node.js 24)</li>
+<li>Expo CLI and EAS CLI (<code>npm i -g eas-cli</code>)</li>
+<li>Android Studio + SDK (for Android builds)</li>
+<li>Xcode (for iOS builds)</li>
+<li>The NovelNest backend, reachable from your device</li>
+<li>An AdMob account to show live ads</li>
+<li>Google Play Console / App Store Connect accounts for subscriptions (expo-iap)</li>
+<li>Firebase project with Google Sign-In enabled</li>
+</ul>
+<hr/>
+<h3 id="mobile-app-getting-started">Getting Started</h3>
+<ol>
+<li>
+<p><strong>Install dependencies</strong></p>
+<pre><code class="language-bash">npm install
+cp .env.example .env
+</code></pre>
+</li>
+<li>
+<p><strong>Set the API address</strong></p>
+<pre><code class="language-env">EXPO_PUBLIC_API_URL=http://192.168.1.20:3000/api
+</code></pre>
+<p>This value is required and includes <code>/api</code>. Without it the app stops with a configuration error. Use an address your phone can reach. <code>localhost</code> works only in the iOS Simulator.</p>
+</li>
+<li>
+<p><strong>Build and run</strong></p>
+<pre><code class="language-bash">npx expo run:android
+</code></pre>
+<pre><code class="language-bash">npx expo run:ios
+</code></pre>
+<p>Ads, purchases and Google sign-in need native modules, so use a development build and not Expo Go. After the first build, <code>npx expo start --dev-client</code> is enough. After changing an identifier or native setting, run <code>npx expo prebuild --clean</code> and build again.</p>
+</li>
+</ol>
+<hr/>
+<h3 id="mobile-app-replace-the-placeholders">Replace the Placeholders</h3>
+<p>The app ships without any live service account. Every value below is a placeholder or a public Google test ID. Set your own in <code>.env</code>. For cloud builds, add the same variables to your EAS environment, because EAS does not upload <code>.env</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table"><table><thead><tr><th>Service</th><th>Variables in <code>.env</code></th><th>Shipped value</th></tr></thead><tbody><tr><td>App identifiers</td><td><code>ANDROID_PACKAGE</code>, <code>IOS_BUNDLE_ID</code></td><td><code>com.yourcompany.novelnest</code></td></tr><tr><td>Web links and support</td><td><code>EXPO_PUBLIC_WEB_URL</code>, <code>EXPO_PUBLIC_TERMS_URL</code>, <code>EXPO_PUBLIC_SUPPORT_EMAIL</code></td><td>Empty, <code>support@example.com</code></td></tr><tr><td>Firebase for Android</td><td><code>google-services.json</code> or <code>GOOGLE_SERVICES_JSON</code></td><td>Placeholder file</td></tr><tr><td>Firebase for iOS</td><td><code>GOOGLE_SERVICES_PLIST</code></td><td>Empty</td></tr><tr><td>Google sign-in</td><td><code>EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID</code></td><td>Empty</td></tr><tr><td>EAS and push</td><td><code>EAS_PROJECT_ID</code></td><td><code>YOUR_EAS_PROJECT_ID</code></td></tr><tr><td>AdMob app IDs</td><td><code>ADMOB_ANDROID_APP_ID</code>, <code>ADMOB_IOS_APP_ID</code></td><td>Google test IDs</td></tr><tr><td>AdMob ad units</td><td>Six <code>EXPO_PUBLIC_ADMOB_*</code> variables</td><td>Google test IDs</td></tr><tr><td>IAPKit</td><td><code>IAPKIT_API_KEY</code></td><td><code>YOUR_IAPKIT_API_KEY</code></td></tr></tbody></table></div>
+<h4 id="mobile-app-firebase-and-google-sign-in">Firebase and Google sign-in</h4>
+<ol>
+<li>In the <a href="https://console.firebase.google.com">Firebase console</a>, create a project and enable <strong>Authentication → Google</strong>.</li>
+<li>Add an Android app with your package name. Add the SHA-1 fingerprint of your signing key.</li>
+<li>Download <code>google-services.json</code> and replace the placeholder file in the app folder.</li>
+<li>Add an iOS app with your bundle ID. Download <code>GoogleService-Info.plist</code> and set <code>GOOGLE_SERVICES_PLIST</code> to its path.</li>
+<li>Copy the <strong>Web client ID</strong> from the Google provider settings. Set it as <code>EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID</code>, and add it to <code>GOOGLE_CLIENT_IDS</code> in the backend.</li>
+</ol>
+<h4 id="mobile-app-eas-project-updates-and-push-notifications">EAS project, updates and push notifications</h4>
+<ol>
+<li>Create an <a href="https://expo.dev">Expo</a> account and install the tool with <code>npm i -g eas-cli</code>.</li>
+<li>Run <code>eas login</code>, then <code>eas init</code>, and copy the project ID into <code>EAS_PROJECT_ID</code>.</li>
+<li>The app builds the update address <code>https://u.expo.dev/&lt;project-id&gt;</code> from that ID. Updates and push registration stay off until you set it.</li>
+<li>For push on Android, upload your Firebase service-account key with <code>eas credentials</code>. For iOS, let EAS create a push key.</li>
+</ol>
+<h4 id="mobile-app-admob">AdMob</h4>
+<ol>
+<li>In <a href="https://admob.google.com">AdMob</a>, create one app for Android and one for iOS. Copy the app IDs, which contain <code>~</code>, into <code>ADMOB_ANDROID_APP_ID</code> and <code>ADMOB_IOS_APP_ID</code>.</li>
+<li>In each app, create a banner, an interstitial and a rewarded ad unit. Copy the unit IDs, which contain <code>/</code>, into the matching <code>EXPO_PUBLIC_ADMOB_*</code> variables.</li>
+<li>In each rewarded unit, set the server-side verification URL to <code>https://&lt;your-api&gt;/api/coins/reward-callback</code>.</li>
+<li>Add the number after <code>/</code> of each rewarded unit to <code>ADMOB_REWARDED_UNIT_IDS</code> in the backend.</li>
+</ol>
+<p>Development builds always use Google&#x27;s test ads for banners. Do not tap your own live ads.</p>
+<h4 id="mobile-app-subscriptions">Subscriptions</h4>
+<ol>
+<li>Create two subscriptions named <code>premium_monthly</code> and <code>premium_yearly</code> in Google Play Console and App Store Connect.</li>
+<li>In the backend, set <code>GOOGLE_PLAY_PACKAGE</code> and <code>GOOGLE_APPLICATION_CREDENTIALS</code> for Android, and <code>APPLE_BUNDLE_ID</code> and <code>APPLE_SHARED_SECRET</code> for iOS.</li>
+</ol>
+<h4 id="mobile-app-iapkit-api-key">IAPKit API key</h4>
+<p><code>iapkitApiKey</code> in <code>app.json</code> is an option of the <code>expo-iap</code> plugin for the hosted IAPKit receipt service. <strong>You do not need it.</strong> NovelNest verifies purchases on its own backend. If you decide to add IAPKit, create a key in your IAPKit account and set <code>IAPKIT_API_KEY</code>.</p>
+<hr/>
+<h3 id="mobile-app-modifying-the-project">Modifying the Project</h3>
+<ul>
+<li>
+<p><strong>Add API endpoints</strong>: edit <code>constants/constants.ts</code></p>
+</li>
+<li>
+<p><strong>New screen/route</strong>: create a file under <code>app/...</code> (expo-router)</p>
+</li>
+<li>
+<p><strong>Update styling</strong>: change <code>global.css</code>, <code>tailwind.config.js</code>, or <code>Colors.ts</code></p>
+</li>
+<li>
+<p><strong>Update naming</strong>: change <code>name</code>, <code>slug</code> and <code>scheme</code> in <code>app.json</code>, and set the identifiers in <code>.env</code></p>
+</li>
+<li>
+<p><strong>Update app assets</strong>: replace the logo, icon, adaptive icon, and splash image:</p>
+<p><img alt="App assets" src="data:image/png;base64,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"/>
+<em>Assets referenced by <code>app.json</code> (icon, adaptive icon, splash).</em></p>
+</li>
+<li>
+<p><strong>Ads</strong>: set the IDs in <code>.env</code> as described above. For rewarded units, configure the backend callback and numeric unit allowlist described in the <a href="#backend">Backend guide</a>.</p>
+</li>
+<li>
+<p><strong>Subscriptions</strong>: configure <code>premium_monthly</code> and <code>premium_yearly</code> in the stores and match the Android package and iOS bundle ID on the backend. <code>app/(screens)/sub-premium.tsx</code> passes the account identifier to the store, sends purchase evidence to the API, and finishes a verified transaction. See the <a href="#backend">Backend guide</a> for Play and Apple credentials.</p>
+</li>
+<li>
+<p><strong>Reader tweaks</strong>: adjust <code>context/store.ts</code>, <code>ReadingSettingsDialog</code>, and <code>read-novel/[id].tsx</code></p>
+</li>
+<li>
+<p><strong>Push notifications</strong>: notification registration lives in <code>app/(tabs)/home.tsx</code>; register the device token with <code>POST /api/users/push-token</code></p>
+</li>
+</ul>
+<hr/>
+<h3 id="mobile-app-testing">Testing</h3>
+<pre><code class="language-bash">npm run test
+</code></pre>
+<p>Runs the <strong>Jest</strong> tests (<code>jest-expo</code> preset), which check that session tokens go to secure storage. <code>npm run typecheck</code> and <code>npm run doctor</code> check the types and the Expo package versions.</p>
+<hr/>
+<h3 id="mobile-app-deployment-notes">Deployment Notes</h3>
+<ul>
+<li>Set <code>EXPO_PUBLIC_API_URL</code> to your production API URL before building</li>
+<li>Replace every placeholder listed above</li>
+<li>Configure EAS profiles in <code>eas.json</code> (<code>development</code>, <code>preview</code>, <code>production</code>)</li>
+<li>Set up subscriptions and IAP products before publishing</li>
+<li>On store test devices, sign in with Google, buy and restore a subscription on each platform, and open a premium chapter. With a separate free account, complete a rewarded ad, observe the server balance increase, unlock a chapter, and reopen it to confirm the balance stays the same.</li>
+<li>Keep your Firebase files and signing keys out of public repositories</li>
+</ul></section>
+<section id="features"><h2>Features</h2><details><summary>On this page</summary><ul><li><a href="#features-mobile-app-expo-react-native">Mobile App (Expo / React Native)</a></li><li><a href="#features-web-application-admin-author-panels">Web Application (Admin &amp; Author Panels)</a></li><li><a href="#features-backend-api-node-js-express-mongodb">Backend API (Node.js / Express / MongoDB)</a></li><li><a href="#features-platform-wide-highlights">Platform-Wide Highlights</a></li></ul></details>
+<p>NovelNest is a complete reading and social platform. This page summarizes what is included in the mobile app, the web application, and the backend.</p>
+<hr/>
+<h3 id="features-mobile-app-expo-react-native">Mobile App (Expo / React Native)</h3>
+<h4 id="features-reading">Reading</h4>
+<ul>
+<li>Browse novels by <strong>genre</strong>, <strong>category</strong>, and <strong>curated collections</strong></li>
+<li>Home feed filters: <strong>Trending</strong>, <strong>Quick Read</strong>, <strong>Completed</strong></li>
+<li><strong>Search</strong> by title or description</li>
+<li>Novel details with cover, views, likes, chapters, similar novels, and posts</li>
+<li><strong>Customizable reader</strong>: font size and page color; previous/next chapter; table of contents; chapter comments</li>
+<li><strong>Reading progress</strong> (auto-add to reading list, per-chapter progress)</li>
+</ul>
+<h4 id="features-community-social">Community &amp; Social</h4>
+<ul>
+<li>Community feed with <strong>Trending</strong>, <strong>Latest</strong>, and <strong>Following</strong> tabs</li>
+<li><strong>Posts</strong> with likes, bookmarks, comments, and replies</li>
+<li>Novel-specific post feeds (recent and engagement)</li>
+<li><strong>Follow/unfollow</strong> authors and readers, public profiles</li>
+<li><strong>Notifications</strong> tab (grouped follow/like/comment/new-chapter/new-novel/promotional) and <strong>Messages</strong> tab</li>
+</ul>
+<h4 id="features-accounts-personalization">Accounts &amp; Personalization</h4>
+<ul>
+<li>Email/password and <strong>Google sign-in</strong></li>
+<li>Email verification, and forgot/reset password with an emailed code</li>
+<li>Profile editing with avatar upload</li>
+<li>Change password, theme toggle, and account settings</li>
+<li><strong>Library</strong>: Saved Novels and In Progress tabs</li>
+</ul>
+<h4 id="features-premium-monetization">Premium &amp; Monetization</h4>
+<ul>
+<li><strong>In-app subscriptions</strong> (monthly/yearly) via Google Play / App Store (<code>expo-iap</code>)</li>
+<li><strong>Premium chapters</strong> open for verified subscribers, their authors, and readers who unlock them with coins. Purchases can be restored from the premium screen.</li>
+<li><strong>Reward center</strong>: verified AdMob rewards credit the reader’s server balance. Each reward is credited once.</li>
+<li>AdMob <strong>banner</strong> and <strong>interstitial</strong> ads (hidden for premium users)</li>
+<li><strong>Push notifications</strong> for new chapters, new novels, and promotional campaigns</li>
+</ul>
+<hr/>
+<h3 id="features-web-application-admin-author-panels">Web Application (Admin &amp; Author Panels)</h3>
+<h4 id="features-admin-panel">Admin Panel</h4>
+<ul>
+<li>Dashboard with platform statistics: users, authors, novels, chapters, views, posts, comments, earnings</li>
+<li><strong>User management</strong>: search, filters, pagination</li>
+<li><strong>Author management</strong>: per-author stats (novels, views, followers, earnings)</li>
+<li><strong>Novel management</strong>: table with status badges, details, delete</li>
+<li><strong>Collection management</strong>: create/edit collections and assign novels</li>
+<li><strong>Payments</strong>: earnings summary, pending payouts and history, approve or reject with a reason</li>
+<li><strong>Settings</strong>: configurable earning rates per novel/chapter/premium chapter view and premium coin cost</li>
+<li><strong>Promotional push notifications</strong> with campaign history, sent through the API (<code>POST /api/admin/send-notification</code>). The admin panel has no screen for this</li>
+</ul>
+<h4 id="features-author-panel">Author Panel</h4>
+<ul>
+<li>Author dashboard with stats (views, likes, followers, published novels)</li>
+<li>Create/edit novels with cover upload, genre, tags, and descriptions</li>
+<li>Chapter management with a <strong>rich text editor (TipTap)</strong> and <strong>premium toggle</strong></li>
+<li><strong>Earnings page</strong>: balances, monthly earnings chart, payout history, and payout request</li>
+</ul>
+<h4 id="features-authentication-policy-pages">Authentication &amp; Policy Pages</h4>
+<ul>
+<li>Admin login, author/user login (email/username or Google), sign-up, forgot/reset password</li>
+<li>Public <strong>Account Deletion</strong>, <strong>Privacy Policy</strong> and <strong>Android Download</strong> pages</li>
+</ul>
+<hr/>
+<h3 id="features-backend-api-node-js-express-mongodb">Backend API (Node.js / Express / MongoDB)</h3>
+<h4 id="features-authentication-users">Authentication &amp; Users</h4>
+<ul>
+<li>Signed access tokens and rotating refresh tokens for user and admin sessions. Google sign-in verifies the provider’s ID token on the server.</li>
+<li>Email-bound, single-use reset codes and rate limits on authentication and reset routes</li>
+<li>Public endpoints that never return emails, balances or earnings</li>
+<li>Password changes and profile/avatar updates</li>
+<li>Follow/unfollow, reading streaks (API only), library (saved/reading/completed), push token registration</li>
+</ul>
+<h4 id="features-content">Content</h4>
+<ul>
+<li>Novels CRUD, genres, categories, search, similar novels, views, likes, reviews and ratings (API only, with no screen in the app)</li>
+<li>Chapters CRUD with premium flag and chapter comments</li>
+<li>Posts with spoiler, bookmarks, views, likes, comments, and feeds (trending, latest, followed, novel-specific)</li>
+<li>Curated collections with types (ranking, spotlight, new releases, top rated, weekly featured)</li>
+</ul>
+<h4 id="features-monetization-admin">Monetization &amp; Admin</h4>
+<ul>
+<li>Authenticated view credits at configurable rates, limited to one per verified reader, per novel or chapter, per UTC day</li>
+<li>Account coin balances, one-time chapter debits, reserved payout balances, and admin processing that prevents duplicate completion</li>
+<li>Platform statistics, user/author management, settings, campaigns</li>
+<li><strong>Push notifications</strong> via Expo and in-app notifications with grouping</li>
+</ul>
+<h4 id="features-integrations">Integrations</h4>
+<ul>
+<li><strong>Cloudinary</strong> image uploads (novel covers, collection covers, avatars)</li>
+<li><strong>Resend</strong> transactional email</li>
+<li><strong>Helmet</strong> security headers and <strong>CORS</strong> configuration</li>
+</ul>
+<hr/>
+<h3 id="features-platform-wide-highlights">Platform-Wide Highlights</h3>
+<ul>
+<li>One backend serving mobile and web</li>
+<li>TypeScript throughout (backend, web, and app)</li>
+<li>Engagement: notifications, likes, follows, comments</li>
+<li>Configurable monetization: ads, coins, and subscriptions</li>
+<li>Deployable to standard Node.js hosting, Vercel/Netlify (web), and EAS (mobile)</li>
+</ul></section>
+<section id="changelog"><h2>ChangeLog</h2>
+<p>All notable changes to the NovelNest platform (mobile app, web application, and backend) are documented here.</p>
+<hr/>
+<h3 id="changelog-v2-1-0-december-25-2026-latest">v2.1.0 — December 25, 2026 (Latest)</h3>
+<h4 id="changelog-mobile-app">Mobile App</h4>
+<ul>
+<li><strong>Changed</strong>: access and refresh tokens are stored in the iOS Keychain and Android Keystore through <code>expo-secure-store</code>. Tokens saved by an older version move over on first launch.</li>
+<li><strong>Changed</strong>: Expo and React Native packages match Expo SDK 54 (React Native 0.81).</li>
+<li><strong>Changed</strong>: all service settings come from <code>.env</code>. The app ships with placeholders and Google&#x27;s public AdMob test IDs, and stops with a clear message when <code>EXPO_PUBLIC_API_URL</code> is missing.</li>
+<li><strong>Added</strong>: email verification from <strong>Settings → Verify Email</strong>.</li>
+<li><strong>Changed</strong>: Google sign-in exchanges an ID token for a signed NovelNest session. Existing users sign in again after upgrading.</li>
+<li><strong>Changed</strong>: the reader shows the server&#x27;s chapter price and unlocks a chapter once per account. AdMob rewards appear after server verification.</li>
+<li><strong>Changed</strong>: purchases and restores send Google Play or App Store evidence to the backend before the app finishes the transaction.</li>
+<li><strong>Changed</strong>: new original artwork on the welcome, home and premium screens.</li>
+<li><strong>Changed</strong>: profiles, posts and comments show the photo each user uploaded, or their initials. Names are no longer sent to an outside avatar service.</li>
+<li><strong>Fixed</strong>: the Updates tab crashed when an account had notifications. Notifications now open the related post, novel or profile.</li>
+<li><strong>Fixed</strong>: dark mode covers every screen, the tab bar and the status bar. Text typed into sign-up, change password and other forms is readable, and dialogs and menus follow the theme.</li>
+<li><strong>Fixed</strong>: deleting a post works, and only its author sees the edit and delete menu.</li>
+<li><strong>Changed</strong>: <strong>Settings → Cancel Subscription</strong> opens your Google Play or App Store subscriptions.</li>
+<li><strong>Fixed</strong>: tab screens no longer sit under the iPhone status bar, and long comments keep their like button on screen.</li>
+<li><strong>Fixed</strong>: sign-in accepts a username as well as an email, and the keyboard no longer capitalizes the first letter.</li>
+<li><strong>Fixed</strong>: the app opens on iOS before Google sign-in is configured, and says so when the button is tapped.</li>
+<li><strong>Fixed</strong>: the locked-chapter screen shows the chapter title and explains how to unlock it.</li>
+</ul>
+<h4 id="changelog-web-application">Web Application</h4>
+<ul>
+<li><strong>Added</strong>: administrators can reject a payout with a reason. The author sees the reason in the payment history.</li>
+<li><strong>Added</strong>: a <code>/download</code> page for your Android APK.</li>
+<li><strong>Changed</strong>: the panels use the open-licensed Figtree and Fraunces fonts.</li>
+<li><strong>Added</strong>: <code>.env.example</code> with every variable explained.</li>
+<li><strong>Changed</strong>: admin and author sessions refresh independently. Google sign-in sends the provider ID token.</li>
+<li><strong>Changed</strong>: payout requests validate the amount and reuse the request ID when retrying.</li>
+<li><strong>Removed</strong>: sign-in buttons for providers that were not supported.</li>
+<li><strong>Changed</strong>: updated dependencies.</li>
+<li><strong>Fixed</strong>: opening a chapter for editing loads its title and premium setting.</li>
+</ul>
+<h4 id="changelog-backend">Backend</h4>
+<ul>
+<li><strong>Fixed</strong>: public endpoints return only public profile fields. Emails, balances and novel earnings are no longer included.</li>
+<li><strong>Fixed</strong>: posts on profile pages include the novel&#x27;s views, chapters and likes, and comment notifications link to the post.</li>
+<li><strong>Added</strong>: email verification. Only views by readers with a verified email earn money for authors.</li>
+<li><strong>Added</strong>: <code>POST /api/admin/reject-payout/:id</code>, which returns the reserved amount to the author.</li>
+<li><strong>Changed</strong>: one review per reader and novel. A second review updates the first.</li>
+<li><strong>Changed</strong>: password-reset requests have a limit per email address, and the reply is the same whether or not the account exists.</li>
+<li><strong>Changed</strong>: uploads accept JPG, PNG and WebP images only.</li>
+<li><strong>Changed</strong>: signed sessions replace legacy tokens. Reset codes are tied to the account email, expire after ten minutes and work once.</li>
+<li><strong>Changed</strong>: ownership checks on content and collections, server-side receipt checks, account coin balances, signed ad rewards and one-time chapter unlocks.</li>
+<li><strong>Changed</strong>: views count once per reader, item and UTC day. Payouts use MongoDB transactions, so the database must be a replica set.</li>
+<li><strong>Fixed</strong>: deleting a post no longer fails.</li>
+<li><strong>Fixed</strong>: readers are notified when a novel they are reading gets a new chapter.</li>
+<li><strong>Changed</strong>: updated dependencies, including Mongoose 9. The backend needs Node.js 20.19 or later.</li>
+<li><strong>Added</strong>: an automated test suite that runs with <code>npm test</code>.</li>
+</ul>
+<hr/>
+<h3 id="changelog-v2-0-0-august-13-2026">v2.0.0 — August 13, 2026</h3>
+<h4 id="changelog-mobile-app-x">Mobile App</h4>
+<ul>
+<li>
+<p>Migrated premium subscriptions from <strong>Flutterwave</strong> to <strong>expo-iap</strong> (Google Play / App Store monthly and yearly subscriptions)</p>
+</li>
+<li>
+<p>Added <strong>push notifications</strong> (expo-notifications + device token registration)</p>
+</li>
+<li>
+<p>Added <strong>Google sign-in</strong></p>
+</li>
+<li>
+<p>Added <strong>Community</strong> tabs (Trending, Latest, Following) with posts, likes, bookmarks, and replies</p>
+</li>
+<li>
+<p>Added <strong>Notifications &amp; Messages</strong> tabs with grouped notifications</p>
+</li>
+<li>
+<p>Added reading progress, and library tabs (Saved / In Progress)</p>
+</li>
+<li>
+<p>Added profile, settings, change password, forgot/reset password, and cancel-subscription flows</p>
+</li>
+<li>
+<p>Upgraded to <strong>Expo SDK 54</strong> and <strong>React Native 0.81</strong></p>
+</li>
+</ul>
+<h4 id="changelog-web-application-x">Web Application</h4>
+<ul>
+<li>Updated <strong>admin panel</strong> pages: dashboard, users, authors, novels, collections, payments, settings</li>
+<li>Updated <strong>author panel</strong> pages: dashboard, novels, chapters, earnings</li>
+<li>Added <strong>rich text chapter editor</strong> (TipTap) with premium toggle</li>
+<li>Updated <strong>earnings charts</strong> and <strong>payout request</strong> flow</li>
+<li>Added <strong>Google sign-in</strong> via Firebase</li>
+<li>Added encrypted token storage, forgot/reset password, account deletion, and privacy policy pages</li>
+<li>Migrated routing to <strong>TanStack Router</strong> (file-based) and UI to <strong>Tailwind CSS v4 / shadcn</strong></li>
+</ul>
+<h4 id="changelog-backend-x">Backend</h4>
+<ul>
+<li>Updated <strong>earnings processing</strong> service with configurable rates (novel views, chapter views, premium chapter views, premium coins)</li>
+<li>Updated <strong>payouts</strong> model and request/process flow</li>
+<li>Added <strong>push notification</strong> service (Expo) for new chapters, new novels, and promotional campaigns</li>
+<li>Added <strong>notifications</strong> model with grouping (follow, like, comment, new_chapter, new_novel, promotional)</li>
+<li>Added <strong>campaigns</strong> model and admin promotional-send endpoint</li>
+<li>Updated <strong>premium chapter</strong> support and Google sign-in</li>
+<li>Updated OTP-based <strong>password reset</strong> and reading-streak tracking</li>
+<li>Updated typed <strong>collections</strong> (ranking, spotlight, new releases, top rated, weekly featured)</li>
+<li>Updated author endpoints: popular authors, current author stats, request payout</li>
+<li>Split JWT secrets into <code>JWT_SECRET_USERS</code> and <code>JWT_SECRET_ADMIN</code></li>
+<li>Added health check endpoint and hardened CORS/helmet configuration</li>
+</ul>
+<hr/>
+<h3 id="changelog-v1-0-0-october-7-2025-initial-release">v1.0.0 — October 7, 2025 (Initial Release)</h3>
+<h4 id="changelog-mobile-app-x-x">Mobile App</h4>
+<ul>
+<li>Core reading experience: browse by genre, read chapters, customizable reader settings</li>
+<li>Basic social features: posts, comments, likes, follows</li>
+<li>Flutterwave-based premium subscriptions and AdMob ads</li>
+</ul>
+<h4 id="changelog-web-application-x-x">Web Application</h4>
+<ul>
+<li>Initial admin dashboard with statistics</li>
+<li>Basic author novel management</li>
+</ul>
+<h4 id="changelog-backend-x-x">Backend</h4>
+<ul>
+<li>Express + MongoDB API for novels, chapters, users, posts, comments, and admin operations</li>
+<li>JWT authentication, Cloudinary uploads, and email via Resend</li>
+</ul>
+<hr/>
+<p><strong>Legend</strong></p>
+<ul>
+<li><strong>Added</strong>: new feature or capability</li>
+<li><strong>Changed</strong>: behavior or implementation updated</li>
+<li><strong>Removed</strong>: feature no longer included</li>
+<li><strong>Fixed</strong>: bug or issue resolved</li>
+</ul></section>
+<section id="faqs"><h2>FAQs</h2><details><summary>On this page</summary><ul><li><a href="#faqs-license-usage">License &amp; Usage</a></li><li><a href="#faqs-updates-support">Updates &amp; Support</a></li><li><a href="#faqs-hosting-requirements">Hosting &amp; Requirements</a></li><li><a href="#faqs-accounts-premium-access-earnings">Accounts, Premium Access &amp; Earnings</a></li><li><a href="#faqs-customization-languages">Customization &amp; Languages</a></li><li><a href="#faqs-refund-policy">Refund Policy</a></li></ul></details>
+<p>If you have any questions or need assistance with NovelNest, please don&#x27;t hesitate to reach out to our support team.</p>
+<h3 id="faqs-license-usage">License &amp; Usage</h3>
+<p><strong>Can I modify the source code after purchase?</strong></p>
+<p>Yes, you are allowed to modify the source code after purchasing the product.</p>
+<p><strong>What type of license is included with purchase?</strong></p>
+<p>For detailed license information, please refer to:</p>
+<ul>
+<li><a href="https://codecanyon.net/licenses/faq#main-differences-licenses-a">Envato License FAQ</a></li>
+<li><a href="https://help.market.envato.com/hc/en-us/articles/115005593363-Do-I-need-a-Regular-License-or-an-Extended-License">Regular vs. Extended License</a></li>
+</ul>
+<p>Key license details:</p>
+<ul>
+<li>Source Code Modification: Allowed after purchase</li>
+<li>Commercial Use: Allowed for a single business with one domain per license</li>
+<li>Multiple Domains: Not permitted under a single purchase code</li>
+<li>Project Continuity: Full rights to modify and continue using the product if the developer discontinues support</li>
+</ul>
+<p><strong>Can I use the product on multiple domains with a single purchase code?</strong></p>
+<p>No, using the product on multiple domains is not permitted under a single purchase code.</p>
+<p><strong>Is commercial use allowed?</strong></p>
+<p>Yes, commercial use is allowed for a single business with one domain per license.</p>
+<h3 id="faqs-updates-support">Updates &amp; Support</h3>
+<p><strong>How often are updates released, and is there an additional cost?</strong></p>
+<p>Updates are included in the purchase price. The <a href="#changelog">ChangeLog</a> lists every release with its date.</p>
+<p><strong>Is technical support available, and for how long?</strong></p>
+<p>Yes. Support by email is included for the period shown on your CodeCanyon purchase. See the <a href="#support">support policy</a>.</p>
+<h3 id="faqs-hosting-requirements">Hosting &amp; Requirements</h3>
+<p><strong>What are the minimum hosting requirements for this product?</strong></p>
+<p>The product requires:</p>
+<ul>
+<li>Node.js 20.19 or later (tested with Node.js 24)</li>
+<li>A managed hosting platform like Vercel or Netlify for the web application</li>
+<li>A VPS server (or Node.js host) with at least 3-4 GB of RAM for the backend</li>
+<li>MongoDB Atlas or a local replica set with transaction support</li>
+<li>Cloudinary for media uploads</li>
+<li>Resend with a verified sender for account emails</li>
+<li>Google/Apple Developer accounts for app publishing</li>
+<li>AdMob and Google Play / App Store accounts for ads and subscriptions</li>
+</ul>
+<p>These services are not included with NovelNest. You create the accounts and pay the providers directly.</p>
+<h3 id="faqs-accounts-premium-access-earnings">Accounts, Premium Access &amp; Earnings</h3>
+<p><strong>Why did I have to sign in again after the update?</strong></p>
+<p>The new backend accepts the current signed session format. Sign in once with your existing account so the web or mobile client can obtain and refresh the new token pair.</p>
+<p><strong>Why was my reset code rejected?</strong></p>
+<p>Use the email that received the code, enter all six digits, and choose a new password of at least eight characters. Codes expire after ten minutes and are single-use. If you see a rate-limit message, wait for the indicated interval before trying again.</p>
+<p><strong>I bought premium. How do I get access on another device?</strong></p>
+<p>Use the same store and NovelNest accounts, then select <strong>Restore purchases</strong> on the premium screen. If a historical purchase cannot be matched to your NovelNest account, contact support for ownership verification.</p>
+<p><strong>I finished an ad. When will my coins appear?</strong></p>
+<p>The backend credits your account when it receives and verifies the ad provider&#x27;s callback. If the app shows a pending message, check the balance again later. A repeat callback for the same reward credits it only once. Balances saved by older versions on a phone cannot establish a server balance.</p>
+<p><strong>Why didn’t a view increase my earnings?</strong></p>
+<p>The reader must verify their email in the app under <strong>Settings → Verify Email</strong>. A verified reader can credit a particular novel or chapter once per UTC day. Opening your own work earns no credit. Premium chapters also require the reader to have access. Payout requests move earnings from available to pending until an admin processes the request. If an admin rejects it, the amount returns to your balance and the reason appears in your payment history.</p>
+<h3 id="faqs-customization-languages">Customization &amp; Languages</h3>
+<p><strong>Does the product support multiple languages?</strong></p>
+<p>The interface text ships in English, and you can edit it in the source code. Authors can write novels in any language.</p>
+<p><strong>Is customization support provided?</strong></p>
+<p>Yes, in-house customization services are available at $15/hour.</p>
+<h3 id="faqs-refund-policy">Refund Policy</h3>
+<p><strong>Is there a refund policy?</strong>
+Yes, refunds are provided as per <a href="https://codecanyon.net/licenses/faq#refunds">Codecanyon&#x27;s refund policy</a>.</p></section>
+<section id="license"><h2>Licenses</h2>
+<p>The Regular and Extended licenses include the same mobile app, web panels, backend source code, product features, setup documentation and support.</p>
+<p>Choose a license based on the permitted use of your end product. Read the <a href="https://codecanyon.net/licenses/standard">official Envato license terms</a>.</p></section>
+<section id="support"><h2>Support</h2><details><summary>On this page</summary><ul><li><a href="#support-support-resources">Support Resources</a></li><li><a href="#support-contact-information">Contact Information</a></li><li><a href="#support-support-policy">Support Policy</a></li><li><a href="#support-response-time">Response Time</a></li></ul></details>
+<p>If you have any questions or need assistance with NovelNest, please don&#x27;t hesitate to reach out to our support team.</p>
+<h3 id="support-support-resources">Support Resources</h3>
+<ul>
+<li><a href="#faqs">Frequently Asked Questions</a></li>
+<li><a href="#rating">Rate Our Product</a></li>
+<li><a href="#contact">Contact Information</a></li>
+</ul>
+<h3 id="support-contact-information">Contact Information</h3>
+<ul>
+<li><strong>Email:</strong> <a href="mailto:creativestudio339@gmail.com">creativestudio339@gmail.com</a></li>
+<li><strong>Support Hours:</strong> Monday to Friday, 9:00 AM to 6:00 PM (WAT)</li>
+</ul>
+<h3 id="support-support-policy">Support Policy</h3>
+<p>Our support includes:</p>
+<ul>
+<li>Installation assistance</li>
+<li>Bug fixes</li>
+<li>Usage guidance</li>
+</ul>
+<p>Our support does not include:</p>
+<ul>
+<li>Customization of code</li>
+<li>Third-party integrations not included in the original package</li>
+<li>Server configuration issues</li>
+</ul>
+<hr/>
+<h3 id="support-response-time">Response Time</h3>
+<p>We aim to answer every request within 24 to 48 business hours.</p></section>
+<section id="contact"><h2>Contact Us</h2>
+<p>Creative Studio has a creative and dedicated group of developers who are mastered in Apps Development and Web Application Development with a niche in delivering quality solutions to customers across the globe. Contact us today to find out how we can help you or for freelance work.</p>
+<h3 id="contact-get-in-touch">Get in Touch</h3>
+<ul>
+<li><strong>Chat Us:</strong> <a href="https://wa.me/2348109502151">https://wa.me/2348109502151</a></li>
+<li><strong>Mail Us:</strong> <a href="mailto:creativestudio339@gmail.com">creativestudio339@gmail.com</a></li>
+</ul>
+<h3 id="contact-support-hours">Support Hours</h3>
+<p>We offer support from Monday to Friday, 9:00 AM to 6:00 PM WAT (GMT +1). We are a team located in Nigeria, Africa.</p>
+<p>Typically we reply to all questions and queries within 24 hours via comments, support forum, or emails.</p>
+<p>Thank you for choosing NovelNest!</p></section>
+<section id="rating"><h2>Rating</h2>
+<h3 id="rating-your-feedback">Your Feedback</h3>
+<p>Dear valuable customer,</p>
+<p>Thank you very much for choosing our product. It&#x27;s our pleasure to serve top-notch service to you.</p>
+<p>Please give us your honest feedback that will help us to make a more strong and reliable product by clicking here: <a href="https://codecanyon.net/downloads">Rate Us</a>.</p>
+<p>Thank you very much.</p></section>
+</main></div>
+</body>
+</html>

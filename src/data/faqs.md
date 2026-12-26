@@ -34,11 +34,11 @@ Yes, commercial use is allowed for a single business with one domain per license
 
 **How often are updates released, and is there an additional cost?**
 
-Updates are released every 1.5 to 2 months and are included in the purchase price without additional fees.
+Updates are included in the purchase price. The [ChangeLog](/docs/changelog) lists every release with its date.
 
 **Is technical support available, and for how long?**
 
-Yes, technical support is available via Email and Google Meet for 3 months after purchase.
+Yes. Support by email is included for the period shown on your CodeCanyon purchase. See the [support policy](/docs/support).
 
 ## Hosting & Requirements
 
@@ -46,14 +46,16 @@ Yes, technical support is available via Email and Google Meet for 3 months after
 
 The product requires:
 
-- Node.js 24 for the documented setup
+- Node.js 20.19 or later (tested with Node.js 24)
 - A managed hosting platform like Vercel or Netlify for the web application
 - A VPS server (or Node.js host) with at least 3-4 GB of RAM for the backend
 - MongoDB Atlas or a local replica set with transaction support
 - Cloudinary for media uploads
-- Resend with a verified sender for password-reset emails
+- Resend with a verified sender for account emails
 - Google/Apple Developer accounts for app publishing
 - AdMob and Google Play / App Store accounts for ads and subscriptions
+
+These services are not included with NovelNest. You create the accounts and pay the providers directly.
 
 ## Accounts, Premium Access & Earnings
 
@@ -75,13 +77,13 @@ The backend credits your account when it receives and verifies the ad provider's
 
 **Why didn’t a view increase my earnings?**
 
-A signed-in reader can credit a particular novel or chapter once per UTC day. Opening your own work earns no credit. Premium chapters also require the reader to have access. Payout requests move earnings from available to pending until an admin processes the request.
+The reader must verify their email in the app under **Settings → Verify Email**. A verified reader can credit a particular novel or chapter once per UTC day. Opening your own work earns no credit. Premium chapters also require the reader to have access. Payout requests move earnings from available to pending until an admin processes the request. If an admin rejects it, the amount returns to your balance and the reason appears in your payment history.
 
 ## Customization & Languages
 
 **Does the product support multiple languages?**
 
-Yes, the product supports multiple languages.
+The interface text ships in English, and you can edit it in the source code. Authors can write novels in any language.
 
 **Is customization support provided?**
 

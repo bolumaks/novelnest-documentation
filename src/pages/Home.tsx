@@ -17,7 +17,7 @@ const features = [
   {
     title: "Admin Panel",
     description:
-      "Comprehensive admin panel with powerful features for managing your documentation platform.",
+      "Set up the web panels where admins manage the platform and authors publish their novels.",
     icon: Settings,
     link: "/docs/admin-panel",
     color: "text-primary",
@@ -33,7 +33,7 @@ const features = [
   {
     title: "Backend Application",
     description:
-      "Deploy a responsive web application that works seamlessly across browsers and devices.",
+      "Install, configure and deploy the REST API that serves the app and the web panels.",
     icon: Globe,
     link: "/docs/backend",
     color: "text-primary",
@@ -41,7 +41,7 @@ const features = [
   {
     title: "Features",
     description:
-      "Explore the powerful and flexible features that make NovelNest a complete solution for your needs.",
+      "See what readers, authors and admins can do.",
     icon: Sparkles,
     link: "/docs/features",
     color: "text-primary",

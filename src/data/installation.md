@@ -1,146 +1,148 @@
 # Installation Guide
 
-NovelNest is split into three projects that share one backend:
+Your download contains four folders:
 
-1. **Backend API** (`novelnest-backend`) – Node.js/Express/MongoDB
-2. **Web application** (`novelnest-web`) – admin & author panels
-3. **Mobile app** (`novelnest`) – Expo / React Native
+| Folder | What it is |
+| --- | --- |
+| `backend` | REST API (Node.js, Express, MongoDB) |
+| `web` | Admin and author panels (React, Vite) |
+| `app` | Android and iOS reader app (Expo, React Native) |
+| `documentation` | This guide. Open `documentation/offline/index.html` in a browser. |
 
-Install and configure them in order: **backend first**, then the web app or mobile app.
+Install them in this order: **backend, web, app**. Each folder also has a short `README.md`.
 
 ---
 
 ## Step 1: Prerequisites
 
-- Node.js 24 and npm (or pnpm) for the setup below
-- MongoDB replica set (local or [Atlas](https://www.mongodb.com/cloud/atlas/register)) for transactions
-- [Cloudinary](https://cloudinary.com/users/register_free) account
-- [Resend](https://resend.com/signup) account with a verified sender domain
-- [Expo](https://docs.expo.dev/get-started/installation/) and [EAS CLI](https://docs.expo.dev/eas/) for mobile builds
-- Android Studio / Xcode for device builds
+- Node.js 20.19 or later (tested with Node.js 24), with npm
+- pnpm for the web panels: `npm install -g pnpm`
+- A MongoDB replica set. The free tier of [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register) works.
+- A [Cloudinary](https://cloudinary.com/users/register_free) account
+- A [Resend](https://resend.com/signup) account with a verified sender domain
+- Android Studio or Xcode to build the app
 
-See the [Prerequisites](/docs/prerequisites) page for details.
+See [Prerequisites](/docs/prerequisites) for the full list, including which accounts cost money.
 
 ---
 
 ## Step 2: Backend API
 
 ```bash
-git clone <your-backend-repo> novelnest-backend
-cd novelnest-backend
-npm ci
+cd backend
+npm install
 cp env.example .env
 ```
 
-In `.env`, set `DB_URI` to your replica-set connection string. Generate a different secret for each of `JWT_SECRET_USERS`, `JWT_REFRESH_SECRET_USERS`, `JWT_SECRET_ADMIN`, and `JWT_REFRESH_SECRET_ADMIN`. Set `ADMIN_ACCOUNT_EMAIL` and an initial `ADMIN_ACCOUNT_PASSWORD` of at least eight characters. The API creates the first admin and missing settings before it starts serving requests.
+Edit `.env`:
 
-Set `CLIENT_URL` to the web app's origin. Configure Cloudinary for uploads and `RESEND_KEY` and `RESET_EMAIL_FROM` for reset messages. For Google sign-in, store verification, and rewarded ads, complete the provider settings in the [Backend guide](/docs/backend).
+| Variable | Required | What to set |
+| --- | --- | --- |
+| `PORT` | No | Port of the API. The example uses `3000`. |
+| `DB_URI` | Yes | Connection string of your MongoDB replica set |
+| `JWT_SECRET_USERS`, `JWT_REFRESH_SECRET_USERS`, `JWT_SECRET_ADMIN`, `JWT_REFRESH_SECRET_ADMIN` | Yes | Four different long random strings |
+| `ADMIN_ACCOUNT_EMAIL`, `ADMIN_ACCOUNT_PASSWORD` | Yes | Your first admin account. The password needs at least 8 characters. |
+| `CLIENT_URL` | Yes | Address of your web panels. Separate several with commas. |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Yes | From the Cloudinary dashboard |
+| `RESEND_KEY`, `RESET_EMAIL_FROM` | Yes | Resend API key, and a sender on your verified domain |
+| `EMAIL_LOGO_URL` | No | Logo shown at the top of emails |
+| `GOOGLE_CLIENT_IDS` | For Google sign-in | OAuth **web** client IDs, separated by commas |
+| `GOOGLE_PLAY_PACKAGE`, `GOOGLE_APPLICATION_CREDENTIALS` | For Android subscriptions | Package name, and the path to a service-account key file |
+| `APPLE_BUNDLE_ID`, `APPLE_SHARED_SECRET`, `APPLE_ALLOW_SANDBOX` | For iOS subscriptions | Bundle ID and shared secret. Allow sandbox only while testing. |
+| `ADMOB_REWARDED_UNIT_IDS` | For rewarded ads | The number after `/` in each rewarded ad unit ID |
+| `TRUSTED_PROXY_SUBNETS` | Behind a proxy | Proxy addresses allowed to report the client IP |
+
+Generate each secret with:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Start the API:
 
 ```bash
 npm run dev
 ```
 
-With the sample `PORT=3000`, the API base URL is `http://localhost:3000/api`. If you change the port, update both clients.
-
-Verify it with:
-
-```bash
-curl http://localhost:3000/health
-```
+The API creates the first admin and the default settings. Open `http://localhost:3000/health` to check it. It should return `{"status":"ok"}`.
 
 ---
 
-## Step 3: Web Application
+## Step 3: Web Panels
 
 ```bash
-git clone <your-web-repo> novelnest-web
-cd novelnest-web
-npm install
+cd web
+pnpm install
+cp .env.example .env
 ```
 
-Create `.env.local` with:
+Edit `.env`:
 
-```env
-VITE_BACKEND_URL=http://localhost:3000/api
-VITE_SECRET_KEY=your_encryption_secret
-VITE_FIREBASE_API_KEY=...
-VITE_FIREBASE_AUTH_DOMAIN=...
-VITE_FIREBASE_PROJECT_ID=...
-VITE_FIREBASE_STORAGE_BUCKET=...
-VITE_FIREBASE_MESSAGING_SENDER_ID=...
-VITE_FIREBASE_APP_ID=...
-```
+| Variable | Required | What to set |
+| --- | --- | --- |
+| `VITE_BACKEND_URL` | Yes | Backend address including `/api`, such as `http://localhost:3000/api` |
+| `VITE_SECRET_KEY` | Yes | Any random string. See the note below. |
+| `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` | For Google sign-in | Firebase console → Project settings → Your apps → Web app |
+| `VITE_ANDROID_APK_URL` | No | APK offered on the `/download` page |
 
-Start the dev server:
+> **`VITE_SECRET_KEY` is not a secret.** Vite puts every `VITE_` value into the public JavaScript bundle, where anyone can read it. The key only obfuscates the tokens kept in browser storage. Never reuse a JWT secret or password here.
+
+Start the panels:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
-Open `http://localhost:5272`. Log in at `/auth/admin` with the initial admin credentials. For author Google sign-in, enable Google in Firebase Authentication and include its OAuth web client ID in the backend’s `GOOGLE_CLIENT_IDS`.
-
-Build for production:
-
-```bash
-npm run build
-```
+Open `http://localhost:5272`. Sign in at `/auth/admin` with the admin account from Step 2. Authors use `/auth/login`.
 
 ---
 
 ## Step 4: Mobile App
 
 ```bash
-git clone <your-app-repo> novelnest
-cd novelnest
+cd app
 npm install
+cp .env.example .env
 ```
 
-Configure:
+Set `EXPO_PUBLIC_API_URL` to your backend address including `/api`. On a physical phone, use your computer's network address, such as `http://192.168.1.20:3000/api`, because `localhost` is the phone itself. **The app does not start without this value.**
 
-- Set `EXPO_PUBLIC_API_URL` to an API URL reachable from the phone, including `/api`. For local testing, use your computer's LAN address in place of `localhost`.
-- `app.json` → app name, slug, bundle identifiers
-- AdMob app/unit IDs in `app.json` and `constants/constants.ts`
-- Supply `google-services.json` for Android and the iOS Firebase configuration using the `GOOGLE_SERVICES_PLIST` build file variable. `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` can override the web client ID read from the Android file.
-
-Run with Expo:
+Build and run a development build. Expo Go does not include the native ads, purchase and sign-in modules.
 
 ```bash
-npx expo start
+npx expo run:android
 ```
-
-Build a development client for ads/IAP/push features:
 
 ```bash
-eas login
-eas build --profile development --platform android
-npx expo start --dev-client
+npx expo run:ios
 ```
 
-See the [Mobile App documentation](/docs/mobile-app) for full details, including premium products and push notifications.
+The app runs with Google's test ads and placeholder identifiers. Before you publish, replace them by following [Replace the placeholders](/docs/mobile-app) in the Mobile App guide.
 
 ---
 
 ## Step 5: Documentation Site (Optional)
 
-The documentation you are reading is itself a Vite + React app:
+`documentation/offline/index.html` opens without a server. To edit or host the online version:
 
 ```bash
-git clone <your-docs-repo> novelnest-documentation
-cd novelnest-documentation
+cd documentation/source
 npm install
 npm run dev
 ```
 
-Content lives in `src/data/*.md`; pages are wired in `src/App.tsx`.
+The pages are in `src/data/*.md`. `npm run build` writes the site to `dist/`.
 
 ---
 
 ## Troubleshooting
 
-- **API unreachable from the web app**: check `VITE_BACKEND_URL` and the backend `CLIENT_URL` CORS allowlist
-- **Login fails**: after upgrading, sign in again. If startup fails, check the four distinct signing keys and the initial admin credentials. For a Google login failure, check the web client ID allowlist
-- **Images don't upload**: verify Cloudinary credentials
-- **Emails not sent**: verify the Resend API key and domain verification
-- **Ads/subscriptions don't appear**: use a development build (not Expo Go) and real AdMob/IAP product IDs
+- **The web panel cannot reach the API**: check `VITE_BACKEND_URL`, and add the panel's exact address to the backend `CLIENT_URL`.
+- **The backend stops at startup**: check `DB_URI`, the four JWT secrets and the admin account. Transactions need a replica set.
+- **The app shows "EXPO_PUBLIC_API_URL is not set"**: create `.env` from `.env.example`, then restart Expo.
+- **Google sign-in fails**: add the OAuth web client ID to the backend `GOOGLE_CLIENT_IDS`.
+- **Images do not upload**: check the Cloudinary values. Only JPG, PNG and WebP files up to 10 MB are accepted.
+- **Emails do not arrive**: check the Resend key and that the sender's domain is verified.
+- **Ads or subscriptions do not appear**: use a development or store build, and check the AdMob and product IDs.
 
 If you still need help, check the [FAQ](/docs/faqs) or [contact support](/docs/support).

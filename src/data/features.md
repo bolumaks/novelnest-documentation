@@ -10,15 +10,15 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 
 - Browse novels by **genre**, **category**, and **curated collections**
 - Home feed filters: **Trending**, **Quick Read**, **Completed**
-- Full-text **search**
-- Novel details with cover, views, likes, chapters, similar novels, and reviews
-- **Customizable reader**: font size, font family, and background; previous/next chapter; table of contents; chapter comments
-- **Reading progress** (auto-add to reading list, per-chapter progress) and **reading streaks**
+- **Search** by title or description
+- Novel details with cover, views, likes, chapters, similar novels, and posts
+- **Customizable reader**: font size and page color; previous/next chapter; table of contents; chapter comments
+- **Reading progress** (auto-add to reading list, per-chapter progress)
 
 ### Community & Social
 
 - Community feed with **Trending**, **Latest**, and **Following** tabs
-- **Posts** with spoiler flag, likes, bookmarks, comments, and replies
+- **Posts** with likes, bookmarks, comments, and replies
 - Novel-specific post feeds (recent and engagement)
 - **Follow/unfollow** authors and readers, public profiles
 - **Notifications** tab (grouped follow/like/comment/new-chapter/new-novel/promotional) and **Messages** tab
@@ -26,7 +26,7 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 ### Accounts & Personalization
 
 - Email/password and **Google sign-in**
-- Forgot/reset password with emailed OTP
+- Email verification, and forgot/reset password with an emailed code
 - Profile editing with avatar upload
 - Change password, theme toggle, and account settings
 - **Library**: Saved Novels and In Progress tabs
@@ -50,9 +50,9 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 - **Author management**: per-author stats (novels, views, followers, earnings)
 - **Novel management**: table with status badges, details, delete
 - **Collection management**: create/edit collections and assign novels
-- **Payments**: earnings summary, pending/completed payouts, process payout
+- **Payments**: earnings summary, pending payouts and history, approve or reject with a reason
 - **Settings**: configurable earning rates per novel/chapter/premium chapter view and premium coin cost
-- **Promotional push notifications** with campaign history
+- **Promotional push notifications** with campaign history, sent through the API (`POST /api/admin/send-notification`). The admin panel has no screen for this
 
 ### Author Panel
 
@@ -64,7 +64,7 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 ### Authentication & Policy Pages
 
 - Admin login, author/user login (email/username or Google), sign-up, forgot/reset password
-- Public **Account Deletion** and **Privacy Policy** pages
+- Public **Account Deletion**, **Privacy Policy** and **Android Download** pages
 
 ---
 
@@ -74,19 +74,20 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 
 - Signed access tokens and rotating refresh tokens for user and admin sessions. Google sign-in verifies the provider’s ID token on the server.
 - Email-bound, single-use reset codes and rate limits on authentication and reset routes
+- Public endpoints that never return emails, balances or earnings
 - Password changes and profile/avatar updates
-- Follow/unfollow, reading streaks, library (saved/reading/completed), push token registration
+- Follow/unfollow, reading streaks (API only), library (saved/reading/completed), push token registration
 
 ### Content
 
-- Novels CRUD, genres, categories, search, similar novels, views, likes, reviews/ratings
+- Novels CRUD, genres, categories, search, similar novels, views, likes, reviews and ratings (API only, with no screen in the app)
 - Chapters CRUD with premium flag and chapter comments
 - Posts with spoiler, bookmarks, views, likes, comments, and feeds (trending, latest, followed, novel-specific)
 - Curated collections with types (ranking, spotlight, new releases, top rated, weekly featured)
 
 ### Monetization & Admin
 
-- Authenticated view credits at configurable rates, limited to one per reader per novel or chapter per UTC day
+- Authenticated view credits at configurable rates, limited to one per verified reader, per novel or chapter, per UTC day
 - Account coin balances, one-time chapter debits, reserved payout balances, and admin processing that prevents duplicate completion
 - Platform statistics, user/author management, settings, campaigns
 - **Push notifications** via Expo and in-app notifications with grouping
@@ -94,8 +95,8 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 ### Integrations
 
 - **Cloudinary** image uploads (novel covers, collection covers, avatars)
-- **Resend/Nodemailer** transactional email
-- **Winston** logging, **Helmet** security, **CORS** configuration
+- **Resend** transactional email
+- **Helmet** security headers and **CORS** configuration
 
 ---
 
@@ -103,6 +104,6 @@ NovelNest is a complete reading and social platform. This page summarizes what i
 
 - One backend serving mobile and web
 - TypeScript throughout (backend, web, and app)
-- Real-time-ish engagement: notifications, likes, follows, comments
+- Engagement: notifications, likes, follows, comments
 - Configurable monetization: ads, coins, and subscriptions
 - Deployable to standard Node.js hosting, Vercel/Netlify (web), and EAS (mobile)

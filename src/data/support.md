@@ -31,4 +31,4 @@ Our support does not include:
 
 ## Response Time
 
-We strive to respond to all support inquiries within 24-48 business hours. To help our customers, we constantly be in touch with every customer if they need any assistance regarding our product.
+We aim to answer every request within 24 to 48 business hours.

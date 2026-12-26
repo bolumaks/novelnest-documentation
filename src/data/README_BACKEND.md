@@ -4,7 +4,7 @@ This is the backend service for **NovelNest**, a reading and social platform.
 
 It is built with **Node.js (TypeScript)**, **Express**, and **MongoDB (Mongoose)**, and exposes a REST API for novels, chapters, users, posts, comments, reviews, collections, notifications, earnings, payouts, and admin operations.
 
-The backend integrates with **Cloudinary** for media uploads, **Resend** for password-reset email, **Expo** for push notifications, and uses **JWT-based authentication** with separate signing keys for user and admin access and refresh tokens.
+The backend integrates with **Cloudinary** for media uploads, **Resend** for email verification and password resets, **Expo** for push notifications, and uses **JWT-based authentication** with separate signing keys for user and admin access and refresh tokens.
 
 ---
 
@@ -15,21 +15,21 @@ The backend integrates with **Cloudinary** for media uploads, **Resend** for pas
 - User and admin login
 - Google sign-in verifies the ID token and creates an account on first sign-in
 - JWT authentication with role separation (user / admin / user-or-admin)
-- Password reset via emailed OTP and password change flow
+- Email verification, password reset via emailed code, and password change
 - Profile update with avatar upload to Cloudinary
 
 ### Readers
 
 - Browse novels by genre, category, status, and collection
 - Search novels and view similar novels
-- Novel detail pages with ratings, reviews, likes, and view counters
+- Novel details with likes and view counters. Ratings and reviews are available through the API only
 - Personal library: saved novels, reading list (with current chapter progress), and completed novels
-- Reading streaks and chapter counters
+- Reading streaks and chapter counters (API only)
 - Chapter comments
 
 ### Social
 
-- Posts with optional spoiler flag, likes, bookmarks, views, and comments
+- Posts with likes, bookmarks, views, and comments
 - Feeds: trending, latest, followed users, novel-specific (recent/engagement)
 - Follow/unfollow authors and readers
 - Notifications with grouping (follow, like, comment, new chapter, new novel, promotional) and read/unread state
@@ -44,11 +44,12 @@ The backend integrates with **Cloudinary** for media uploads, **Resend** for pas
 
 ### Admin
 
+- Payout approval and rejection
 - Platform statistics (users, authors, novels, chapters, views, posts, comments, earnings)
 - User and author management with search, filtering, and pagination
 - Earnings details and payout processing
 - Configurable platform settings
-- Promotional push notifications and campaign history
+- Promotional push notifications and campaign history (API only)
 
 ### Collections
 
@@ -64,10 +65,9 @@ The backend integrates with **Cloudinary** for media uploads, **Resend** for pas
 - **Database**: MongoDB (Mongoose)
 - **Auth**: JWT + bcrypt
 - **File Uploads**: Multer + Cloudinary
-- **Password-reset email**: Resend
+- **Email**: Resend
 - **Push Notifications**: Expo Server SDK
-- **Logging**: Winston + Daily Rotate
-- **Job Queue**: Bull (Redis required if enabled)
+- **Rate limits**: express-rate-limit with counters in MongoDB
 - **Security**: Helmet, CORS, cookie-parser
 
 ---
@@ -86,18 +86,17 @@ src/
   index.ts       # Server entry point
 ```
 
-Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`, `Review`, `Collection`, `Notification`, `Payout`, `Campaign`, `ResetPasswordOTP`. The backend also stores verified subscriptions, rewarded-ad transactions, credited views, and rate-limit counters.
+Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`, `Review`, `Collection`, `Notification`, `Payout`, `Campaign`, `ResetPasswordOTP`, `EmailVerificationOTP`. The backend also stores verified subscriptions, rewarded-ad transactions, credited views, and rate-limit counters.
 
 ---
 
 ## Prerequisites
 
-- Node.js 24 was used to verify the backend build
+- Node.js 20.19 or later (tested with Node.js 24)
 - npm or pnpm
 - MongoDB Atlas or a local replica set with transaction support
 - Cloudinary account (for image uploads)
-- Resend API key and a sender on a verified domain for reset emails
-- Redis (optional, only if enabling the Bull queue)
+- Resend API key and a sender on a verified domain for account emails
 
 ---
 
@@ -106,7 +105,7 @@ Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`,
 1. **Install dependencies**
 
    ```bash
-   npm ci
+   npm install
    cp env.example .env
    ```
 
@@ -114,63 +113,29 @@ Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`,
 
    Set the following values in the backend's `.env`. Generate four independent, random signing secrets. Keep these values on the backend. The web and mobile builds only need their public configuration.
 
-   ```env
-   PORT=3000
-   DB_URI=mongodb+srv://<user>:<password>@<cluster>/novelnest
-   JWT_SECRET_USERS=<user-access-secret>
-   JWT_REFRESH_SECRET_USERS=<user-refresh-secret>
-   JWT_SECRET_ADMIN=<admin-access-secret>
-   JWT_REFRESH_SECRET_ADMIN=<admin-refresh-secret>
-   ADMIN_ACCOUNT_EMAIL=admin@example.com
-   ADMIN_ACCOUNT_PASSWORD=<unique-initial-admin-password>
-   CLIENT_URL=http://localhost:5272
-   CLOUDINARY_CLOUD_NAME=<cloud-name>
-   CLOUDINARY_API_KEY=<key>
-   CLOUDINARY_API_SECRET=<secret>
-   RESEND_KEY=<resend-api-key>
-   RESET_EMAIL_FROM=NovelNest <accounts@example.com>
-   GOOGLE_CLIENT_IDS=<web-oauth-client-id>
-   GOOGLE_PLAY_PACKAGE=<android-application-id>
-   GOOGLE_APPLICATION_CREDENTIALS=/secure/path/play-service-account.json
-   APPLE_BUNDLE_ID=<ios-bundle-id>
-   APPLE_SHARED_SECRET=<app-specific-shared-secret>
-   APPLE_ALLOW_SANDBOX=false
-   ADMOB_REWARDED_UNIT_IDS=<numeric-rewarded-unit-id>
-   TRUSTED_PROXY_SUBNETS=
-   ```
+   The [Installation guide](/docs/installation) lists every variable, and `env.example` explains each one.
 
    List every accepted Google OAuth **web client ID** in `GOOGLE_CLIENT_IDS`, separated by commas. For Play verification, give the backend identity access to the app's subscription purchases through the Google Play Developer API. The library uses Google Application Default Credentials. For Apple, use the bundle ID and shared secret for the app that sells the subscription. Enable `APPLE_ALLOW_SANDBOX=true` on the test or review deployment to allow sandbox receipt verification.
 
    Set the rewarded unit's server-side verification URL to `https://<api-host>/api/coins/reward-callback`. In `ADMOB_REWARDED_UNIT_IDS`, list the numeric ad unit values accepted by this backend, separated by commas. If a reverse proxy supplies client IPs, set `TRUSTED_PROXY_SUBNETS` to its trusted addresses or CIDRs so rate limits apply to the correct client.
 
-   > **Screenshot to add here** — Show the AdMob rewarded unit's server-side verification settings with the callback path visible. Use a sample hostname and obscure account identifiers.
+   **MongoDB Atlas**
 
-   **MongoDB**: Create an account [here](https://www.mongodb.com/cloud/atlas/register), create a project, and build a cluster:
+   1. Create a project, then build a cluster. The free tier is a replica set, so it supports transactions.
+   2. Under **Database Access**, add a user with a password.
+   3. Under **Network Access**, allow your server's IP address.
+   4. Choose **Connect → Drivers**, copy the connection string, fill in the user and password, and set it as `DB_URI`.
 
-   ![Create a MongoDB project](/mongo1.png)
-   *Create a new project in MongoDB Atlas.*
+   **Cloudinary**
 
-   ![Create a MongoDB cluster](/mongo2.png)
-   *Create a new cluster in your project.*
+   1. Create an account and open **Settings → API Keys**.
+   2. Copy the cloud name, API key and API secret into the three `CLOUDINARY_*` values.
 
-   ![Select a cluster plan](/mongo3.png)
-   *Choose a plan and region for the cluster.*
+   **Resend**
 
-   ![Create a database user](/mongo4.png)
-   *Create a database user with a username and password.*
-
-   ![Copy the connection string](/mongo5.png)
-   *Copy the connection string and replace `<user>` and `<pass>` with your database user credentials.*
-
-   **Cloudinary**: Sign up for a free [Cloudinary account](https://cloudinary.com/users/register_free) and copy your cloud name, API key, and API secret:
-
-   ![Cloudinary dashboard showing API keys](/cloudinary.png)
-   *Cloudinary dashboard with the cloud name, API key, and API secret.*
-
-   **Resend**: Create an account at [Resend](https://resend.com/signup), copy your API key, and add a verified domain so transactional emails (OTP, password reset) can be sent:
-
-   ![Resend API keys screen](/Screenshot%202025-09-08%20141811.png)
-   *Resend dashboard showing the API key.*
+   1. Under **Domains**, add your domain and create the DNS records it shows.
+   2. Under **API Keys**, create a key with sending access and set it as `RESEND_KEY`.
+   3. Set `RESET_EMAIL_FROM` to a sender on that domain, such as `NovelNest <accounts@example.com>`.
 
 3. **Initialize a fresh database**
 
@@ -197,7 +162,7 @@ Models: `User`, `Admin`, `AdminSettings`, `Novel`, `Chapter`, `Post`, `Comment`,
 
 Use `http://localhost:3000/api` with the sample environment. Send the access token as `Authorization: Bearer <accessToken>` on protected requests. User and admin sign-in return an `accessToken` valid for 15 minutes and a `refreshToken` valid for 30 days. On an expired access token, send `{"refreshToken":"<current-refresh-token>"}` to the appropriate refresh endpoint, store **both** replacements, and retry the original request once. Logout revokes the stored refresh token. Users with sessions from the previous token format must sign in again.
 
-Authentication requests share a limit of 10 per IP per 15 minutes across user and admin login, refresh and logout, user registration, and password changes. Reset-email requests have a separate limit of 3 per IP per 15 minutes, and reset submissions have a limit of 5. Novel and chapter view credits share a limit of 30 per authenticated reader per minute. MongoDB shares the counters between API instances. After HTTP `429`, wait for the indicated retry interval.
+Authentication requests share a limit of 10 per IP per 15 minutes across user and admin login, refresh and logout, user registration, and password changes. Reset emails are limited to 3 per 15 minutes for each IP and for each email address. Reset submissions are limited to 5 in the same way. Verification emails and codes are limited to 3 and 5 per account. Novel and chapter view credits share a limit of 30 per authenticated reader per minute. MongoDB shares the counters between API instances. After HTTP `429`, wait for the indicated retry interval.
 
 ### Users (`/api/users`)
 
@@ -207,9 +172,9 @@ Authentication requests share a limit of 10 per IP per 15 minutes across user an
 | POST | `/login` | Sign in with `email_or_username` and `password`, or a Google ID token | Public |
 | POST | `/refresh-token` | Rotate a user session with `refreshToken` | Refresh token |
 | POST | `/logout` | Revoke the user’s refresh token | User |
-| GET | `/getUser/:id` | Get a public user by ID or `@username` | Public |
+| GET | `/getUser/:id` | Public profile by ID or `@username`: name, username, avatar, about, author flag, novels, follower counts and join date | Public |
 | GET | `/profile/posts/:id` | Get a user's posts, novels, likes, and replies | Public |
-| POST | `/resetPasswordMail` | Send a six-digit, ten-minute code to `email` | Public |
+| POST | `/resetPasswordMail` | Send a six-digit, ten-minute code to `email`. The reply never reveals whether the account exists. | Public |
 | POST | `/resetPassword` | Submit the same `email`, the six-digit `code` as a string, and `newPassword` (at least eight characters) | Public |
 | GET | `/me` | Get the current user, verified premium status, `purchaseAccountToken`, and chapter coin price | User |
 | GET | `/profile` | Get the current user's profile with populated lists | User |
@@ -226,10 +191,12 @@ Authentication requests share a limit of 10 per IP per 15 minutes across user an
 | POST | `/readChapter` | Update the reader’s current chapter | User |
 | POST | `/removeFromLibrary` | Remove a novel from the library | User |
 | GET | `/savedNovels` | Get saved novels | User |
+| POST | `/sendVerificationEmail` | Email a six-digit code to the signed-in user | User |
+| POST | `/verifyEmail` | Confirm the email with `code` | User |
 | POST | `/changePassword` | Change password (old + new) | User |
 | POST | `/toggleFollowing` | Follow/unfollow a user | User |
 | POST | `/subscribePremium` | Verify store evidence and return `plan` and `currentPeriodEnd` | User |
-| POST | `/update` | Update profile (multipart, optional avatar) | User |
+| POST | `/update` | Update profile (multipart, optional JPG, PNG or WebP avatar) | User |
 | POST | `/push-token` | Register or clear the Expo push token | User |
 
 For Google login or registration, send `{"isGoogle":true,"idToken":"<Google-ID-token>"}`. The backend validates Google's signature and audience, requires a verified email, and uses the Google subject to identify the account. Password accounts retain password sign-in. The former `POST /api/users/token` endpoint has been removed.
@@ -256,8 +223,9 @@ An unlock returns `402` for insufficient coins and `409` when the quoted cost ch
 | GET | `/getCurrentAdmin` | Get the current admin | Admin |
 | GET | `/settings` | Get platform settings (earning rates) | Admin |
 | PUT | `/settings/:id` | Update platform settings | Admin |
-| GET | `/earnings` | Earnings summary + pending/completed payouts | Admin |
+| GET | `/earnings` | Earnings summary with pending, completed and rejected payouts | Admin |
 | POST | `/process-payout/:id` | Complete a pending payout and release its reserved amount in one transaction | Admin |
+| POST | `/reject-payout/:id` | Reject a pending payout with a `reason` of up to 300 characters and return the amount to the author | Admin |
 | GET | `/getAdminStats` | Platform statistics | Admin |
 | GET | `/getAllUsers` | List users (search, `isAuthor` filter, pagination) | Admin |
 | GET | `/author` | List authors with aggregated stats | Admin |
@@ -271,7 +239,7 @@ An unlock returns `402` for insufficient coins and `409` when the quoted cost ch
 | --- | --- | --- | --- |
 | GET | `/popular` | Popular authors ranked by views, likes, followers | Public |
 | GET | `/novels/:id` | Novels by author ID (paginated) | Public |
-| GET | `/me` | Current author + stats + completed payouts | User |
+| GET | `/me` | Current author, stats and all payouts | User |
 | GET | `/novels` | Current author's novels (paginated) | User |
 | GET | `/novel/:id` | Novel and chapter text for the editor or admin panel | Novel owner or admin |
 | POST | `/request-payout` | Reserve a positive amount from the available balance | Author |
@@ -295,7 +263,7 @@ An unlock returns `402` for insufficient coins and `409` when the quoted cost ch
 | PUT | `/:id` | Update a novel (multipart cover) | User (owner) |
 | DELETE | `/:id` | Delete a novel | Novel owner or admin |
 | POST | `/:id/like` | Toggle a novel like | User |
-| POST | `/:id/review` | Add a review/rating | User |
+| POST | `/:id/review` | Add your review, or update it if you already reviewed the novel | User |
 
 ### Chapters (`/api/chapter`)
 
@@ -384,9 +352,13 @@ The backend tracks earnings based on configurable rates in `AdminSettings`:
 - `premiumChapterViewsAmount` – amount earned per premium chapter view
 - `premiumChapterCoins` – coin cost charged to readers for premium chapters
 
-The mobile client submits a separate authenticated view when a reader opens a novel or an accessible chapter. One reader can credit a given novel or chapter once per UTC day. The author's own views earn nothing. An eligible view credits the configured rate once and updates the author's available balance, total earnings, and monthly earnings in the same transaction.
+The mobile client submits a separate authenticated view when a reader opens a novel or an accessible chapter. One reader can credit a given novel or chapter once per UTC day. The author's own views earn nothing. Views by readers who have not verified their email are counted but earn nothing, so nobody can farm earnings with throwaway accounts. An eligible view credits the configured rate once and updates the author's available balance, total earnings, and monthly earnings in the same transaction.
 
 To request a payout, send a positive numeric `amount` and a UUID `requestId` to `POST /api/author/request-payout`. Reuse the same ID and amount when retrying that request. The API returns its original reference. A new request reserves the amount by moving it from available balance to pending payout. An admin can complete it once with `POST /api/admin/process-payout/:id`. This records completion in NovelNest. The endpoint does not initiate a bank or PayPal transfer.
+
+To refuse a request, send `POST /api/admin/reject-payout/:id` with a `reason`. The amount returns to the author's available balance and the author sees the reason.
+
+Earnings are private. Public novel, chapter and user responses never include them.
 
 ---
 
@@ -414,14 +386,15 @@ In-app notifications are stored in the `Notification` model at the same time. Us
 
 ## Testing
 
-Start a disposable MongoDB replica set on loopback, then run:
-
 ```bash
-npm run build
-node --test tests/security.test.cjs
+npm test
 ```
 
-The suite uses port `27017` by default. Set `TEST_MONGO_PORT` for another port. It creates and removes a randomly named test database and exercises startup, sessions, reset codes, permissions, premium access, reward credits, payouts and rate limits. External provider responses use test fixtures. Before release, verify Google sign-in, email delivery, store purchase and restore, and an AdMob reward against the deployed configuration.
+This builds the project and runs `tests/security.test.cjs` and `tests/review.test.cjs` against a temporary in-memory MongoDB replica set. It never uses your `DB_URI`. The first run downloads a MongoDB binary of about 85 MB.
+
+The tests check startup, sessions, email codes, permissions, premium access, reward credits, reviews, uploads, payouts and rate limits. They also request the public endpoints and fail if a private field appears. Google, Apple, AdMob and email responses are simulated, so try those services with your own accounts before release.
+
+To use your own local replica set instead, set `TEST_MONGO_PORT` to its port. The tests create a random database and remove it afterwards.
 
 ---
 
@@ -432,4 +405,4 @@ The suite uses port `27017` by default. Set `TEST_MONGO_PORT` for another port. 
 - Configure `CLIENT_URL` to match the allowed web origin (CORS)
 - Serve the compiled `dist/` with a process manager (PM2) or a platform like Render/Railway/Fly
 - Set up Cloudinary credentials and a verified Resend domain
-- Enable HTTPS and monitor logs (Winston writes rotated daily logs when configured)
+- Enable HTTPS and collect the server's console output with your host or process manager
